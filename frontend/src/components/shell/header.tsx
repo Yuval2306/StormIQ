@@ -1,6 +1,7 @@
 "use client";
 
-import { BellIcon, MoonIcon, PlusIcon, SlidersHorizontalIcon, SunIcon } from "lucide-react";
+import { BellIcon, MoonIcon, PlayIcon, PlusIcon, SlidersHorizontalIcon, SunIcon } from "lucide-react";
+import { useTour } from "@/components/tour/product-tour";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -35,7 +36,7 @@ function AlertsPopover() {
       <IconTip label={t.notifications}>
         <PopoverTrigger
           render={
-            <Button variant="ghost" size="icon" aria-label={t.notifications} className={`relative ${PILL}`}>
+            <Button variant="ghost" size="icon" aria-label={t.notifications} data-tour="alerts" className={`relative ${PILL}`}>
               <BellIcon />
               {unread > 0 && (
                 <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-[var(--destructive)] ring-2 ring-background" />
@@ -108,6 +109,7 @@ const PILL = "rounded-full font-medium text-muted-foreground hover:text-foregrou
 export function Header() {
   const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns, busy } = useStore();
   const t = dict[lang];
+  const startTour = useTour((s) => s.start);
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-5 sm:px-8">
       <div className="flex items-center gap-2.5">
@@ -117,6 +119,11 @@ export function Header() {
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <Button variant="outline" size="sm" onClick={startTour} className="h-8 rounded-full bg-card px-3 font-medium shadow-[var(--shadow-float)]">
+          <PlayIcon data-icon="inline-start" className="fill-[var(--iris)] text-[var(--iris)] rtl:-scale-x-100" />
+          <span className="hidden sm:inline">{t.takeTour}</span>
+          <span className="sr-only sm:hidden">{t.takeTour}</span>
+        </Button>
         {turns.length > 0 && (
           <Button variant="outline" size="sm" onClick={newChat} className="h-8 rounded-full border-[var(--cta-border)] bg-[var(--cta-bg)] px-3.5 font-medium text-[var(--cta-fg)] shadow-[var(--shadow-button)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] hover:opacity-90">
             <PlusIcon data-icon="inline-start" />
@@ -128,7 +135,7 @@ export function Header() {
             <IconTip label={t.weights}>
               <PopoverTrigger
                 render={
-                  <Button variant="ghost" size="icon" aria-label={t.weights} className={PILL}>
+                  <Button variant="ghost" size="icon" aria-label={t.weights} data-tour="weights" className={PILL}>
                     <SlidersHorizontalIcon />
                   </Button>
                 }

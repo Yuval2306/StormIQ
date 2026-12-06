@@ -284,6 +284,31 @@
   }
 }
 
+/* ---- Product tour ------------------------------------------------------------------------------ */
+
+/* A hole in a dimmed screen, ringed in the brand teal; it glides from one element to the next. */
+.tour-spot {
+  --tour-dim: rgb(10 13 14 / 0.4);
+  box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 2px var(--iris), 0 0 28px 4px color-mix(in oklab, var(--iris) 45%, transparent);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1), top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.6s cubic-bezier(0.22, 1, 0.36, 1), height 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.6s;
+  animation: tour-fade 0.4s ease-out both;
+}
+.dark .tour-spot { --tour-dim: rgb(0 0 0 / 0.58); }
+.tour-spot[data-empty] { box-shadow: 0 0 0 200vmax var(--tour-dim); }
+.tour-card {
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1), top 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tour-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* While the avatar waits, Next breathes once in a while. */
+.tour-nudge { animation: tour-nudge 2.4s ease-in-out 0.6s infinite; }
+@keyframes tour-fade { from { opacity: 0; } }
+@keyframes tour-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes tour-nudge {
+  0%, 60%, 100% { box-shadow: var(--shadow-button), 0 0 0 0 color-mix(in oklab, var(--iris) 0%, transparent); }
+  30% { box-shadow: var(--shadow-button), 0 0 0 6px color-mix(in oklab, var(--iris) 28%, transparent); }
+}
+
 /* Status lines replace each other with a short vertical roll. */
 @keyframes status-in {
   from { opacity: 0; transform: translateY(6px); filter: blur(2px); }

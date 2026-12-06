@@ -8,6 +8,7 @@ const en = {
   send: "Send",
   stop: "Stop",
   newChat: "New conversation",
+  takeTour: "Take a Tour",
   voice: "Ask by voice",
   welcomeTitle: "What do you need to know about your network?",
   welcomeBody:
@@ -142,6 +143,7 @@ const he: Dict = {
   send: "שליחה",
   stop: "עצירה",
   newChat: "שיחה חדשה",
+  takeTour: "סיור מודרך",
   voice: "שאלה קולית",
   welcomeTitle: "מה תרצו לדעת על הרשת שלכם?",
   welcomeBody:

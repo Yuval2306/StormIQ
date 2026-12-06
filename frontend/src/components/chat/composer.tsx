@@ -91,6 +91,7 @@ export function Composer({ large = false }: { large?: boolean }) {
 
   return (
     <form
+      data-tour="composer"
       onSubmit={(e) => {
         e.preventDefault();
         submit();

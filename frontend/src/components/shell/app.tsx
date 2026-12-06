@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductTour } from "@/components/tour/product-tour";
 import { useEffect, useState } from "react";
 import { ClockAlertIcon, LockIcon } from "lucide-react";
 import { useStore } from "@/lib/store";
@@ -98,12 +99,13 @@ export function App() {
         <ChatPanel />
       </aside>
       {/* The map responds to the conversation. */}
-      <main className="relative order-1 h-[42vh] min-w-0 shrink-0 overflow-hidden lg:order-none lg:m-3 lg:ms-0 lg:h-auto lg:rounded-[28px] lg:border lg:shadow-[var(--shadow-float)]">
+      <main data-tour="map" className="relative order-1 h-[42vh] min-w-0 shrink-0 overflow-hidden lg:order-none lg:m-3 lg:ms-0 lg:h-auto lg:rounded-[28px] lg:border lg:shadow-[var(--shadow-float)]">
         <StormMap />
         <MapTopControls />
         <MapBottomControls />
       </main>
       <HubSheet />
+      <ProductTour />
     </div>
   );
 }
