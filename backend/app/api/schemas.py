@@ -56,6 +56,10 @@ class HubStrategicOut(Strict):
     composite: float | None
     composite_range: tuple[float, float] | None
     composite_band: str | None
+    composite_complete: bool
+    peak_hazard: str | None
+    peak_score: float | None
+    peak_masked: bool
     hazards: dict[str, HazardScoreOut]
 
 

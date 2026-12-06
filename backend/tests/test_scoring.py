@@ -143,3 +143,24 @@ def test_every_hub_scored_on_every_hazard():
     for hub, inp in INPUTS.items():
         for h in Hazard:
             assert score_hazard(h, inp).score is not None, (hub, h)
+
+
+def test_missing_input_widens_range_to_full_plausible_span():
+    inputs = dict(INPUTS["HOU"])
+    full = score_hazard(Hazard.FLD, inputs)
+    inputs["rain_days_ge2in"] = InputValue(None, Status.MISSING)  # HOU's strongest flood signal
+    s = score_hazard(Hazard.FLD, inputs)
+    assert s.range[1] >= full.score  # the true value stays inside the reported range
+    assert s.confidence != "high"
+
+
+def test_unscored_hazard_widens_composite_range():
+    inputs = {k: (InputValue(None, Status.MISSING) if k.startswith(("hu_", "ts_")) or k in ("fema_hur_dr", "nri_hrcn_alr_pctl") else v) for k, v in INPUTS["MIA"].items()}
+    r = score_hub("MIA", inputs, W)
+    assert not r.complete and r.composite_range[1] >= score_hub("MIA", INPUTS["MIA"], W).composite
+
+
+def test_peak_hazard_not_hidden_by_composite():
+    r = score_hub("MIA", INPUTS["MIA"], W)
+    assert r.peak_hazard == Hazard.HUR and r.peak_masked  # HUR 'high' vs composite 'moderate'
+    assert r.hazards[Hazard.HUR].band == "high" and r.composite_band == "moderate"

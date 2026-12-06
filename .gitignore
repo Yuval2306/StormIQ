@@ -26,3 +26,4 @@ data/cache/
 .vercel/
 frontend/.env*.local
 *.log
+stormiq-dev.db

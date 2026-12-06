@@ -3,7 +3,6 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.auth import require_session
-from app.config import get_settings
 from app.scoring.engine import HazardScore
 from app.scoring.methodology import (
     BY_HAZARD,
@@ -40,13 +39,15 @@ def hazard_out(s: HazardScore, detail: bool) -> HazardScoreOut:
 
 def hub_out(view: StrategicView, hub_id: str, detail: bool) -> HubStrategicOut:
     h, r = hubs()[hub_id], view.results[hub_id]
-    entry = next((e for e in view.composite_rank if e.hub_id == hub_id), None)
+    entry = view.entry(hub_id)
     return HubStrategicOut(
         hub=HubOut(id=h.id, name_en=h.name_en, name_he=h.name_he, state=h.state, region=h.region, lat=h.lat,
                    lon=h.lon, is_port=h.is_port, county=h.county),
         rank=entry.rank if entry else None, rank_p5_p95=view.stability.get(hub_id),
         tied_with=entry.tied_with if entry else [], composite=r.composite, composite_range=r.composite_range,
-        composite_band=r.composite_band, hazards={k.value: hazard_out(v, detail) for k, v in r.hazards.items()})
+        composite_band=r.composite_band, composite_complete=r.complete,
+        peak_hazard=r.peak_hazard.value if r.peak_hazard else None, peak_score=r.peak_score, peak_masked=r.peak_masked,
+        hazards={k.value: hazard_out(v, detail) for k, v in r.hazards.items()})
 
 
 def _view(preset: str, w: str | None) -> StrategicView:
@@ -63,7 +64,7 @@ def _view(preset: str, w: str | None) -> StrategicView:
 
 
 def _envelope(view: StrategicView, items: list[HubStrategicOut]) -> StrategicOut:
-    return StrategicOut(methodology_version=METHODOLOGY_VERSION, data_as_of=get_settings().snapshot_as_of,
+    return StrategicOut(methodology_version=METHODOLOGY_VERSION, data_as_of=view.data_as_of.isoformat(),
                         weights={k.value: round(v, 4) for k, v in view.weights.items()}, hubs=items)
 
 

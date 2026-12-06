@@ -1,0 +1,210 @@
+"""Agent turn runner: manual streaming tool loop over the Anthropic Messages API.
+
+Yields UI events (dicts) that the API layer serialises as SSE:
+  conversation · tool_status · ui_action · text · revise · done · error
+History is append-only and verbatim (preserved thinking needs the exact prior
+content); per-turn context is appended as a role:"system" message.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from collections.abc import Iterator
+from datetime import UTC, datetime
+from typing import Any
+
+import anthropic
+from sqlalchemy import func, select
+
+from app.agent.grounding import allowed_numbers, ungrounded
+from app.agent.prompt import system_prompt, view_context
+from app.agent.tools import REGISTRY, run_tool, schemas
+from app.config import get_settings
+from app.db import session_scope
+from app.models import Conversation, Message, UsageDaily
+
+log = logging.getLogger("stormiq.agent")
+MAX_MODEL_CALLS = 8
+MAX_TOKENS = 8000
+REPAIR_PREFIX = "[StormIQ automatic grounding check — not written by the user]"
+TOOL_STATUS = {
+    "rank_hubs": ("Ranking hubs…", "מדרג מרכזים…"),
+    "get_hub_risk": ("Loading hub risk details…", "טוען פרטי סיכון…"),
+    "compare_hubs": ("Comparing hubs…", "משווה מרכזים…"),
+    "get_active_alerts": ("Checking active NWS alerts…", "בודק התרעות פעילות…"),
+    "explain_methodology": ("Looking up the methodology…", "בודק את המתודולוגיה…"),
+    "show_on_dashboard": ("Updating the dashboard…", "מעדכן את הלוח…"),
+}
+
+
+class AgentUnavailable(RuntimeError):
+    pass
+
+
+def _client() -> anthropic.Anthropic:
+    key = get_settings().anthropic_api_key
+    if key is None:
+        raise AgentUnavailable("The AI assistant is not configured (missing ANTHROPIC_API_KEY).")
+    return anthropic.Anthropic(api_key=key.get_secret_value(), max_retries=2)
+
+
+def _today_usage() -> int:
+    with session_scope() as s:
+        u = s.get(UsageDaily, datetime.now(UTC).date())
+        return (u.input_tokens + u.output_tokens) if u else 0
+
+
+def _add_usage(usage: Any) -> None:
+    if usage is None:
+        return
+    day = datetime.now(UTC).date()
+    inp = (usage.input_tokens or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0) \
+        + (getattr(usage, "cache_read_input_tokens", 0) or 0)
+    with session_scope() as s:
+        u = s.get(UsageDaily, day) or UsageDaily(day=day, input_tokens=0, output_tokens=0, tts_chars=0, stt_seconds=0.0)
+        u.input_tokens += inp
+        u.output_tokens += usage.output_tokens or 0
+        s.merge(u)
+
+
+def _load(conversation_id: str) -> list[Message]:
+    with session_scope() as s:
+        return list(s.scalars(select(Message).where(Message.conversation_id == conversation_id).order_by(Message.seq)))
+
+
+def _append(conversation_id: str, role: str, content: Any, meta: dict | None = None) -> None:
+    with session_scope() as s:
+        seq = (s.scalar(select(func.max(Message.seq)).where(Message.conversation_id == conversation_id)) or 0) + 1
+        s.add(Message(conversation_id=conversation_id, seq=seq, role=role, content=content, meta=meta or {}))
+
+
+def _dump(blocks: list[Any]) -> list[dict]:
+    return [b.model_dump(mode="json", exclude_none=True) for b in blocks]
+
+
+def _grounding_inputs(history: list[Message]) -> tuple[list[Any], list[str]]:
+    results, users = [], []
+    for m in history:
+        if m.role != "user":
+            continue
+        if isinstance(m.content, str):
+            if not m.content.startswith(REPAIR_PREFIX):
+                users.append(m.content)
+            continue
+        for b in m.content:
+            if b.get("type") == "tool_result":
+                c = b.get("content")
+                results.append(c if not isinstance(c, list) else [x.get("text", "") for x in c])
+            elif b.get("type") == "text" and not b.get("text", "").startswith(REPAIR_PREFIX):
+                users.append(b.get("text", ""))
+    return results, users
+
+
+def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = "en", units: str = "imperial",
+             lens: str | None = None, selected: list[str] | None = None) -> Iterator[dict]:
+    try:
+        client = _client()
+    except AgentUnavailable as e:
+        yield {"type": "error", "code": "not_configured", "message": str(e)}
+        return
+    if _today_usage() >= get_settings().daily_token_cap:
+        yield {"type": "error", "code": "daily_limit",
+               "message": "Today's AI usage limit has been reached. The dashboard remains available."}
+        return
+
+    if conversation_id is None:
+        with session_scope() as s:
+            conv = Conversation(title=user_text[:120])
+            s.add(conv)
+            s.flush()
+            conversation_id = conv.id
+    yield {"type": "conversation", "id": conversation_id}
+
+    history = _load(conversation_id)
+    focus = next((m.meta.get("focus", []) for m in reversed(history) if m.role == "assistant" and m.meta.get("focus")), [])
+    _append(conversation_id, "user", user_text)
+    _append(conversation_id, "system", view_context(ui_language, units, lens, selected or [], focus))
+
+    tools = schemas()
+    sys_blocks = [{"type": "text", "text": system_prompt(), "cache_control": {"type": "ephemeral"}}]
+    settings = get_settings()
+    repaired = False
+    turn_text: list[str] = []
+    used_tools: set[str] = set()
+    focus_hubs: list[str] = []
+
+    for _ in range(MAX_MODEL_CALLS):
+        messages = [{"role": m.role, "content": m.content} for m in _load(conversation_id)]
+        try:
+            with client.messages.stream(model=settings.anthropic_model, max_tokens=MAX_TOKENS, system=sys_blocks,
+                                        tools=tools, messages=messages,
+                                        output_config={"effort": settings.anthropic_effort}) as stream:
+                for event in stream:
+                    if event.type == "text":
+                        turn_text.append(event.text)
+                        yield {"type": "text", "delta": event.text}
+                response = stream.get_final_message()
+        except anthropic.APIStatusError as e:
+            log.warning("anthropic error %s", e.status_code)
+            yield {"type": "error", "code": "upstream", "message": "The AI service returned an error. Please retry."}
+            return
+        except anthropic.APIConnectionError:
+            yield {"type": "error", "code": "upstream", "message": "Could not reach the AI service. Please retry."}
+            return
+        _add_usage(response.usage)
+        _append(conversation_id, "assistant", _dump(response.content), {"stop_reason": response.stop_reason})
+
+        if response.stop_reason == "refusal":
+            yield {"type": "error", "code": "refusal", "message": "The assistant declined this request."}
+            return
+        tool_uses = [b for b in response.content if b.type == "tool_use"]
+        if response.stop_reason == "max_tokens" and tool_uses:
+            yield {"type": "error", "code": "truncated", "message": "The response was cut off. Please retry."}
+            return
+        if not tool_uses:
+            # ---- final answer: deterministic grounding check, one repair attempt
+            answer = "".join(b.text for b in response.content if b.type == "text")
+            results, users = _grounding_inputs(_load(conversation_id))
+            bad = ungrounded(answer, allowed_numbers(results, users))
+            if bad and not repaired:
+                repaired = True
+                _append(conversation_id, "user", f"{REPAIR_PREFIX} These figures in your last answer do not appear in "
+                        f"any tool result in this conversation: {', '.join(bad)}. Restate the answer using only values "
+                        "returned by tools (call a tool if needed); if a figure is not available, say so.",
+                        {"hidden": True})
+                turn_text = []
+                yield {"type": "revise"}
+                continue
+            with session_scope() as s:
+                last = s.scalar(select(Message).where(Message.conversation_id == conversation_id)
+                                .order_by(Message.seq.desc()).limit(1))
+                if last is not None:
+                    last.meta = {**last.meta, "focus": focus_hubs, "grounded": not bad, "ungrounded": bad,
+                                 "revised": repaired, "tools": sorted(used_tools)}
+            yield {"type": "done", "conversation_id": conversation_id, "grounded": not bad, "ungrounded": bad,
+                   "revised": repaired, "tools": sorted(used_tools)}
+            return
+
+        results = []
+        for b in tool_uses:
+            label = TOOL_STATUS.get(b.name, ("Working…", "עובד…"))
+            yield {"type": "tool_status", "tool": b.name, "label": label[1] if ui_language == "he" else label[0]}
+            out, is_error, ui = run_tool(b.name, b.input)
+            used_tools.add(b.name)
+            if not is_error and isinstance(b.input, dict):
+                for key in ("hub_id", "hub_ids"):
+                    v = b.input.get(key)
+                    focus_hubs += [v] if isinstance(v, str) else list(v or [])
+                if b.name == "rank_hubs":
+                    focus_hubs += [h["hub_id"] for h in out.get("hubs", [])[:5]]
+            if ui:
+                yield {"type": "ui_action", **ui}
+            results.append({"type": "tool_result", "tool_use_id": b.id, "content": json.dumps(out, ensure_ascii=False),
+                            **({"is_error": True} if is_error else {})})
+        focus_hubs = list(dict.fromkeys(focus_hubs))[:8]
+        _append(conversation_id, "user", results)
+
+    yield {"type": "error", "code": "too_many_steps", "message": "The assistant needed too many steps; please rephrase."}
+
+
+__all__ = ["REGISTRY", "run_turn"]

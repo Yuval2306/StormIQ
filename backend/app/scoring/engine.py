@@ -119,6 +119,13 @@ def score_hazard(hazard: Hazard, inputs: dict[str, InputValue]) -> HazardScore:
         rest = avail[:j] + avail[j + 1:]
         if rest:
             loo.append(_wmean(rest))
+    # Missing inputs widen the range to everything they could plausibly be (0..100),
+    # so a gap can never silently make a hub look safer than the evidence allows.
+    missing = [c for c in applicable if c.status == Status.MISSING]
+    if missing:
+        known = sum(c.weight * (c.sub_score or 0.0) for c in avail)
+        w_miss = sum(c.weight for c in missing)
+        loo += [known / w_app, (known + 100 * w_miss) / w_app]
 
     # Confidence
     level = 2 if coverage >= HIGH_COVERAGE else 1 if coverage >= MEDIUM_COVERAGE else 0
@@ -157,7 +164,11 @@ def composite(scores: dict[Hazard, HazardScore], weights: dict[Hazard, float], p
     items = []
     for h, w in weights.items():
         hs = scores.get(h)
-        if hs is None or hs.score is None or w <= 0:
+        if w <= 0:
+            continue
+        if hs is None or hs.score is None:
+            if use != "score":  # an unscored hazard could be anywhere in 0..100
+                items.append((w, 0.0 if use == "lo" else 100.0))
             continue
         v = hs.score if use == "score" or hs.range is None else hs.range[0 if use == "lo" else 1]
         items.append((w, v))
@@ -174,6 +185,13 @@ class HubResult:
     composite: float | None
     composite_range: tuple[float, float] | None
     composite_band: str | None
+    complete: bool                  # every hazard has a score
+    peak_hazard: Hazard | None      # the single highest hazard
+    peak_score: float | None
+    peak_masked: bool               # a High/Very High hazard sits under a lower composite band
+
+
+_BAND_ORDER = ["very_low", "low", "moderate", "high", "very_high"]
 
 
 def score_hub(hub_id: str, inputs: dict[str, InputValue], weights: dict[Hazard, float]) -> HubResult:
@@ -181,7 +199,13 @@ def score_hub(hub_id: str, inputs: dict[str, InputValue], weights: dict[Hazard, 
     c = composite(hz, weights)
     lo, hi = composite(hz, weights, use="lo"), composite(hz, weights, use="hi")
     rng = (lo, hi) if lo is not None and hi is not None else None
-    return HubResult(hub_id, hz, c, rng, band(c))
+    scored = [(s.score, h) for h, s in hz.items() if s.score is not None]
+    peak_score, peak = max(scored) if scored else (None, None)
+    cb, pb = band(c), band(peak_score)
+    # Flag only significant single-hazard risk (High or Very High) that the composite understates
+    masked = (cb is not None and pb is not None and _BAND_ORDER.index(pb) >= _BAND_ORDER.index("high")
+              and _BAND_ORDER.index(pb) > _BAND_ORDER.index(cb))
+    return HubResult(hub_id, hz, c, rng, cb, len(scored) == len(hz), peak, peak_score, masked)
 
 
 @dataclass

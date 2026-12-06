@@ -17,6 +17,10 @@ The newest decisions are at the top. Each entry states the decision, why it was 
 | D-28 | **Planning is closed; build now.** Remaining issues are handled during development and logged here | — |
 | D-30 | The browser calls the API through **Next.js rewrites** (`/api/*` on the Vercel domain → Railway), so the session cookie is first-party | A cross-site cookie between the Vercel and Railway domains (`SameSite=None`) is blocked by Safari. **To verify during build:** that streaming chat (SSE) survives the proxy; the fallback is a direct call with a short-lived token |
 | D-31 | **The API fails closed:** with `ENVIRONMENT` unset it requires `APP_PASSWORD`, `DATABASE_URL` and a real `SESSION_SECRET`, or it refuses to start | Prevents an accidentally public deploy |
+| D-32 | **Dev and tests use SQLite**; production uses Supabase Postgres through the same SQLAlchemy models and Alembic migrations | Docker isn't running locally; JSON columns use JSONB on Postgres. SQLite drops time zones on datetimes (dev only) |
+| D-33 | **Agent loop is a manual streaming tool loop** (no SDK tool runner), strict tool schemas, `tool_choice` auto, append-only verbatim history in Postgres | Needed for SSE events (tool status, dashboard actions), the grounding check and the repair turn. Forced `tool_choice` is rejected while thinking is on |
+| D-34 | **Grounding repair uses a hidden, marked user message**; refusals end the turn with a polite message; **no server-side model fallbacks in v1** | A `system` message may not follow an assistant turn. Fallbacks complicate the verbatim history; refusal risk is low in this domain |
+| D-35 | **Operational score counts each NWS event type once** and records whether the hub matched on zone or county | See risk-scoring §7 and §9 (PHX 98 → High) |
 | D-29 | Methodology v1.0.0 accepted with an explicit revision guardrail (changes only with a mechanism) and a limitations list (L1–L11) | [risk-scoring.md](risk-scoring.md) |
 
 ## Accepted earlier on 2026-12-06

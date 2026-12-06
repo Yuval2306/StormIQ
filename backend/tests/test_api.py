@@ -49,3 +49,19 @@ def test_gate(gated):
     assert gated.post("/api/auth/login", json={"password": "test-pass"}).status_code == 204
     assert gated.get("/api/strategic").status_code == 200
     assert gated.get("/health").status_code == 200
+
+
+def test_operational_and_notifications(client):
+    d = client.get("/api/operational").json()
+    assert "hubs" in d
+    n = client.get("/api/notifications").json()
+    assert "notifications" in n
+    if n["notifications"]:
+        assert client.post("/api/notifications/read", json=[n["notifications"][0]["id"]]).status_code == 204
+
+
+def test_chat_without_key_streams_error(client, monkeypatch):
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", None)
+    r = client.post("/api/chat", json={"message": "hello"})
+    assert r.status_code == 200 and "not_configured" in r.text

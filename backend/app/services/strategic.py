@@ -1,21 +1,21 @@
-"""Strategic-lens service: loads hubs + indicator inputs and serves scored,
-ranked results. Today inputs come from the frozen snapshot; the ingestion job
-will switch this to Postgres without changing the API."""
+"""Strategic-lens service: loads hubs + indicator inputs from the database and
+serves scored, ranked results. Results are cached per (data vintage, weights)."""
 from __future__ import annotations
 
-import csv
 from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache
 
-from app.config import get_settings
-from app.ingest.snapshot import load_snapshot
-from app.scoring.engine import HubResult, InputValue, rank, rank_stability, score_hub
+from sqlalchemy import func, select
+
+from app.db import session_scope
+from app.models import Hub, StrategicInput
+from app.scoring.engine import HubResult, InputValue, RankEntry, Status, rank, rank_stability, score_hub
 from app.scoring.methodology import WEIGHT_PRESETS, Hazard
 
 
 @dataclass(frozen=True)
-class Hub:
+class HubInfo:
     id: str
     name_en: str
     name_he: str
@@ -26,21 +26,34 @@ class Hub:
     is_port: bool
     county_fips: str
     county: str
+    nws_zone: str | None
+    nws_county: str | None
     notes_en: str
 
 
 @lru_cache
-def hubs() -> dict[str, Hub]:
-    with open(get_settings().hubs_csv, encoding="utf-8") as f:
-        return {r["id"]: Hub(r["id"], r["name_en"], r["name_he"], r["state"], r["region"], float(r["lat"]),
-                             float(r["lon"]), r["is_port"] == "1", r["county_fips"], r["county"], r["notes_en"])
-                for r in csv.DictReader(f)}
+def hubs() -> dict[str, HubInfo]:
+    with session_scope() as s:
+        return {h.id: HubInfo(h.id, h.name_en, h.name_he, h.state, h.region, h.lat, h.lon, h.is_port, h.county_fips,
+                              h.county, h.nws_zone, h.nws_county, h.notes_en)
+                for h in s.scalars(select(Hub).order_by(Hub.id))}
 
 
-@lru_cache
-def inputs() -> dict[str, dict[str, InputValue]]:
-    s = get_settings()
-    return load_snapshot(s.snapshot_path, date.fromisoformat(s.snapshot_as_of))
+def latest_as_of() -> date:
+    with session_scope() as s:
+        d = s.scalar(select(func.max(StrategicInput.data_as_of)))
+    if d is None:
+        raise RuntimeError("No strategic inputs in the database — run `python -m app.seed`")
+    return d
+
+
+@lru_cache(maxsize=4)
+def inputs(as_of: date) -> dict[str, dict[str, InputValue]]:
+    out: dict[str, dict[str, InputValue]] = {}
+    with session_scope() as s:
+        for r in s.scalars(select(StrategicInput).where(StrategicInput.data_as_of == as_of)):
+            out.setdefault(r.hub_id, {})[r.indicator] = InputValue(r.value, Status(r.status))
+    return out
 
 
 def normalize_weights(weights: dict[Hazard, float]) -> dict[Hazard, float]:
@@ -52,23 +65,29 @@ def normalize_weights(weights: dict[Hazard, float]) -> dict[Hazard, float]:
 
 @dataclass
 class StrategicView:
+    data_as_of: date
     weights: dict[Hazard, float]
     results: dict[str, HubResult]
-    composite_rank: list
+    composite_rank: list[RankEntry]
     stability: dict[str, tuple[int, int]]
 
-
-def _key(weights: dict[Hazard, float]) -> tuple:
-    return tuple(round(weights[h], 6) for h in Hazard)
+    def entry(self, hub_id: str) -> RankEntry | None:
+        return next((e for e in self.composite_rank if e.hub_id == hub_id), None)
 
 
 @lru_cache(maxsize=64)
-def _view(wkey: tuple) -> StrategicView:
-    w = dict(zip(Hazard, wkey))
-    res = {hid: score_hub(hid, inp, w) for hid, inp in inputs().items()}
-    return StrategicView(w, res, rank({k: r.composite for k, r in res.items()}), rank_stability(res, w))
+def _view(as_of: date, wkey: tuple) -> StrategicView:
+    w = dict(zip(Hazard, wkey, strict=True))
+    res = {hid: score_hub(hid, inp, w) for hid, inp in inputs(as_of).items()}
+    return StrategicView(as_of, w, res, rank({k: r.composite for k, r in res.items()}), rank_stability(res, w))
 
 
 def strategic_view(preset: str | None = "default", custom: dict[Hazard, float] | None = None) -> StrategicView:
     w = normalize_weights(custom) if custom else WEIGHT_PRESETS[preset or "default"]
-    return _view(_key(w))
+    return _view(latest_as_of(), tuple(round(w[h], 6) for h in Hazard))
+
+
+def clear_caches() -> None:
+    hubs.cache_clear()
+    inputs.cache_clear()
+    _view.cache_clear()

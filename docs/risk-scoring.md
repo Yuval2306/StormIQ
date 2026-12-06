@@ -134,6 +134,19 @@ Weighted **power mean with p = 2**:
 
 **Why p = 2:** a hub with one severe hazard ranks above a hub with several mild ones, because one hazard is enough to close a hub. This choice was made on that principle, not by comparing rankings. For reference, p = 1 is a plain average and "max" is the single worst hazard; both remain available.
 
+**The composite must not hide a single severe hazard:**
+- The p = 2 power mean already lifts a dominant hazard, e.g. MSY 49.7 against a plain average of 30.8.
+- Even so, a single "High" hazard can sit under a "Moderate" composite. Every hub result therefore carries `peak_hazard`, `peak_score` and **`peak_masked`**. The flag is true when a High or Very High hazard sits under a lower composite band.
+- In v1, 11 hubs are flagged:
+  - hurricane: MSY, CHS, MIA, JAX, TPA, ORF
+  - flood: HOU
+  - winter: BUF
+  - cold: FAR
+  - heat: PHX, LRD
+- The dashboard shows a peak-hazard badge on these hubs, and rankings can be sorted by any single hazard.
+- The agent's system prompt requires that whenever it cites a composite with `peak_masked`, it also names the peak hazard and its score, e.g. "Miami's overall score is Moderate (46.6), but its hurricane exposure is High (71.1)".
+- Test: `test_peak_hazard_not_hidden_by_composite`.
+
 **Hazard weight presets** — analysts can switch presets or set custom weights in the UI and through the agent:
 
 | Preset | HUR | FLD | WIN | HEAT | COLD | Intent |
@@ -155,6 +168,15 @@ Weighted **power mean with p = 2**:
 | Only a partially complete station exists (≥ 60% of Nov–Mar days, ≥ 15 valid winters) | `partial` | Scored. Caveat `PARTIAL_STATION`; confidence capped at medium (ATL, SEA, JAX, LRD snow) |
 | Should exist but no usable value | `missing` | Weights are renormalized over the available inputs; caveat `MISSING_INPUT` |
 | Applicable inputs present carry < 50% of the hazard's weight | — | **No score** ("insufficient data"). We never show a number built from too little evidence |
+
+**Missing data can never make a hub look safer than the evidence allows:**
+1. Missing is never zero. Zero is used only for an explicit structural zero (`inferred`), which requires positive evidence and carries a caveat.
+2. The score renormalizes over the available inputs. In addition, the **range widens to cover the missing input at 0 *and* at 100**, so the true value always stays inside the reported range.
+3. Confidence drops with coverage, and fewer than 50% of the weight means no score at all.
+4. At hub level, an unscored hazard sets `composite_complete = false`, and the composite range treats that hazard as anywhere from 0 to 100.
+5. The UI marks incomplete hubs, and the agent must mention it.
+
+Tests: `test_missing_input_widens_range_to_full_plausible_span`, `test_unscored_hazard_widens_composite_range`.
 
 **Station rules.** We search NCEI for stations within about 50 km that cover 1995–2024, preferring first-order airport (USW) stations within 40 km.
 - **A station qualifies** when it has ≥ 85% of days with data. For snow, this is judged over Nov–Mar only.
@@ -228,9 +250,9 @@ Every hazard score carries:
 
 ## 7. Operational score (current conditions)
 
-The operational score is computed every 10 minutes from NWS active alerts, plus NHC and NWPS products.
+The operational score is computed every 10 minutes from NWS active alerts (`status=actual`). NHC and NWPS products are planned, not in v1 (they mostly duplicate NWS hurricane and flood warnings for our hubs).
 
-**1. Points per active alert affecting the hub.** An alert affects the hub when its zone matches the hub's NWS forecast zone or county (`affectedZones` / UGC match).
+**1. Points per active alert affecting the hub.** An alert affects the hub when its zone list contains the hub's NWS forecast zone or county (UGC match). Each hub–alert link records `matched_on` (`zone` or `county`), because a county-wide match (e.g., a river Flood Warning somewhere in Maricopa County) is weaker evidence than a forecast-zone match.
 
 | NWS event (examples) | Base points |
 |---|---|
@@ -241,10 +263,12 @@ The operational score is computed every 10 minutes from NWS active alerts, plus 
 
 **2. Multipliers:**
 - **Timing:** onset already started or within 24 h → ×1.0; 24–48 h → ×0.8; 48–72 h → ×0.6.
-- **Certainty:** Observed or Likely → ×1.0; Possible → ×0.8.
+- **Timing beyond 72 h, or after the alert has ended:** ×0 (the alert is ignored).
+- **Certainty:** Observed or Likely → ×1.0; Possible → ×0.8; Unknown or unspecified → ×0.9.
 
 **3. Hub level:**
-- Raw score = the highest alert score + 10% of the sum of the other alert scores, capped at 100.
+- Each **event type counts once**, at its highest-scoring alert (five overlapping Flood Warnings are one flood signal, not five).
+- Raw score = the highest event-type score + 10% of the sum of the other event types' scores, capped at 100.
 - Levels: **Normal** < 25 ≤ **Elevated** < 50 ≤ **High** < 75 ≤ **Critical**.
 
 **4. Alerts on level changes (scheduled, decided 2026-12-06):**
@@ -288,6 +312,7 @@ The operational score is computed every 10 minutes from NWS active alerts, plus 
 | v0 → v1 | **Dropped NRI heat-wave, cold-wave and winter-weather** from scoring | Locally relative definitions plus county-size bias (L9). Their national loss-rate percentiles were also incoherent (MIA cold-wave loss rate at the 91st percentile, MSP at the 6th). | Data inspection 2026-12-06 |
 | v0 → v1 | **Extreme temperature split into HEAT and COLD** | User decision. A single max(heat, cold) hid the second hazard. | — |
 | v0 → v1 | Confidence: the disagreement test runs only between indicators of the same phenomenon and only when county-level inputs carry ≥ 25% of the weight; the `COUNTY_LEVEL_INPUT` caveat applies only when county inputs make up most of a material (≥ 20) score | v0 compared ice storms with snowfall and flagged a county caveat on nearly every score, so neither signal carried information | Affects confidence and caveats only; no score changed |
+| v1 (operational, build) | Operational score: **one contribution per NWS event type**; certainty Unknown ×0.9; `matched_on` recorded | Several NWS offices issue one Flood Warning per river gauge, so a single flood situation produced five stacked alerts. That is a counting artefact, not five hazards. | First live poll 2026-12-06: PHX scored 98 (Critical) from five county-wide Maricopa river Flood Warnings (dam releases); after the fix PHX is High |
 
 **Pre-registered expectations vs v1 (kept as the data says):**
 - **Hurricane:** we expected HOU in the top 5. It is 6th (61.6), just behind TPA (62.7) and JAX (67.0). HOU actually has *more* hurricane-force passes (9 vs 8 and 7). It ranks lower because of fewer FEMA hurricane declarations (2.4 per decade vs 3.5 at TPA and 4.6 at JAX), which is partly an administrative artefact (L5), and fewer tropical-storm passes than JAX. HOU and TPA are tied (within 2.5 points).
