@@ -9,7 +9,7 @@ import type { Lens } from "@/lib/types";
 gsap.registerPlugin(useGSAP);
 
 const RISK = ["var(--risk-1)", "var(--risk-2)", "var(--risk-3)", "var(--risk-4)", "var(--risk-5)"];
-const OP = ["var(--faint)", "var(--warn)", "var(--risk-4)", "var(--destructive)"];
+const OP = ["var(--faint)", "var(--warn)", "var(--alert)", "var(--destructive)"];
 
 export function HubChip(props: {
   id: string;

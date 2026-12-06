@@ -164,7 +164,7 @@ export function Composer({ large = false }: { large?: boolean }) {
             type="submit"
             aria-label={t.send}
             disabled={!value.trim()}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_16px_-8px_var(--iris)] transition-all hover:brightness-110 active:scale-95 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-button)] transition-all hover:opacity-90 active:scale-95 disabled:bg-secondary disabled:text-muted-foreground disabled:shadow-none"
           >
             <ArrowUpIcon className="size-[18px]" />
           </button>

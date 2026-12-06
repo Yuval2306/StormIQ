@@ -96,7 +96,7 @@ export function MapBottomControls() {
               style={{
                 background:
                   lens === "operational"
-                    ? ["var(--faint)", "var(--warn)", "var(--risk-4)", "var(--destructive)"][i]
+                    ? ["var(--faint)", "var(--warn)", "var(--alert)", "var(--destructive)"][i]
                     : `var(--risk-${i + 1})`,
               }}
             />

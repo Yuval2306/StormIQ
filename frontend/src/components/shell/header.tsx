@@ -103,7 +103,7 @@ function describe(n: Notification, lang: "en" | "he"): string {
 }
 const BAND_HAZARDS = { COMPOSITE: 1, HUR: 1, FLD: 1, WIN: 1, HEAT: 1, COLD: 1 };
 
-const PILL = "rounded-full text-muted-foreground hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground";
+const PILL = "rounded-full font-medium text-muted-foreground hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground";
 
 export function Header() {
   const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns, busy } = useStore();
@@ -118,12 +118,12 @@ export function Header() {
       </div>
       <div className="flex items-center gap-2">
         {turns.length > 0 && (
-          <Button variant="outline" size="sm" onClick={newChat} className="h-8 rounded-full bg-card/60 px-3 backdrop-blur-sm">
+          <Button variant="outline" size="sm" onClick={newChat} className="h-8 rounded-full border-[var(--cta-border)] bg-[var(--cta-bg)] px-3.5 font-medium text-[var(--cta-fg)] shadow-[var(--shadow-button)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] hover:opacity-90">
             <PlusIcon data-icon="inline-start" />
             <span className="hidden sm:inline">{t.newChat}</span>
           </Button>
         )}
-        <div className="flex items-center gap-0.5 rounded-full border bg-card/60 p-0.5 backdrop-blur-sm">
+        <div className="flex items-center gap-0.5 rounded-full border bg-card p-0.5 shadow-[var(--shadow-float)]">
           <Popover>
             <IconTip label={t.weights}>
               <PopoverTrigger

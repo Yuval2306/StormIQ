@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Hebrew, Instrument_Sans } from "next/font/google";
+import { Barlow, IBM_Plex_Sans_Hebrew } from "next/font/google";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-// Instrument Sans: a tight, instrument-panel grotesk for Latin text and figures.
+// Barlow: a slightly rounded grotesk drawn after highway and instrument signage, clear at small sizes.
 // IBM Plex Sans Hebrew: technical Hebrew forms that sit level with it.
-const sans = Instrument_Sans({ variable: "--font-sans-latin", subsets: ["latin"], axes: ["wdth"] });
+const sans = Barlow({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hebrew = IBM_Plex_Sans_Hebrew({ variable: "--font-hebrew", subsets: ["hebrew"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#060912" },
-    { media: "(prefers-color-scheme: light)", color: "#f3f5fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d0e" },
+    { media: "(prefers-color-scheme: light)", color: "#e6eae9" },
   ],
 };
 

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(useGSAP);
 
 /**
- * StormIQ's presence: a small pressure system. Isobar rings around an iris→cyan core.
+ * StormIQ's presence: a small pressure system. Isobar rings around a core that carries the weather spectrum.
  * Idle, it is still. While the agent works, the core turns and the isobars breathe.
  */
 export function AgentOrb({ size = 28, active = false, className }: { size?: number; active?: boolean; className?: string }) {

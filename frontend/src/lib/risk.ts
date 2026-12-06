@@ -21,7 +21,7 @@ export const hubVar = (i: number) => `var(--hub-${(i % 4) + 1})`;
 
 export const LEVELS: Level[] = ["normal", "elevated", "high", "critical"];
 export const levelIndex = (l: Level | null | undefined) => (l ? LEVELS.indexOf(l) : 0);
-export const levelVar = (l: Level) => ["var(--faint)", "var(--warn)", "var(--risk-4)", "var(--destructive)"][levelIndex(l)];
+export const levelVar = (l: Level) => ["var(--faint)", "var(--warn)", "var(--alert)", "var(--destructive)"][levelIndex(l)];
 
 /** One decimal, as the scoring engine reports it. Formatting only; never re-computed. */
 export const fmt = (v: number | null | undefined, nd = 1) => (v == null ? "–" : v.toFixed(nd));

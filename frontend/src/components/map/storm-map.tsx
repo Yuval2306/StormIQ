@@ -92,7 +92,7 @@ export function StormMap() {
     if (!map || !ready || map.getLayer("hub-dot")) return;
     const ramp = (lensVal: string) =>
       lensVal === "operational"
-        ? ["var(--faint)", "var(--warn)", "var(--risk-4)", "var(--destructive)"]
+        ? ["var(--faint)", "var(--warn)", "var(--alert)", "var(--destructive)"]
         : ["--risk-1", "--risk-2", "--risk-3", "--risk-4", "--risk-5"].map((v) => `var(${v})`);
     void ramp;
     const halo = cssVar("--background");
@@ -163,7 +163,7 @@ export function StormMap() {
     const src = map?.getSource("hubs") as GeoJSONSource | undefined;
     if (!map || !src) return;
     const riskColors = [1, 2, 3, 4, 5].map((i) => cssVar(`--risk-${i}`));
-    const opColors = [cssVar("--faint"), cssVar("--warn"), cssVar("--risk-4"), cssVar("--destructive")];
+    const opColors = [cssVar("--faint"), cssVar("--warn"), cssVar("--alert"), cssVar("--destructive")];
     const hl = new Set(highlighted);
     src.setData({
       type: "FeatureCollection",
