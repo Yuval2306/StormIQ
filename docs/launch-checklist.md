@@ -18,7 +18,7 @@ Reference while you go: [deployment.md](deployment.md) (variables, troubleshooti
 2. When it is ready: **Connect** > **Transaction pooler**. Copy the URI and replace `[YOUR-PASSWORD]` with the
    password. It looks like `postgresql://postgres.<ref>:<password>@aws-0-us-east-1.pooler.supabase.com:6543/postgres`.
 
-The old Singapore project stays as it is (rollback for a week).
+The old Singapore project stays as it is for now; you pause it after the smoke test (step 10).
 
 ## 2. Copy the database (10 min)
 
@@ -127,6 +127,7 @@ commits, use GitHub's noreply address (GitHub > Settings > Emails); existing com
 
 - Point local development at the new database: in `backend/.env`, set `DATABASE_URL` to the new project's
   **Session pooler** URL (port 5432). Edit it in your editor.
-- After a week without problems, pause or delete the Singapore project. Its tables have row-level security off,
-  so until then don't share its project URL or anon key.
+- Pause the Singapore project once the smoke test (step 6) has passed: Supabase > that project > Settings >
+  General > Pause project. Its tables have row-level security off, and the repository will be public. A paused
+  project can be restored from the dashboard if you need to roll back; delete it after a week without problems.
 - Free subdomain: `is-a.dev` (pull request to their repository), then add the domain to the frontend project in Vercel.

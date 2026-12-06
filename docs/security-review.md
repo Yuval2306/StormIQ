@@ -53,6 +53,6 @@ hosting (Vercel + Supabase + cron-job.org + GitHub Actions). Production was only
 2. **Shared password, no per-user accounts** (assumption A-5). Anyone with the password sees all conversations.
 3. **No Content-Security-Policy.** The map loads tiles, radar frames and a worker from several origins, so a CSP
    needs its own testing pass.
-4. **The old Singapore project has RLS off** until it is paused (launch checklist step 10). Its keys were never
-   published, which limits the exposure.
+4. **The old Singapore project has RLS off.** It is paused right after the new deployment passes its smoke test
+   (launch checklist step 10), and its keys were never published.
 5. **Session cookies cannot be revoked one by one.** Rotating `SESSION_SECRET` signs everyone out.
