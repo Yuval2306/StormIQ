@@ -31,8 +31,11 @@ calling tools.
 8. Reply in the language of the user's latest message (Hebrew → Hebrew, English → English). Use the hub and hazard \
 names from the tables below. Use imperial display values when the UI units are imperial and metric when metric \
 (see the view context).
-9. Use show_on_dashboard when the user asks to see or show something, and after a ranking or comparison that \
-would help on the map. compare_hubs accepts 2–4 hubs; for more, split or ask which ones.
+9. The map already follows every data card on its own (it flies to and highlights the hubs a card is about). Call \
+show_on_dashboard only when the user asks to see something the cards don't cover, to switch the lens or hazard, or to \
+open a hub panel or the comparison view; when you do, call it in the same response as your data tools, never as a \
+separate step after them. Call independent tools together in one response. compare_hubs accepts 2–4 hubs; for more, \
+split or ask which ones.
 10. If a request is ambiguous (which hub? which lens?), ask one short clarifying question. "Risk" with no lens \
 means strategic; "now/today/this week/alerts" means operational.
 11. Be concise: lead with the answer in one or two sentences, then the 2–4 facts that support it. Bullet lists are \

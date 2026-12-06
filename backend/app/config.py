@@ -1,16 +1,19 @@
 """Runtime configuration from environment variables (never hard-code secrets).
 See backend/.env.example for the full list."""
+import os
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
-from pydantic import SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore",
+    # STORMIQ_ENV_FILE="" disables the .env file (tests must never read real credentials)
+    model_config = SettingsConfigDict(env_file=os.environ.get("STORMIQ_ENV_FILE", BACKEND_DIR / ".env") or None, env_file_encoding="utf-8", extra="ignore",
                                       env_ignore_empty=True)  # KEY= (blank) means "not set"
 
     environment: str = "production"               # fail closed: local dev must set ENVIRONMENT=development
@@ -36,10 +39,20 @@ class Settings(BaseSettings):
     azure_speech_key: SecretStr | None = None
     azure_speech_region: str | None = None
     daily_tts_char_cap: int = 50_000
+    daily_stt_seconds_cap: int = 1_800             # speech-to-text seconds per UTC day, all users
     # Email alerts
     resend_api_key: SecretStr | None = None
     alert_email_from: str | None = None
-    alert_email_to: list[str] = []
+    alert_email_to: Annotated[list[str], NoDecode] = []  # comma-separated: a@x.com, b@y.com
+
+    @field_validator("alert_email_to", mode="before")
+    @classmethod
+    def _split_emails(cls, v: object) -> object:
+        # Accept "a@x.com, b@y.com", "[a@x.com]" or a JSON list, so a plain address just works.
+        if isinstance(v, str):
+            v = v.strip().removeprefix("[").removesuffix("]")
+            return [p.strip().strip("\"'") for p in v.split(",") if p.strip().strip("\"'")]
+        return v
 
     @property
     def is_production(self) -> bool:

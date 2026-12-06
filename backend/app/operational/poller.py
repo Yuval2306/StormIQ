@@ -93,12 +93,16 @@ def recompute(s: Session, per_hub: dict[str, list[tuple[str, str, float, str]]],
         prev = LEVELS.index(st.level) if st else 0
         d = next_level(prev, st.below_count if st else 0, score)
         alert_ids = [aid for aid, _, p, _ in sorted(items, key=lambda x: -x[2]) if p > 0]
+        # First time we see this hub (fresh database or new hub): record the level as a baseline.
+        # Notifying would report "Normal -> High" for something that didn't just change, and a new
+        # deploy would email one message per hub already under alerts.
+        baseline = st is None
         if st is None:
             st = OperationalStatus(hub_id=hub_id)
             s.add(st)
         st.level, st.score, st.below_count, st.alert_ids, st.updated_at = LEVELS[d.level], score, d.below_count, alert_ids, now
         s.add(OperationalHistory(hub_id=hub_id, at=now, level=LEVELS[d.level], score=score))
-        if d.level != prev:
+        if d.level != prev and not baseline:
             n = Notification(hub_id=hub_id, kind="operational_level", from_level=LEVELS[prev], to_level=LEVELS[d.level],
                              direction="up" if d.level > prev else "down", alert_ids=alert_ids[:5],
                              detail={"score": score}, created_at=now)

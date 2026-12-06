@@ -21,6 +21,8 @@ export function HubChip(props: {
   lens: Lens;
   emphasis: boolean;
 }) {
+  // GSAP animates the inner chip only: the wrapper's transform carries the map position,
+  // and a tween on it would take that transform over and leave the chip behind when the camera moves.
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -32,12 +34,11 @@ export function HubChip(props: {
   const color = props.tier < 0 ? "var(--faint)" : props.lens === "operational" ? OP[props.tier] : RISK[props.tier];
   return (
     <div
-      ref={ref}
       className="absolute will-change-transform"
       style={{ transform: `translate3d(${props.x}px, ${props.y}px, 0)` }}
     >
       {props.emphasis ? (
-        <div className="glass -translate-x-1/2 -translate-y-[calc(100%+18px)] flex items-center gap-2 whitespace-nowrap rounded-full py-1 ps-2.5 pe-3 text-[13px]">
+        <div ref={ref} className="glass -translate-x-1/2 -translate-y-[calc(100%+18px)] flex items-center gap-2 whitespace-nowrap rounded-full py-1 ps-2.5 pe-3 text-[13px]">
           <span className="size-2 rounded-full" style={{ background: color }} />
           <span className="font-medium" dir="auto">{props.name}</span>
           {props.value && <span className="num text-muted-foreground">{props.value}</span>}

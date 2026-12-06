@@ -146,7 +146,8 @@ def schemas() -> list[dict[str, Any]]:
          {"hub_ids": {**hubs_arr, "description": "2 to 6 hub IDs"}}),
         ("show_on_dashboard",
          ("Control the user's dashboard (highlight hubs on the map, open a hub panel, open the comparison view, switch "
-         "lens or hazard). Use when the user asks to see/show something, or after a ranking or comparison."),
+         "lens or hazard). The map already follows data cards, so use this only for what they don't cover, and call it "
+         "in the same response as the data tools, never as a separate step."),
          {"action": {"type": "string", "enum": UI_ACTIONS}, "hub_ids": hubs_arr,
           "lens": {"type": "string", "enum": ["strategic", "operational", "unchanged"]},
           "hazard": {"type": "string", "enum": ["COMPOSITE", *HAZARDS, "unchanged"]}}),

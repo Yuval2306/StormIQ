@@ -278,6 +278,8 @@ export const useStore = create<State & Actions>()((set, get) => ({
           const ids = hubsOfCard(e.tool, e.data, e.input);
           if (ids.length) get().focus(ids);
           if (e.tool === "get_active_alerts") set({ lens: "operational" });
+          // re-weighting changes the Overall score, so the map should show Overall on the long-term lens
+          if (e.tool === "what_if_weights") set({ lens: "strategic", hazard: "COMPOSITE" });
           break;
         }
         case "ui_action":

@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from typing import Any
 
 import anthropic
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 
 from app.agent.grounding import allowed_numbers, ungrounded
 from app.agent.prompt import system_prompt, view_context
@@ -66,17 +67,24 @@ def _today_usage() -> int:
         return (u.input_tokens + u.output_tokens) if u else 0
 
 
-def _add_usage(usage: Any) -> None:
-    if usage is None:
-        return
+def _record_usage(s: Any, usage: Any) -> None:
+    """Add one model call's tokens to today's total (inside the caller's session)."""
     day = datetime.now(UTC).date()
     inp = (usage.input_tokens or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0) \
         + (getattr(usage, "cache_read_input_tokens", 0) or 0)
-    with session_scope() as s:
-        u = s.get(UsageDaily, day) or UsageDaily(day=day, input_tokens=0, output_tokens=0, tts_chars=0, stt_seconds=0.0)
-        u.input_tokens += inp
-        u.output_tokens += usage.output_tokens or 0
-        s.merge(u)
+    log.info("model call tokens: input=%s cache_write=%s cache_read=%s output=%s", usage.input_tokens,
+             getattr(usage, "cache_creation_input_tokens", 0), getattr(usage, "cache_read_input_tokens", 0),
+             usage.output_tokens)
+    u = s.get(UsageDaily, day) or UsageDaily(day=day, input_tokens=0, output_tokens=0, tts_chars=0, stt_seconds=0.0)
+    u.input_tokens += inp
+    u.output_tokens += usage.output_tokens or 0
+    s.merge(u)
+
+
+def _add_usage(usage: Any) -> None:
+    if usage is not None:
+        with session_scope() as s:
+            _record_usage(s, usage)
 
 
 def _load(conversation_id: str) -> list[Message]:
@@ -88,6 +96,37 @@ def _append(conversation_id: str, role: str, content: Any, meta: dict | None = N
     with session_scope() as s:
         seq = (s.scalar(select(func.max(Message.seq)).where(Message.conversation_id == conversation_id)) or 0) + 1
         s.add(Message(conversation_id=conversation_id, seq=seq, role=role, content=content, meta=meta or {}))
+
+
+class _Transcript:
+    """The conversation, loaded once per turn and kept in memory; every message is still written through to the
+    database as it happens. Reloading the whole history before each model call cost a database round trip per step
+    (about a second each against a distant database)."""
+
+    def __init__(self, conversation_id: str):
+        self.cid = conversation_id
+        self.items = _load(conversation_id)
+        self.seq = self.items[-1].seq if self.items else 0
+
+    def add(self, *entries: tuple[str, Any, dict | None], usage: Any = None) -> None:
+        with session_scope() as s:
+            for role, content, meta in entries:
+                self.seq += 1
+                m = Message(conversation_id=self.cid, seq=self.seq, role=role, content=content, meta=meta or {})
+                s.add(m)
+                self.items.append(m)
+            if usage is not None:
+                _record_usage(s, usage)
+
+    def update_last_meta(self, extra: dict) -> None:
+        last = self.items[-1]
+        last.meta = {**last.meta, **extra}
+        with session_scope() as s:
+            s.execute(update(Message).where(Message.conversation_id == self.cid, Message.seq == last.seq)
+                      .values(meta=last.meta))
+
+    def api_messages(self) -> list[dict]:
+        return [{"role": m.role, "content": m.content} for m in self.items]
 
 
 def _dump(blocks: list[Any]) -> list[dict]:
@@ -132,10 +171,9 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
             conversation_id = conv.id
     yield {"type": "conversation", "id": conversation_id}
 
-    history = _load(conversation_id)
-    focus = next((m.meta.get("focus", []) for m in reversed(history) if m.role == "assistant" and m.meta.get("focus")), [])
-    _append(conversation_id, "user", user_text)
-    _append(conversation_id, "system", view_context(ui_language, units, lens, selected or [], focus))
+    tr = _Transcript(conversation_id)
+    focus = next((m.meta.get("focus", []) for m in reversed(tr.items) if m.role == "assistant" and m.meta.get("focus")), [])
+    tr.add(("user", user_text, None), ("system", view_context(ui_language, units, lens, selected or [], focus), None))
 
     tools = schemas()
     sys_blocks = [{"type": "text", "text": system_prompt(), "cache_control": {"type": "ephemeral"}}]
@@ -147,19 +185,26 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
     cards: list[dict] = []
 
     for _ in range(MAX_MODEL_CALLS):
-        messages = [{"role": m.role, "content": m.content} for m in _load(conversation_id)]
+        messages = tr.api_messages()
         if turn_text and not "".join(turn_text).endswith(PARA):
             turn_text.append(PARA)
             yield {"type": "text", "delta": PARA}
+        started = time.monotonic()
         try:
             with client.messages.stream(model=settings.anthropic_model, max_tokens=MAX_TOKENS, system=sys_blocks,
                                         tools=tools, messages=messages,
-                                        output_config={"effort": settings.anthropic_effort}) as stream:
+                                        output_config={"effort": settings.anthropic_effort},
+                                        # Prompt caching (D-42): the system marker covers tools + system; the
+                                        # automatic breakpoint follows the conversation tail, so each tool step and
+                                        # each follow-up re-reads the history at the cached rate.
+                                        cache_control={"type": "ephemeral"}) as stream:
                 for event in stream:
                     if event.type == "text":
                         turn_text.append(event.text)
                         yield {"type": "text", "delta": event.text}
                 response = stream.get_final_message()
+            log.info("model call %.1fs, stop=%s, tools=%s", time.monotonic() - started, response.stop_reason,
+                     [b.name for b in response.content if b.type == "tool_use"])
         except anthropic.APIStatusError as e:
             log.warning("anthropic error %s", e.status_code)
             yield {"type": "error", "code": "upstream", "message": "The AI service returned an error. Please retry."}
@@ -167,8 +212,7 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
         except anthropic.APIConnectionError:
             yield {"type": "error", "code": "upstream", "message": "Could not reach the AI service. Please retry."}
             return
-        _add_usage(response.usage)
-        _append(conversation_id, "assistant", _dump(response.content), {"stop_reason": response.stop_reason})
+        tr.add(("assistant", _dump(response.content), {"stop_reason": response.stop_reason}), usage=response.usage)
 
         if response.stop_reason == "refusal":
             yield {"type": "error", "code": "refusal", "message": "The assistant declined this request."}
@@ -180,23 +224,19 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
         if not tool_uses:
             # ---- final answer: deterministic grounding check, one repair attempt
             answer = "".join(turn_text)  # everything shown this turn, including text streamed beside tool calls
-            results, users = _grounding_inputs(_load(conversation_id))
+            results, users = _grounding_inputs(tr.items)
             bad = ungrounded(answer, allowed_numbers(results, users))
             if bad and not repaired:
                 repaired = True
-                _append(conversation_id, "user", f"{REPAIR_PREFIX} These figures in your last answer do not appear in "
+                tr.add(("user", (f"{REPAIR_PREFIX} These figures in your last answer do not appear in "
                         f"any tool result in this conversation: {', '.join(bad)}. Restate the answer using only values "
-                        "returned by tools (call a tool if needed); if a figure is not available, say so.",
-                        {"hidden": True})
+                        "returned by tools (call a tool if needed); if a figure is not available, say so."),
+                        {"hidden": True}))
                 turn_text = []
                 yield {"type": "revise"}
                 continue
-            with session_scope() as s:
-                last = s.scalar(select(Message).where(Message.conversation_id == conversation_id)
-                                .order_by(Message.seq.desc()).limit(1))
-                if last is not None:
-                    last.meta = {**last.meta, "focus": focus_hubs, "cards": cards, "grounded": not bad, "ungrounded": bad,
-                                 "revised": repaired, "tools": sorted(used_tools)}
+            tr.update_last_meta({"focus": focus_hubs, "cards": cards, "grounded": not bad, "ungrounded": bad,
+                                 "revised": repaired, "tools": sorted(used_tools)})
             yield {"type": "done", "conversation_id": conversation_id, "grounded": not bad, "ungrounded": bad,
                    "revised": repaired, "tools": sorted(used_tools)}
             return
@@ -222,7 +262,7 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
             results.append({"type": "tool_result", "tool_use_id": b.id, "content": json.dumps(out, ensure_ascii=False),
                             **({"is_error": True} if is_error else {})})
         focus_hubs = list(dict.fromkeys(focus_hubs))[:8]
-        _append(conversation_id, "user", results)
+        tr.add(("user", results, None))
 
     yield {"type": "error", "code": "too_many_steps", "message": "The assistant needed too many steps; please rephrase."}
 

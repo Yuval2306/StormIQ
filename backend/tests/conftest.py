@@ -2,6 +2,7 @@ import os
 import tempfile
 from pathlib import Path
 
+os.environ["STORMIQ_ENV_FILE"] = ""  # never read backend/.env (real keys) in tests
 os.environ.setdefault("ENVIRONMENT", "development")
 _DB = Path(tempfile.mkdtemp()) / "test.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{_DB}"

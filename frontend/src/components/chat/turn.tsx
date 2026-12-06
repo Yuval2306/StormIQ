@@ -1,11 +1,12 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { CheckIcon, CopyIcon, RotateCcwIcon, ShieldCheckIcon, ShieldAlertIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, LoaderIcon, RotateCcwIcon, ShieldCheckIcon, ShieldAlertIcon, SquareIcon, Volume2Icon } from "lucide-react";
+import { speak, stopSpeaking, VoiceError } from "@/lib/voice";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import { Message, MessageContent } from "@/components/ui/message";
 import { Trace, TraceIcon, TraceLine, TraceTitle } from "@/components/ui/trace";
@@ -119,9 +120,55 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
               {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
               {copied ? t.copied : t.copy}
             </button>
+            <ListenButton text={turn.answer} />
           </div>
         )}
       </MessageContent>
     </Message>
+  );
+}
+
+/** Read an answer aloud (Azure neural voice in the answer's own language). */
+function ListenButton({ text }: { text: string }) {
+  const uiLang = useStore((s) => s.lang);
+  const t = dict[uiLang];
+  const [state, setState] = useState<"idle" | "loading" | "playing">("idle");
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => () => stopSpeaking(), []);
+  const lang = /[֐-׿]/.test(text) ? "he" : "en";
+  return (
+    <>
+      <button
+        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-muted hover:text-foreground"
+        aria-pressed={state === "playing"}
+        onClick={async () => {
+          if (state !== "idle") {
+            stopSpeaking();
+            setState("idle");
+            return;
+          }
+          setErr(null);
+          setState("loading");
+          try {
+            await speak(text, lang, () => setState("idle"));
+            setState("playing");
+          } catch (e) {
+            setState("idle");
+            if (!(e instanceof DOMException && e.name === "AbortError"))
+              setErr(t.voiceErr[e instanceof VoiceError && e.code !== "denied" ? e.code : "service"]);
+          }
+        }}
+      >
+        {state === "loading" ? (
+          <LoaderIcon className="size-3.5 animate-spin" />
+        ) : state === "playing" ? (
+          <SquareIcon className="size-3 fill-current" />
+        ) : (
+          <Volume2Icon className="size-3.5" />
+        )}
+        {state === "loading" ? t.loadingVoice : state === "playing" ? t.stopListening : t.listen}
+      </button>
+      {err && <span className="text-[var(--warn)]">{err}</span>}
+    </>
   );
 }

@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app.db import session_scope
 from app.models import Notification, OperationalStatus
@@ -45,6 +45,14 @@ def _feature(aid, event, zones, onset, ends):
 
 def test_poll_creates_notification_on_level_crossing():
     feats = [_feature("urn:test:1", "Hurricane Warning", ["TXZ213"], NOW, NOW + timedelta(hours=36))]
+    # the first observation of a hub is a silent baseline (a fresh deploy must not email every active alert)
+    with session_scope() as s:
+        s.execute(delete(OperationalStatus))
+    assert poll_once(feats, NOW - timedelta(minutes=20)) == []
+    with session_scope() as s:
+        assert s.get(OperationalStatus, "HOU").level == "critical"
+        s.execute(delete(OperationalStatus))
+    assert poll_once([], NOW - timedelta(minutes=10)) == []  # baseline: everything normal
     created = poll_once(feats, NOW)
     assert any(n.hub_id == "HOU" and n.to_level == "critical" and n.direction == "up" for n in created)
     # same alert next poll → no new notification
