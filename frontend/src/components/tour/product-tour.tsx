@@ -27,7 +27,7 @@ type Rect = { x: number; y: number; w: number; h: number };
 
 // The recordings are a portrait avatar centred in a 16:9 frame; a 4:5 crop shows exactly the portrait
 // (no side bars, no watermark), at either card size.
-const CARD_W = { hero: 340, step: 264 };
+const CARD_W = { hero: 340, step: 288 }; // step: room for Skip + Back + Next in English, plus the Next nudge ring
 
 function targetRect(target: string | null, pad: number): Rect | null {
   if (!target) return null;

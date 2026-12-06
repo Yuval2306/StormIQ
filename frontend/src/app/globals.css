@@ -327,6 +327,36 @@
 }
 .tour-fresh .tour-cta::after { animation: cta-ring 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite; }
 .tour-fresh .tour-cta-icon { animation: cta-nudge 3.2s ease-in-out 1.2s infinite; }
+/* The pointing hand under Take a Tour (tour-hand.tsx animates it). Shown only to first-time visitors.
+   The fingertip of lucide's Pointer sits at (8, 2) of 24, so the hand is placed to touch the play badge. */
+.tour-hand {
+  --hand-fill: #fff;
+  --hand-ink: var(--foreground);
+  position: absolute;
+  top: calc(100% - 3px);
+  inset-inline-start: 7px;
+  z-index: 50;
+  display: none;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+}
+.dark .tour-hand { --hand-fill: var(--foreground); --hand-ink: var(--background); }
+.tour-fresh .tour-hand { display: block; }
+.tour-hand .hand { display: block; transform-origin: 30% 10%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.28)); }
+.tour-hand svg { width: 26px; height: 26px; fill: var(--hand-fill); stroke: var(--hand-ink); }
+[dir="rtl"] .tour-hand svg { transform: scaleX(-1); }
+.tour-hand .ripple {
+  position: absolute;
+  top: -5px;
+  inset-inline-start: 3px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--iris);
+  border-radius: 999px;
+  opacity: 0;
+}
+
 @keyframes cta-ring {
   0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--iris) 55%, transparent); }
   55%, 100% { box-shadow: 0 0 0 11px color-mix(in oklab, var(--iris) 0%, transparent); }
