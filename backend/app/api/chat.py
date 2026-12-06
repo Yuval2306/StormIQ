@@ -42,17 +42,42 @@ def chat(body: ChatIn) -> StreamingResponse:
 
 @router.get("/conversations/{conversation_id}")
 def conversation(conversation_id: str) -> dict:
-    """User-visible transcript: user text + assistant text (no tool/system/thinking blocks)."""
+    """User-visible transcript, one assistant entry per turn, matching what was streamed live:
+    all text of the turn (minus any answer superseded by the grounding repair) plus its data cards."""
     with session_scope() as s:
-        if s.get(Conversation, conversation_id) is None:
+        conv = s.get(Conversation, conversation_id)
+        if conv is None:
             raise HTTPException(404, "conversation not found")
-        out = []
+        out: list[dict] = []
+        parts: list[str] = []
+        final_meta: dict = {}
+
+        def flush() -> None:
+            if parts or final_meta.get("cards"):
+                out.append({"role": "assistant", "text": "\n\n".join(p.strip() for p in parts if p.strip()),
+                            "cards": final_meta.get("cards", []), "grounded": final_meta.get("grounded"),
+                            "revised": final_meta.get("revised", False)})
+
         for m in s.scalars(select(Message).where(Message.conversation_id == conversation_id).order_by(Message.seq)):
-            if m.role == "user" and isinstance(m.content, str) and not m.content.startswith(REPAIR_PREFIX):
+            if m.role == "user" and isinstance(m.content, str):
+                if m.content.startswith(REPAIR_PREFIX):
+                    parts = []  # the answer before the repair was replaced; it was cleared on screen too
+                    continue
+                flush()
+                parts, final_meta = [], {}
                 out.append({"role": "user", "text": m.content})
             elif m.role == "assistant" and isinstance(m.content, list):
                 text = "".join(b.get("text", "") for b in m.content if b.get("type") == "text")
-                if text and not any(b.get("type") == "tool_use" for b in m.content):
-                    out.append({"role": "assistant", "text": text, "grounded": m.meta.get("grounded"),
-                                "revised": m.meta.get("revised", False)})
-        return {"id": conversation_id, "messages": out}
+                if text:
+                    parts.append(text)
+                if "cards" in m.meta:
+                    final_meta = m.meta
+        flush()
+        return {"id": conversation_id, "title": conv.title, "messages": out}
+
+
+@router.get("/conversations")
+def conversations(limit: int = 30) -> dict:
+    with session_scope() as s:
+        rows = s.scalars(select(Conversation).order_by(Conversation.created_at.desc()).limit(min(limit, 100)))
+        return {"conversations": [{"id": c.id, "title": c.title, "created_at": c.created_at.isoformat()} for c in rows]}

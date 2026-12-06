@@ -23,12 +23,14 @@ class Settings(BaseSettings):
     database_url: str | None = None                # Supabase Postgres (postgresql+psycopg://...)
     snapshot_path: Path = BACKEND_DIR / "data/snapshots/hubs_probe_2026-12-06.json"
     snapshot_as_of: str = "2026-12-06"
+    storms_path: Path = BACKEND_DIR / "data/snapshots/storms_100km_2026-12-06.json"  # scripts/build_storm_history.py
     hubs_csv: Path = BACKEND_DIR / "data/hubs.csv"
     nws_user_agent: str = "StormIQ/0.1 (logistics weather risk)"
     # AI
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: str = "low"
+    agent_dev_model: bool = False                  # dev only: scripted stand-in when no API key (UI work)
     daily_token_cap: int = 2_000_000               # input+output tokens per UTC day, all users
     # Voice
     azure_speech_key: SecretStr | None = None

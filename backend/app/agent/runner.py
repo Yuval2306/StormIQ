@@ -1,7 +1,7 @@
 """Agent turn runner: manual streaming tool loop over the Anthropic Messages API.
 
 Yields UI events (dicts) that the API layer serialises as SSE:
-  conversation · tool_status · ui_action · text · revise · done · error
+  conversation · tool_status · ui_action · card · text · revise · done · error
 History is append-only and verbatim (preserved thinking needs the exact prior
 content); per-turn context is appended as a role:"system" message.
 """
@@ -26,6 +26,7 @@ from app.models import Conversation, Message, UsageDaily
 log = logging.getLogger("stormiq.agent")
 MAX_MODEL_CALLS = 8
 MAX_TOKENS = 8000
+PARA = "\n\n"
 REPAIR_PREFIX = "[StormIQ automatic grounding check — not written by the user]"
 TOOL_STATUS = {
     "rank_hubs": ("Ranking hubs…", "מדרג מרכזים…"),
@@ -34,7 +35,14 @@ TOOL_STATUS = {
     "get_active_alerts": ("Checking active NWS alerts…", "בודק התרעות פעילות…"),
     "explain_methodology": ("Looking up the methodology…", "בודק את המתודולוגיה…"),
     "show_on_dashboard": ("Updating the dashboard…", "מעדכן את הלוח…"),
+    "what_if_weights": ("Re-ranking with new weights…", "מדרג מחדש עם משקלים חדשים…"),
+    "get_storm_history": ("Pulling the storm record…", "שולף היסטוריית סופות…"),
+    "shared_storms": ("Checking storms that hit both hubs…", "בודק סופות משותפות…"),
 }
+# Tools whose results are rendered as data cards in the answer. Cards are built
+# from the deterministic tool output, never from the model's prose.
+CARD_TOOLS = {"rank_hubs", "get_hub_risk", "compare_hubs", "get_active_alerts", "what_if_weights",
+              "get_storm_history", "shared_storms"}
 
 
 class AgentUnavailable(RuntimeError):
@@ -42,7 +50,11 @@ class AgentUnavailable(RuntimeError):
 
 
 def _client() -> anthropic.Anthropic:
-    key = get_settings().anthropic_api_key
+    settings = get_settings()
+    key = settings.anthropic_api_key
+    if key is None and settings.environment == "development" and settings.agent_dev_model:
+        from app.agent.devmodel import DevClient  # UI development only; see devmodel.py
+        return DevClient()  # type: ignore[return-value]
     if key is None:
         raise AgentUnavailable("The AI assistant is not configured (missing ANTHROPIC_API_KEY).")
     return anthropic.Anthropic(api_key=key.get_secret_value(), max_retries=2)
@@ -132,9 +144,13 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
     turn_text: list[str] = []
     used_tools: set[str] = set()
     focus_hubs: list[str] = []
+    cards: list[dict] = []
 
     for _ in range(MAX_MODEL_CALLS):
         messages = [{"role": m.role, "content": m.content} for m in _load(conversation_id)]
+        if turn_text and not "".join(turn_text).endswith(PARA):
+            turn_text.append(PARA)
+            yield {"type": "text", "delta": PARA}
         try:
             with client.messages.stream(model=settings.anthropic_model, max_tokens=MAX_TOKENS, system=sys_blocks,
                                         tools=tools, messages=messages,
@@ -163,7 +179,7 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
             return
         if not tool_uses:
             # ---- final answer: deterministic grounding check, one repair attempt
-            answer = "".join(b.text for b in response.content if b.type == "text")
+            answer = "".join(turn_text)  # everything shown this turn, including text streamed beside tool calls
             results, users = _grounding_inputs(_load(conversation_id))
             bad = ungrounded(answer, allowed_numbers(results, users))
             if bad and not repaired:
@@ -179,7 +195,7 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
                 last = s.scalar(select(Message).where(Message.conversation_id == conversation_id)
                                 .order_by(Message.seq.desc()).limit(1))
                 if last is not None:
-                    last.meta = {**last.meta, "focus": focus_hubs, "grounded": not bad, "ungrounded": bad,
+                    last.meta = {**last.meta, "focus": focus_hubs, "cards": cards, "grounded": not bad, "ungrounded": bad,
                                  "revised": repaired, "tools": sorted(used_tools)}
             yield {"type": "done", "conversation_id": conversation_id, "grounded": not bad, "ungrounded": bad,
                    "revised": repaired, "tools": sorted(used_tools)}
@@ -199,6 +215,10 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
                     focus_hubs += [h["hub_id"] for h in out.get("hubs", [])[:5]]
             if ui:
                 yield {"type": "ui_action", **ui}
+            if not is_error and b.name in CARD_TOOLS:
+                card = {"id": b.id, "tool": b.name, "input": b.input, "data": out}
+                cards.append(card)
+                yield {"type": "card", **card}
             results.append({"type": "tool_result", "tool_use_id": b.id, "content": json.dumps(out, ensure_ascii=False),
                             **({"is_error": True} if is_error else {})})
         focus_hubs = list(dict.fromkeys(focus_hubs))[:8]

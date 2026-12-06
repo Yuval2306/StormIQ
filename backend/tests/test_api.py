@@ -65,3 +65,24 @@ def test_chat_without_key_streams_error(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "anthropic_api_key", None)
     r = client.post("/api/chat", json={"message": "hello"})
     assert r.status_code == 200 and "not_configured" in r.text
+
+
+def test_transcript_has_cards_and_hides_superseded(client, monkeypatch):
+    from anthropic.types import TextBlock, ToolUseBlock
+    from pydantic import SecretStr
+
+    from app.agent import runner
+    from tests.test_agent import FakeClient, _msg
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", SecretStr("x"))
+    fc = FakeClient([
+        _msg([ToolUseBlock(type="tool_use", id="t1", name="get_hub_risk", input={"hub_id": "MIA", "lens": "strategic"})],
+             "tool_use"),
+        _msg([TextBlock(type="text", text="Miami is 12.3.")], "end_turn"),
+        _msg([TextBlock(type="text", text="Miami is 46.6 overall.")], "end_turn"),
+    ])
+    monkeypatch.setattr(runner, "_client", lambda: fc)
+    cid = next(e["id"] for e in list(runner.run_turn(None, "Miami?")) if e["type"] == "conversation")
+    msgs = client.get(f"/api/conversations/{cid}").json()["messages"]
+    assert [m["role"] for m in msgs] == ["user", "assistant"]
+    assert msgs[1]["text"] == "Miami is 46.6 overall." and msgs[1]["cards"][0]["tool"] == "get_hub_risk"
+    assert client.get("/api/conversations").json()["conversations"]

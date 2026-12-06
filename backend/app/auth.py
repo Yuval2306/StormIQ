@@ -63,7 +63,9 @@ class LoginBody(BaseModel):
 @router.post("/login", status_code=204)
 def login(body: LoginBody, request: Request, response: Response) -> None:
     s = get_settings()
-    ip = request.client.host if request.client else "unknown"
+    # Behind the Vercel proxy every request comes from Vercel; the first X-Forwarded-For hop is the browser.
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    ip = fwd or (request.client.host if request.client else "unknown")
     q, now = _attempts[ip], time.time()
     while q and now - q[0] > WINDOW_S:
         q.popleft()
@@ -75,7 +77,7 @@ def login(body: LoginBody, request: Request, response: Response) -> None:
         q.append(now)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong password")
     response.set_cookie(COOKIE, make_token(), max_age=s.session_ttl_hours * 3600, httponly=True,
-                        secure=s.is_production, samesite="none" if s.is_production else "lax", path="/")
+                        secure=s.is_production, samesite="lax", path="/")
 
 
 @router.post("/logout", status_code=204)

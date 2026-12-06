@@ -5,6 +5,7 @@ from pathlib import Path
 os.environ.setdefault("ENVIRONMENT", "development")
 _DB = Path(tempfile.mkdtemp()) / "test.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{_DB}"
+os.environ["AGENT_DEV_MODEL"] = "false"  # tests never use the scripted dev model unless they opt in
 
 import pytest
 

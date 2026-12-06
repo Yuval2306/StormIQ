@@ -106,3 +106,52 @@ def test_daily_cap(fake, monkeypatch):
 @pytest.fixture(autouse=True)
 def _key(monkeypatch):
     monkeypatch.setattr(get_settings(), "anthropic_api_key", SecretStr("test"))
+
+
+def test_cards_and_whole_turn_grounding(fake):
+    fake([
+        _msg([TextBlock(type="text", text="Checking 99.9 first."),
+              ToolUseBlock(type="tool_use", id="t1", name="compare_hubs",
+                           input={"hub_ids": ["MIA", "TPA"], "lens": "strategic"})], "tool_use"),
+        _msg([TextBlock(type="text", text="Tampa is lower at 39.1.")], "end_turn"),
+        _msg([TextBlock(type="text", text="Tampa is lower at 39.1.")], "end_turn"),
+    ])
+    ev = list(runner.run_turn(None, "Miami vs Tampa"))
+    cards = [e for e in ev if e["type"] == "card"]
+    assert len(cards) == 1 and cards[0]["tool"] == "compare_hubs" and "strategic" in cards[0]["data"]
+    # the 99.9 streamed beside the tool call is checked too, so a repair happens
+    assert any(e["type"] == "revise" for e in ev) and ev[-1]["grounded"]
+
+
+def test_dev_model_streams_real_tool_cards(monkeypatch):
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", None)
+    monkeypatch.setattr(get_settings(), "agent_dev_model", True)
+    monkeypatch.setattr("app.agent.devmodel.time.sleep", lambda s: None)
+    ev = list(runner.run_turn(None, "Compare Miami and Tampa"))
+    assert any(e["type"] == "card" and e["tool"] == "compare_hubs" for e in ev)
+    assert ev[-1]["type"] == "done" and ev[-1]["grounded"]
+
+
+def test_what_if_tool():
+    from app.agent.tools import run_tool
+    r, err, _ = run_tool("what_if_weights", {"base_preset": "default", "top_n": 3,
+                                             "multipliers": {"HUR": 1, "FLD": 2, "WIN": 1, "HEAT": 1, "COLD": 1}})
+    assert not err and r["weights_after"]["FLD"] == 0.4 and len(r["hubs"]) == 3
+    _, err, _ = run_tool("what_if_weights", {"base_preset": "default", "top_n": 3,
+                                             "multipliers": {"HUR": 0, "FLD": 0, "WIN": 0, "HEAT": 0, "COLD": 0}})
+    assert err
+
+
+def test_storm_tools_match_score_inputs():
+    from app.agent.tools import run_tool
+    from app.services.strategic import strategic_view
+    r, err, _ = run_tool("get_storm_history", {"hub_id": "TPA"})
+    assert not err
+    hur = next(c for c in strategic_view("default").results["TPA"].hazards[__import__("app.scoring.methodology",
+               fromlist=["Hazard"]).Hazard.HUR].contributions if c.key == "hu_passes_100km")
+    assert sum(s["hurricane_force"] for s in r["storms"]) == r["hurricane_force_count"]
+    assert hur.raw is not None and r["hurricane_force_count"] > 0
+    r, err, _ = run_tool("shared_storms", {"hub_ids": ["JAX", "SAV"]})
+    assert not err and r["pairs"][0]["shared_hurricane_force"] >= 1
+    _, err, _ = run_tool("shared_storms", {"hub_ids": ["JAX"]})
+    assert err

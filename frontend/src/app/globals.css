@@ -1,26 +1,236 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), var(--font-hebrew), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans), var(--font-hebrew), ui-sans-serif, system-ui, sans-serif;
+  --color-iris: var(--iris);
+  --color-cyan: var(--cyan);
+  --color-glass: var(--glass);
+  --color-surface: var(--surface);
+  --color-faint: var(--faint);
+  --color-risk-1: var(--risk-1);
+  --color-risk-2: var(--risk-2);
+  --color-risk-3: var(--risk-3);
+  --color-risk-4: var(--risk-4);
+  --color-risk-5: var(--risk-5);
+  --color-hub-1: var(--hub-1);
+  --color-hub-2: var(--hub-2);
+  --color-hub-3: var(--hub-3);
+  --color-hub-4: var(--hub-4);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * StormIQ tokens. Two selected themes (not an automatic flip):
+ *  - "Night" (default): deep atmosphere, the map glows; the agent is the light source (iris→cyan).
+ *  - "Day": bright paper, crisp ink.
+ * Risk ramp = one-hue ordinal (validated with the dataviz validator for both surfaces).
+ * Hub series = fixed categorical order (validated; light needs direct labels, which every chart has).
+ */
+:root {
+  --radius: 0.875rem;
+  --background: #f3f5fa;
+  --surface: #ffffff;
+  --foreground: #0b1020;
+  --card: #ffffff;
+  --card-foreground: #0b1020;
+  --popover: #ffffff;
+  --popover-foreground: #0b1020;
+  --primary: #4b3ce6;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e8f2;
+  --secondary-foreground: #0b1020;
+  --muted: #eceff6;
+  --muted-foreground: #525d74;
+  --faint: #6b7590;
+  --accent: #e9e7ff;
+  --accent-foreground: #2a1fa8;
+  --destructive: #c8341f;
+  --border: #dde2ec;
+  --input: #d3d9e6;
+  --ring: #4b3ce6;
+  --glass: rgb(255 255 255 / 0.72);
+  --iris: #4b3ce6;
+  --cyan: #0a8fb3;
+  --good: #1d7a3e;
+  --warn: #9a5b00;
+  --risk-1: #f39a63;
+  --risk-2: #e5733d;
+  --risk-3: #cc4f22;
+  --risk-4: #a5361a;
+  --risk-5: #6f2412;
+  --hub-1: #257de0;
+  --hub-2: #f47230;
+  --hub-3: #00b894;
+  --hub-4: #f2a600;
+  --chart-1: var(--hub-1);
+  --chart-2: var(--hub-2);
+  --chart-3: var(--hub-3);
+  --chart-4: var(--hub-4);
+  --chart-5: var(--iris);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --shadow-float: 0 1px 1px rgb(11 16 32 / 0.04), 0 8px 24px -6px rgb(11 16 32 / 0.12);
+  --aura: radial-gradient(120% 60% at 0% 0%, rgb(75 60 230 / 0.07), transparent 60%),
+    radial-gradient(90% 50% at 100% 0%, rgb(10 143 179 / 0.06), transparent 60%);
+}
+
+.dark {
+  --background: #060912;
+  --surface: #0d1322;
+  --foreground: #edf1fb;
+  --card: #111829;
+  --card-foreground: #edf1fb;
+  --popover: #121a2c;
+  --popover-foreground: #edf1fb;
+  --primary: #8f80ff;
+  --primary-foreground: #0b0a24;
+  --secondary: #182136;
+  --secondary-foreground: #edf1fb;
+  --muted: #151d31;
+  --muted-foreground: #a3adc6;
+  --faint: #7f8aa6;
+  --accent: #1d1a45;
+  --accent-foreground: #cfc8ff;
+  --destructive: #ff6b5a;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #8f80ff;
+  --glass: rgb(13 19 34 / 0.66);
+  --iris: #8f80ff;
+  --cyan: #46d3f2;
+  --good: #53c27a;
+  --warn: #f0b44c;
+  --risk-1: #7a3a22;
+  --risk-2: #b04e27;
+  --risk-3: #e0672f;
+  --risk-4: #f78d58;
+  --risk-5: #ffb48a;
+  --hub-1: #338ced;
+  --hub-2: #e76624;
+  --hub-3: #00a888;
+  --hub-4: #d28e05;
+  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --aura: radial-gradient(120% 60% at 0% 0%, rgb(143 128 255 / 0.14), transparent 60%),
+    radial-gradient(90% 50% at 100% 0%, rgb(70 211 242 / 0.08), transparent 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--iris) 30%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-float);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  /* The agent's signature: an iris→cyan light reserved for the assistant's presence. */
+  .agent-light {
+    background: conic-gradient(from var(--spin, 0deg), var(--iris), var(--cyan), var(--iris));
+  }
+  .prose-answer {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .prose-answer p { margin: 0 0 0.85em; }
+  .prose-answer p:last-child { margin-bottom: 0; }
+  .prose-answer strong { font-weight: 600; color: var(--foreground); }
+  .prose-answer ul, .prose-answer ol { margin: 0 0 0.85em; padding-inline-start: 1.25em; display: grid; gap: 0.3em; }
+  .prose-answer ul { list-style: disc; }
+  .prose-answer ol { list-style: decimal; }
+  .prose-answer li::marker { color: var(--faint); }
+  .prose-answer h3 { font-size: 1.05rem; font-weight: 600; margin: 1.1em 0 0.4em; }
+  .prose-answer code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--muted); }
+}
+
+.maplibregl-ctrl-attrib {
+  background: transparent !important;
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a { color: var(--faint) !important; }
+.maplibregl-ctrl-bottom-right { inset-inline-end: 8px; }
+/* keep the credits behind the (i) button so they never sit on the radar scrubber; hover or focus opens them */
+.maplibregl-ctrl-attrib.maplibregl-compact-show:not(:hover):not(:focus-within) .maplibregl-ctrl-attrib-inner { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+@property --spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-border {
+  to { --spin: 360deg; }
 }

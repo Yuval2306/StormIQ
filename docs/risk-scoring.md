@@ -279,6 +279,21 @@ The operational score is computed every 10 minutes from NWS active alerts (`stat
 
 ---
 
+## Storm history and shared-storm exposure
+
+**Informational only. Nothing here feeds any score.** The storm list is the individual HURDAT2 storms behind the two hurricane counts in §3. It drives the drill-down ("the 8 hurricane-force storms behind Tampa's count") and the map's track layer. Shared-storm exposure asks how often two hubs were hit by the same storm, for example whether Savannah is a safe backup for Jacksonville.
+
+- **Data:** `backend/data/snapshots/storms_100km_2026-12-06.json`, built by `backend/scripts/build_storm_history.py`. The script uses the same HURDAT2 files, parsing, 10 km track interpolation, distance and wind thresholds as the snapshot probe. It refuses to write the file unless all 40 hubs reproduce the snapshot counts exactly. A test checks this as well.
+- **Storm within 100 km:** any interpolated track point (points about 10 km apart) came within 100 km of the hub since 1950. *Closest distance* is measured to those interpolated points.
+- **Hurricane-force / TS-force at a hub:** some point within 100 km had wind ≥ 64 kt / ≥ 34 kt, whatever the storm's tropical or extratropical status. These flags are exactly what the §3 counts count. Every hurricane-force storm is also TS-force. Storms that came within 100 km only below 34 kt are listed but count toward neither number.
+- **Intensity near the hub:** the highest interpolated wind within 100 km, floored to whole knots. **Category** is the Saffir-Simpson label for that wind (TD < 34 kt, TS 34–63, CAT1 64–82, CAT2 83–95, CAT3 96–112, CAT4 113–136, CAT5 ≥ 137). It is a wind label only, applied whatever the storm's status at that point. A few weak systems (9 hub rows, all below 34 kt) have stretches with no HURDAT2 wind estimate. Those stretches are left out of the displayed wind and marked `wind_missing`; none of them affects a count.
+- **Tracks:** 6-hourly best-track points (00, 06, 12, 18 UTC), lat/lon rounded to 2 decimals, with wind in kt.
+- **Shared hurricane-force storms (hubs A, B):** storms that were hurricane-force within 100 km of both A and B. **Shared TS-force storms** are the same with ≥ 34 kt, so they include the shared hurricane-force storms. A shared storm need not have hit both hubs at the same time or with the same intensity.
+- **Share** = shared hurricane-force storms ÷ the smaller of A's and B's hurricane-force counts. It is null when that count is 0. The share is symmetric. A share of 1.0 means every hurricane-force storm at the less-exposed hub also hit the other hub. `share_ts_force` is the same calculation with TS-force storms. Example: JAX has 7 hurricane-force storms and SAV has 5. They share 2, David (1979) and Matthew (2016), so the share is 2 ÷ 5 = 0.4. They share 19 TS-force storms, so `share_ts_force` is 19 ÷ 31 = 0.61.
+- **Caveat:** small counts make the share coarse (one storm can move it by 0.2 or more). It describes the past 76 seasons, not a probability.
+
+---
+
 ## 8. Known limitations (v1)
 
 | # | Limitation | Effect | Mitigation / plan |

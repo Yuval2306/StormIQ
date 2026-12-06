@@ -31,6 +31,7 @@ SOURCES = {
         {"name": "FEMA National Risk Index", "period": "Dec 2025"},
     ],
     "operational": [{"name": "NOAA NWS active alerts (api.weather.gov)", "period": "live"}],
+    "storms": [{"name": "NOAA NHC HURDAT2", "period": "1950–2025"}],
 }
 
 
@@ -68,6 +69,20 @@ class GetActiveAlertsIn(_In):
 class ExplainMethodologyIn(_In):
     topic: Literal["overview", "indicators", "normalization", "weights_and_composite", "missing_data",
                    "uncertainty_and_confidence", "operational_levels", "limitations"]
+
+
+class WhatIfWeightsIn(_In):
+    base_preset: Literal["default", "equal", "asset_protection", "continuity"]
+    multipliers: dict[str, float]
+    top_n: int
+
+
+class GetStormHistoryIn(_In):
+    hub_id: str
+
+
+class SharedStormsIn(_In):
+    hub_ids: list[str]
 
 
 class ShowOnDashboardIn(_In):
@@ -109,6 +124,26 @@ def schemas() -> list[dict[str, Any]]:
          {"hub_ids": hubs_arr}),
         ("explain_methodology", "Versioned explanation of how StormIQ computes scores.",
          {"topic": {"type": "string", "enum": METHOD_TOPICS}}),
+        ("what_if_weights",
+         ("What-if analysis: change how much each hazard matters and see how the overall ranking moves. Multiply "
+          "each hazard's weight in a base preset (1 = unchanged, 2 = twice as important, 0 = ignore); the code "
+          "renormalises the weights and returns before/after scores, ranks and rank changes. Never do this arithmetic "
+          "yourself."),
+         {"base_preset": {"type": "string", "enum": PRESETS},
+          "multipliers": {"type": "object", "description": "Weight multiplier per hazard, 0–5",
+                          "properties": {h: {"type": "number"} for h in HAZARDS},
+                          "required": HAZARDS, "additionalProperties": False},
+          "top_n": {"type": "integer", "description": "How many hubs to return, by new rank (1–40)"}}),
+        ("get_storm_history",
+         ("The individual hurricanes and tropical storms behind a hub's hurricane score: every storm that passed "
+          "within 100 km since 1950 at tropical-storm force or stronger, with name, year, closest distance and "
+          "intensity near the hub. The counts are the exact inputs of the score."),
+         {"hub_id": hub}),
+        ("shared_storms",
+         ("Shared-storm exposure between 2–6 hubs: how many hurricanes / tropical storms came within 100 km of BOTH "
+          "hubs of each pair, which ones, and the share of the smaller hub's hurricanes that also hit the other. Use "
+          "for backup-site and redundancy questions. Informational: it does not feed any score."),
+         {"hub_ids": {**hubs_arr, "description": "2 to 6 hub IDs"}}),
         ("show_on_dashboard",
          ("Control the user's dashboard (highlight hubs on the map, open a hub panel, open the comparison view, switch "
          "lens or hazard). Use when the user asks to see/show something, or after a ranking or comparison."),
@@ -342,6 +377,65 @@ def explain_methodology(a: ExplainMethodologyIn) -> dict:
     return {"methodology_version": METHODOLOGY_VERSION, "topic": a.topic, "text": METHODOLOGY_TEXT[a.topic]}
 
 
+def what_if_weights(a: WhatIfWeightsIn) -> dict:
+    if not 1 <= a.top_n <= 40:
+        raise ToolInputError(f"top_n must be between 1 and 40; got {a.top_n}")
+    mult = {Hazard(h): a.multipliers.get(h, 1.0) for h in HAZARDS}
+    if set(a.multipliers) - set(HAZARDS):
+        raise ToolInputError(f"unknown hazard keys: {sorted(set(a.multipliers) - set(HAZARDS))}")
+    if any(not 0 <= m <= 5 for m in mult.values()) or not any(mult.values()):
+        raise ToolInputError("multipliers must be between 0 and 5, and at least one must be above 0")
+    before = strategic_view(a.base_preset)
+    after = strategic_view(None, {h: before.weights[h] * mult[h] for h in mult})
+    rows = []
+    for e in after.composite_rank:
+        b = before.entry(e.hub_id)
+        rb, ra = before.results[e.hub_id], after.results[e.hub_id]
+        rows.append({**_hub_ref(e.hub_id), "rank_before": b.rank if b else None, "rank_after": e.rank,
+                     "rank_change": (b.rank - e.rank) if b else None,
+                     "score_before": rb.composite, "score_after": ra.composite,
+                     "score_change": None if rb.composite is None or ra.composite is None
+                     else round(ra.composite - rb.composite, 1),
+                     "band_after": ra.composite_band, "tied_with_after": e.tied_with})
+    movers = sorted((r for r in rows if r["rank_change"]), key=lambda r: -abs(r["rank_change"]))[:5]
+    return {"base_preset": a.base_preset,
+            "weights_before": {k.value: round(w, 3) for k, w in before.weights.items()},
+            "weights_after": {k.value: round(w, 3) for k, w in after.weights.items()},
+            "weights_before_pct": {k.value: round(w * 100, 1) for k, w in before.weights.items()},
+            "weights_after_pct": {k.value: round(w * 100, 1) for k, w in after.weights.items()},
+            "hubs": rows[:a.top_n], "biggest_moves": movers,
+            "note": "rank_change > 0 means the hub moved up (higher relative risk). Hubs within 2.5 points are tied."}
+
+
+def get_storm_history(a: GetStormHistoryIn) -> dict:
+    from app.storms import storm_history
+
+    (hid,) = _check_hubs([a.hub_id])
+    h = storm_history(hid)
+    storms = [{k: s[k] for k in ("storm_id", "name", "year", "min_distance_km", "max_wind_kt", "category",
+                                 "hurricane_force")} for s in h["storms"] if s["ts_force"]]
+    return {**_hub_ref(hid), "radius_km": h["radius_km"], "since_year": h["since_year"],
+            "hurricane_force_count": h["hurricane_force_count"], "ts_force_count": h["ts_force_count"],
+            "storms": storms,
+            "note": "ts_force_count includes the hurricane-force storms. max_wind_kt is the strongest wind within "
+                    "100 km of the hub, not the storm's peak."}
+
+
+def shared_storms(a: SharedStormsIn) -> dict:
+    from app.storms import shared_storms as _shared
+
+    ids = _check_hubs(a.hub_ids)
+    if not 2 <= len(ids) <= 6:
+        raise ToolInputError(f"shared_storms accepts 2–6 hubs; got {len(ids)}")
+    r = _shared(ids)
+    for p in r["pairs"]:
+        p["shared_storms"] = p["shared_storms"][:12]
+        p["share_pct"] = None if p["share"] is None else round(p["share"] * 100)  # display value; quote this
+    return {"hubs": [_hub_ref(h) for h in ids], "counts": r["counts"], "pairs": r["pairs"],
+            "definitions": r["definitions"], "radius_km": r["radius_km"], "since_year": r["since_year"],
+            "informational_only": True}
+
+
 def show_on_dashboard(a: ShowOnDashboardIn) -> dict:
     ids = _check_hubs(a.hub_ids)
     if a.action in ("open_hub",) and len(ids) != 1:
@@ -357,6 +451,9 @@ REGISTRY = {
     "compare_hubs": (CompareHubsIn, compare_hubs, "strategic"),
     "get_active_alerts": (GetActiveAlertsIn, get_active_alerts, "operational"),
     "explain_methodology": (ExplainMethodologyIn, explain_methodology, None),
+    "what_if_weights": (WhatIfWeightsIn, what_if_weights, "strategic"),
+    "get_storm_history": (GetStormHistoryIn, get_storm_history, "storms"),
+    "shared_storms": (SharedStormsIn, shared_storms, "storms"),
     "show_on_dashboard": (ShowOnDashboardIn, show_on_dashboard, None),
 }
 
