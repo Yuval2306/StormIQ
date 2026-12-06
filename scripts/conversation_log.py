@@ -23,6 +23,8 @@ def clean(text: str) -> str:
     text = re.sub(r"<pasted_content[^>]*>|</pasted_content[^>]*>", "", text)
     text = re.sub(r"<artifact-view-context[^>]*>.*?</artifact-view-context>", "", text, flags=re.S)
     text = re.sub(r"<artifact-content-authored-by-others/>", "", text)
+    text = re.sub(r"<task-notification>.*?</task-notification>", "", text, flags=re.S)  # background-task events
+    text = re.sub(r"<agent-message[^>]*>.*?</agent-message>", "", text, flags=re.S)  # subagent reports
     return text.strip()
 
 
@@ -44,6 +46,12 @@ def main(export_zip: str, out_path: str) -> None:
                 rows.append(("Note", d["timestamp"], "_The context window filled up here. Claude Code summarized the "
                                                      "conversation so far and the work continued from that summary._"))
             elif txt:
+                rows.append(("User", d["timestamp"], txt))
+        elif (d.get("type") == "attachment" and (d.get("attachment") or {}).get("type") == "queued_command"
+              and d["attachment"].get("commandMode") == "prompt"):
+            # a message the user sent while Claude was working; it reaches Claude mid-turn
+            txt = clean(str(d["attachment"].get("prompt") or ""))
+            if txt:
                 rows.append(("User", d["timestamp"], txt))
         elif d.get("type") == "assistant":
             txt = "\n".join(b.get("text", "") for b in (msg.get("content") or []) if b.get("type") == "text").strip()

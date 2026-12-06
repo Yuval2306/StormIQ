@@ -36,7 +36,7 @@ Agent evaluation cases live in `backend/evals/`.
 Prerequisites: Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 22 with pnpm 10.
 
 ```powershell
-cd backend; Copy-Item .env.example .env; uv run alembic upgrade head; uv run python -m app.seed
+cd backend; if (-not (Test-Path .env)) { Copy-Item .env.example .env }; uv run alembic upgrade head; uv run python -m app.seed
 ```
 ```powershell
 cd backend; uv run python -m app.history.weather ingest --since 1995-01-01
@@ -47,7 +47,7 @@ cd backend; uv run uvicorn app.main:app --reload --port 8000
 ```powershell
 cd frontend; pnpm install; pnpm dev
 ```
-Then open http://localhost:3000. The first command creates a local SQLite database (`backend/stormiq-dev.db`, used
+Then open http://localhost:3000. These steps are for a fresh clone. The first command creates a local SQLite database (`backend/stormiq-dev.db`, used
 while `DATABASE_URL` is blank) and loads the 40 hubs and their hazard inputs. The second loads the daily weather
 history; it is optional (only the weather-history questions need it) and takes a while. Every key in `backend/.env`
 is optional locally: features whose key is missing stay off (for example, the chat needs `ANTHROPIC_API_KEY`).
