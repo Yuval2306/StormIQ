@@ -133,7 +133,7 @@ export function ViewDataButton({ evidence }: { evidence: Evidence[] }) {
           {evidence.map((ev) => (
             <section key={ev.id} className="flex flex-col gap-2">
               <h4 className="text-sm font-semibold">{ev.tool}</h4>
-              <p className="text-xs text-muted-foreground" dir="ltr">
+              <p className="text-xs break-all text-muted-foreground" dir="ltr">
                 {t.asked}: {JSON.stringify(ev.input)}
               </p>
               <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-1 text-xs" dir="ltr">

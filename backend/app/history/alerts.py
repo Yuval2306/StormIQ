@@ -238,6 +238,10 @@ def alert_history(hub_id: str, start: str, end: str, hazard_group: str = "all", 
                       "Marine products are excluded."],
         },
     }
+    if any(r["type"] == "Flood Warning" for r in rows):
+        out["coverage"]["notes"].append(
+            "River Flood Warnings are issued per river gauge, so several can be in effect in the same county at "
+            "once; their count reflects river points as well as flood events.")
     if group_by != "none":
         out["by_period"] = [{"period": k, "count": v["count"], "top_types": dict(v["types"].most_common(4))}
                             for k, v in sorted(per.items(), key=lambda kv: _sort_key(kv[0]))]

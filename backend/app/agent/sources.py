@@ -99,7 +99,7 @@ def sources_for(tool: str, tool_input: Any, result: dict) -> list[dict]:
         return [_ds("hurdat", recs)]
     if tool == "get_weather_history":
         recs = [{"label": f"{r.get('station_name', r['station_id']).split(',')[0].title()} station "
-                          f"({r['station_id']}), {r.get('distance_km')} km from the hub: daily data {r.get('period')}",
+                          f"({r['station_id']}), {r.get('distance_km')} km from the hub",
                  "url": r["url"]} for r in result.get("web_sources", []) if r.get("url")]
         return [{**_ds("ghcn_daily", recs), "period": f"{result.get('start')} to {result.get('end')}"}]
     if tool == "get_alert_history":

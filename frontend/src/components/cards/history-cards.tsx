@@ -16,6 +16,10 @@ const AGG_LABEL: Record<string, Record<Lang, string>> = {
   min_tmin_f: { en: "Coldest night", he: "הלילה הקר ביותר" },
 };
 
+/** "2019" → "’19" so a long run of years fits under the bars; other labels unchanged. */
+const shortPeriod = (p: string) => (/^\d{4}$/.test(p) ? `’${p.slice(2)}` : p);
+const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
 /** An aggregate as shown in the user's units (metric strings are precomputed by the backend). */
 function aggText(key: string, v: Any, metric: Record<string, string> | undefined, units: string): string | null {
   if (v == null) return null;
@@ -35,7 +39,7 @@ export function WeatherHistoryCard({ data }: { data: Any }) {
   const subtitle = [
     `${data.start} – ${data.end}`,
     data.data_through && t.dataThrough(data.data_through),
-    station && `${t.station}: ${String(station.station_name).split(",")[0]} (${station.distance_km} km)`,
+    station && `${t.station}: ${titleCase(String(station.station_name).split(",")[0])} (${station.distance_km} km)`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -116,7 +120,9 @@ function PeriodBars({ periods, units, lang, tip }: { periods: Any[]; units: stri
     cond
       ? `${p.conditions[0].days_met} ${t.daysMet} · ${p.conditions[0].pct_of_days_with_data ?? "–"}%`
       : aggText("total_precip_in", p.aggregates?.total_precip_in, p.metric_display, units) ?? "–";
-  const max = cond ? 100 : Math.max(1, ...periods.map((p) => value(p) ?? 0));
+  const normal = (p: Any): number | null => (cond ? (p.conditions?.[0]?.normal?.pct_avg ?? null) : null);
+  // Scale to the data (not 0–100): a 15% share should fill the chart, not sit at its floor.
+  const max = Math.max(1e-9, ...periods.map((p) => Math.max(value(p) ?? 0, normal(p) ?? 0))) * 1.15;
   const W = 400, H = 140, x0 = 4, x1 = 396, base = H - 20;
   const bw = (x1 - x0) / Math.max(periods.length, 1);
   return (
@@ -135,6 +141,15 @@ function PeriodBars({ periods, units, lang, tip }: { periods: Any[]; units: stri
             <g key={p.label} {...tip.bind(<span><b>{p.label}</b> · {label(p)}</span>)}>
               <rect x={x0 + i * bw} y={0} width={bw} height={H} fill="transparent" />
               <rect x={x} y={base - h} width={w} height={Math.max(h, v == null ? 0 : 1)} rx={Math.min(4, w / 2)} fill="var(--iris)" />
+              {normal(p) != null && (
+                <line x1={x - 1} x2={x + w + 1} y1={base - (normal(p)! / max) * (base - 10)} y2={base - (normal(p)! / max) * (base - 10)}
+                      stroke="var(--foreground)" strokeOpacity={0.7} strokeWidth={2} strokeDasharray="3 2" />
+              )}
+              {periods.length <= 12 && v != null && (
+                <text x={x + w / 2} y={base - h - 4} textAnchor="middle" className="fill-foreground text-[10px]">
+                  {cond ? `${v}%` : v}
+                </text>
+              )}
               {(periods.length <= 12 || i % Math.ceil(periods.length / 10) === 0) && (
                 <text x={x + w / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[9px]">
                   {p.label.length > 7 ? p.label.slice(2) : p.label}
@@ -144,6 +159,12 @@ function PeriodBars({ periods, units, lang, tip }: { periods: Any[]; units: stri
           );
         })}
       </svg>
+      {periods.some((p) => normal(p) != null) && (
+        <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+          <svg width="16" height="4" aria-hidden><line x1="0" x2="16" y1="2" y2="2" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2" /></svg>
+          {t.normal} (1995–2024)
+        </span>
+      )}
     </div>
   );
 }
@@ -178,15 +199,24 @@ export function AlertHistoryCard({ data }: { data: Any }) {
         ))}
       </ul>
       {periods.length > 1 && (
-        <div className="mt-4 flex h-16 items-end gap-[2px]" role="img" aria-label="Products per period">
-          {periods.map((p) => (
-            <div
-              key={p.period}
-              className="flex-1 rounded-t-[3px] bg-[var(--warn)]/70 hover:bg-[var(--warn)]"
-              style={{ height: `${Math.max(4, (p.count / pmax) * 100)}%` }}
-              {...tip.bind(<span><b>{p.period}</b> · {p.count} {t.products}</span>)}
-            />
-          ))}
+        <div className="mt-4 flex flex-col gap-1">
+          <div className="flex h-16 items-end gap-[2px]" role="img" aria-label="Products per period">
+            {periods.map((p) => (
+              <div
+                key={p.period}
+                className="flex-1 rounded-t-[3px] bg-[var(--warn)]/70 hover:bg-[var(--warn)]"
+                style={{ height: `${Math.max(4, (p.count / pmax) * 100)}%` }}
+                {...tip.bind(<span><b>{p.period}</b> · {p.count} {t.products}</span>)}
+              />
+            ))}
+          </div>
+          <div className="flex gap-[2px] text-[10px] text-muted-foreground">
+            {periods.map((p, i) => (
+              <span key={p.period} className="flex-1 truncate text-center">
+                {periods.length <= 12 || i % Math.ceil(periods.length / 8) === 0 ? shortPeriod(p.period) : ""}
+              </span>
+            ))}
+          </div>
         </div>
       )}
       {data.events?.length > 0 && (
