@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LockIcon } from "lucide-react";
+import { ClockAlertIcon, LockIcon } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { api } from "@/lib/api";
 import { dict } from "@/lib/i18n";
@@ -75,15 +75,16 @@ export function App() {
   if (auth === "needed") return <Login />;
 
   return (
-    <div className="flex h-full flex-col bg-background [background-image:var(--aura)] lg:flex-row">
-      {/* The conversation is the product: it gets the wide column and the first word. */}
-      <aside className="order-2 flex min-h-0 flex-1 flex-col lg:order-none lg:w-[clamp(30rem,44vw,48rem)] lg:flex-none">
+    <div className="flex h-full flex-col bg-background [background-image:var(--aura)] lg:grid lg:grid-cols-2">
+      {/* Two equal halves: the conversation, and the map it drives. */}
+      <aside className="order-2 flex min-h-0 min-w-0 flex-1 flex-col lg:order-none">
         <Header />
         {loadError && (
-          <p className="mx-6 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2 text-sm">{dict[lang].loadError}</p>
+          <p role="alert" className="mx-auto mb-2 w-[calc(100%-3rem)] max-w-[42rem] rounded-2xl border border-destructive/25 bg-destructive/[0.06] px-4 py-2.5 text-[13px] leading-snug">{dict[lang].loadError}</p>
         )}
         {operational?.stale && (
-          <p role="status" className="mx-6 rounded-xl border border-[var(--warn)]/40 bg-[var(--warn)]/10 px-4 py-2 text-sm">
+          <p role="status" className="mx-auto mb-2 flex w-[calc(100%-3rem)] max-w-[42rem] items-start gap-2.5 rounded-2xl border border-[color-mix(in_oklab,var(--warn)_30%,transparent)] bg-[color-mix(in_oklab,var(--warn)_8%,transparent)] px-4 py-2.5 text-[13px] leading-snug">
+            <ClockAlertIcon className="mt-px size-4 shrink-0 text-[var(--warn)]" aria-hidden />
             {dict[lang].staleData(
               operational.updated_at
                 ? new Date(operational.updated_at).toLocaleString(lang === "he" ? "he-IL" : "en-US", {
@@ -97,7 +98,7 @@ export function App() {
         <ChatPanel />
       </aside>
       {/* The map responds to the conversation. */}
-      <main className="relative order-1 h-[42vh] shrink-0 overflow-hidden lg:order-none lg:m-3 lg:ms-0 lg:h-auto lg:flex-1 lg:rounded-[28px] lg:border lg:shadow-[var(--shadow-float)]">
+      <main className="relative order-1 h-[42vh] min-w-0 shrink-0 overflow-hidden lg:order-none lg:m-3 lg:ms-0 lg:h-auto lg:rounded-[28px] lg:border lg:shadow-[var(--shadow-float)]">
         <StormMap />
         <MapTopControls />
         <MapBottomControls />

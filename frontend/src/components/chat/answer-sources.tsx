@@ -23,6 +23,7 @@ import {
 import { dict } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 import type { Evidence, Source } from "@/lib/types";
+import { ACTION, ActionTip } from "./action-tip";
 
 const MAX_RECORDS = 6;
 
@@ -116,14 +117,11 @@ export function ViewDataButton({ evidence }: { evidence: Evidence[] }) {
   if (!evidence.length) return null;
   return (
     <Sheet>
-      <SheetTrigger
-        render={
-          <button className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-muted hover:text-foreground" />
-        }
-      >
-        <TableIcon className="size-3.5" />
-        {t.viewData}
-      </SheetTrigger>
+      <ActionTip label={t.viewData}>
+        <SheetTrigger render={<button className={ACTION} aria-label={t.viewData} />}>
+          <TableIcon className="size-4" />
+        </SheetTrigger>
+      </ActionTip>
       <SheetContent side={lang === "he" ? "left" : "right"} className="w-full sm:max-w-xl">
         <SheetHeader>
           <SheetTitle>{t.dataTitle}</SheetTitle>

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Sans_Hebrew } from "next/font/google";
+import { IBM_Plex_Sans_Hebrew, Instrument_Sans } from "next/font/google";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const hebrew = Noto_Sans_Hebrew({ variable: "--font-hebrew", subsets: ["hebrew"] });
+// Instrument Sans: a tight, instrument-panel grotesk for Latin text and figures.
+// IBM Plex Sans Hebrew: technical Hebrew forms that sit level with it.
+const sans = Instrument_Sans({ variable: "--font-sans-latin", subsets: ["latin"], axes: ["wdth"] });
+const hebrew = IBM_Plex_Sans_Hebrew({ variable: "--font-hebrew", subsets: ["hebrew"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "StormIQ",
@@ -24,7 +26,7 @@ const boot = `try{var t=localStorage.getItem("stormiq.theme")||"dark";if(t==="da
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning className={`${geist.variable} ${hebrew.variable} h-full`}>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={`${sans.variable} ${hebrew.variable} h-full`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

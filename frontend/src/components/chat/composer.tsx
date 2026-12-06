@@ -100,7 +100,7 @@ export function Composer({ large = false }: { large?: boolean }) {
         busy ? "agent-light [--spin:0deg] animate-[spin-border_3s_linear_infinite]" : "bg-border focus-within:bg-[color-mix(in_oklab,var(--iris)_55%,var(--border))]",
       )}
     >
-      <div className="flex items-end gap-2 rounded-[25px] bg-card ps-5 pe-2.5 py-2.5 shadow-[var(--shadow-float)]">
+      <div className="flex items-end gap-1.5 rounded-[25px] bg-raised py-2 pe-2 ps-5 shadow-[var(--shadow-card)]">
         <label htmlFor="ask" className="sr-only">
           {t.ask}
         </label>
@@ -119,7 +119,7 @@ export function Composer({ large = false }: { large?: boolean }) {
           }}
           placeholder={hasTurns ? t.askFollowUp : t.askPlaceholder}
           className={cn(
-            "max-h-56 flex-1 resize-none bg-transparent py-2 leading-relaxed outline-none placeholder:text-muted-foreground",
+            "max-h-56 flex-1 resize-none bg-transparent py-2 leading-relaxed outline-none placeholder:text-muted-foreground/80 focus-visible:outline-none",
             large ? "text-[17px]" : "text-[16px]",
           )}
         />
@@ -164,7 +164,7 @@ export function Composer({ large = false }: { large?: boolean }) {
             type="submit"
             aria-label={t.send}
             disabled={!value.trim()}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-all active:scale-95 disabled:bg-muted disabled:text-muted-foreground"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_16px_-8px_var(--iris)] transition-all hover:brightness-110 active:scale-95 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
           >
             <ArrowUpIcon className="size-[18px]" />
           </button>

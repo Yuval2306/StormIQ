@@ -38,8 +38,9 @@ export function MapTopControls() {
   const { lang, lens, hazard, layers, setLens, setHazard, toggleLayer } = useStore();
   const t = dict[lang];
   return (
-    <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex flex-wrap items-start justify-between gap-2">
-      <div className="pointer-events-auto flex flex-wrap gap-2">
+    <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-2">
+      {/* lens above hazard, layers opposite: fits a half-width map without wrapping into a third row */}
+      <div className="pointer-events-auto flex min-w-0 flex-col items-start gap-2">
         <Seg
           label={t.hazard}
           value={lens}
@@ -58,7 +59,7 @@ export function MapTopControls() {
           />
         )}
       </div>
-      <div className="glass pointer-events-auto flex rounded-full p-1">
+      <div className="glass pointer-events-auto flex shrink-0 rounded-full p-1">
         {(["radar", "alerts", "labels"] as const).map((k) => (
           <button
             key={k}

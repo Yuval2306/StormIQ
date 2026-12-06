@@ -19,6 +19,11 @@ const AGG_LABEL: Record<string, Record<Lang, string>> = {
 /** "2019" → "’19" so a long run of years fits under the bars; other labels unchanged. */
 const shortPeriod = (p: string) => (/^\d{4}$/.test(p) ? `’${p.slice(2)}` : p);
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+/** "new snowfall >= 0.1 in" → "New snowfall ≥ 0.1 in" (display only). */
+const condLabel = (s: string) => {
+  const t = String(s).replace(/>=/g, "≥").replace(/<=/g, "≤");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 
 /** An aggregate as shown in the user's units (metric strings are precomputed by the backend). */
 function aggText(key: string, v: Any, metric: Record<string, string> | undefined, units: string): string | null {
@@ -67,7 +72,7 @@ function SinglePeriod({ p, units, lang }: { p: Any; units: string; lang: Lang })
       {(p.conditions ?? []).filter((c: Any) => c.available !== false).map((c: Any) => (
         <div key={c.label} className="flex flex-col gap-1.5">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[14px]" dir="auto">{c.label}</span>
+            <span className="text-[14px] font-medium" dir="auto">{condLabel(c.label)}</span>
             <span className="num text-sm">
               <b className="text-[17px]">{c.days_met}</b> {t.daysMet}
               {c.pct_of_days_with_data != null && (
@@ -98,7 +103,7 @@ function SinglePeriod({ p, units, lang }: { p: Any; units: string; lang: Lang })
           const text = aggText(k, v, p.metric_display, units);
           if (!text) return null;
           return (
-            <div key={k} className="rounded-xl bg-muted/50 px-3 py-2">
+            <div key={k} className="rounded-2xl border border-[var(--hairline)] bg-muted/40 px-3 py-2.5">
               <dt className="text-xs text-muted-foreground">{AGG_LABEL[k][lang]}</dt>
               <dd className="num text-[15px] font-medium">{text}</dd>
               {typeof v === "object" && v?.date && <dd className="text-[11px] text-muted-foreground">{v.date}</dd>}
@@ -128,7 +133,7 @@ function PeriodBars({ periods, units, lang, tip }: { periods: Any[]; units: stri
   return (
     <div className="flex flex-col gap-2">
       <span className="text-[13px] text-muted-foreground" dir="auto">
-        {cond ? `${cond.label} (% ${t.ofDaysWithData})` : AGG_LABEL.total_precip_in[lang]}
+        {cond ? `${condLabel(cond.label)} (% ${t.ofDaysWithData})` : AGG_LABEL.total_precip_in[lang]}
       </span>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={cond?.label ?? "Precipitation by period"}>
         <line x1={x0} x2={x1} y1={base} y2={base} stroke="var(--border)" />

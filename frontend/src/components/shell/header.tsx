@@ -35,7 +35,7 @@ function AlertsPopover() {
       <IconTip label={t.notifications}>
         <PopoverTrigger
           render={
-            <Button variant="ghost" size="icon" aria-label={t.notifications} className="relative">
+            <Button variant="ghost" size="icon" aria-label={t.notifications} className={`relative ${PILL}`}>
               <BellIcon />
               {unread > 0 && (
                 <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-[var(--destructive)] ring-2 ring-background" />
@@ -103,52 +103,59 @@ function describe(n: Notification, lang: "en" | "he"): string {
 }
 const BAND_HAZARDS = { COMPOSITE: 1, HUR: 1, FLD: 1, WIN: 1, HEAT: 1, COLD: 1 };
 
+const PILL = "rounded-full text-muted-foreground hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground";
+
 export function Header() {
   const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns, busy } = useStore();
   const t = dict[lang];
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 sm:px-6">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-5 sm:px-8">
       <div className="flex items-center gap-2.5">
-        <AgentOrb size={28} active={busy} />
-        <span className="text-[17px] font-semibold tracking-[-0.02em]">StormIQ</span>
+        <AgentOrb size={26} active={busy} />
+        <span className="text-[17px] font-semibold tracking-[-0.025em]" dir="ltr">
+          StormIQ
+        </span>
       </div>
-      <div className="flex items-center gap-0.5">
+      <div className="flex items-center gap-2">
         {turns.length > 0 && (
-          <Button variant="ghost" size="sm" onClick={newChat} className="me-1">
+          <Button variant="outline" size="sm" onClick={newChat} className="h-8 rounded-full bg-card/60 px-3 backdrop-blur-sm">
             <PlusIcon data-icon="inline-start" />
             <span className="hidden sm:inline">{t.newChat}</span>
           </Button>
         )}
-        <Popover>
-          <IconTip label={t.weights}>
-            <PopoverTrigger
-              render={
-                <Button variant="ghost" size="icon" aria-label={t.weights}>
-                  <SlidersHorizontalIcon />
-                </Button>
-              }
-            />
+        <div className="flex items-center gap-0.5 rounded-full border bg-card/60 p-0.5 backdrop-blur-sm">
+          <Popover>
+            <IconTip label={t.weights}>
+              <PopoverTrigger
+                render={
+                  <Button variant="ghost" size="icon" aria-label={t.weights} className={PILL}>
+                    <SlidersHorizontalIcon />
+                  </Button>
+                }
+              />
+            </IconTip>
+            <PopoverContent align="end" className="w-[22rem]">
+              <WeightsPanel />
+            </PopoverContent>
+          </Popover>
+          <AlertsPopover />
+          <span className="mx-1 h-4 w-px bg-border" aria-hidden />
+          <IconTip label={t.unitsLabel}>
+            <Button variant="ghost" size="sm" className={`${PILL} num h-8 px-2.5 text-[12.5px]`} onClick={() => setUnits(units === "imperial" ? "metric" : "imperial")}>
+              {t.units[units]}
+            </Button>
           </IconTip>
-          <PopoverContent align="end" className="w-[22rem]">
-            <WeightsPanel />
-          </PopoverContent>
-        </Popover>
-        <AlertsPopover />
-        <IconTip label={t.unitsLabel}>
-          <Button variant="ghost" size="sm" className="num px-2 text-xs" onClick={() => setUnits(units === "imperial" ? "metric" : "imperial")}>
-            {t.units[units]}
-          </Button>
-        </IconTip>
-        <IconTip label={t.languageLabel}>
-          <Button variant="ghost" size="sm" className="px-2 text-xs" onClick={() => setLang(lang === "en" ? "he" : "en")}>
-            {t.language}
-          </Button>
-        </IconTip>
-        <IconTip label={t.theme}>
-          <Button variant="ghost" size="icon" aria-label={t.theme} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </Button>
-        </IconTip>
+          <IconTip label={t.languageLabel}>
+            <Button variant="ghost" size="sm" className={`${PILL} h-8 px-2.5 text-[12.5px]`} onClick={() => setLang(lang === "en" ? "he" : "en")}>
+              {t.language}
+            </Button>
+          </IconTip>
+          <IconTip label={t.theme}>
+            <Button variant="ghost" size="icon" aria-label={t.theme} className={PILL} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </Button>
+          </IconTip>
+        </div>
       </div>
     </header>
   );

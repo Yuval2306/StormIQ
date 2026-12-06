@@ -5,7 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { CheckIcon, CopyIcon, LoaderIcon, RotateCcwIcon, ShieldCheckIcon, ShieldAlertIcon, SquareIcon, Volume2Icon } from "lucide-react";
+import { CheckIcon, CopyIcon, LoaderIcon, RotateCcwIcon, ShieldAlertIcon, ShieldCheckIcon, SquareIcon, Volume2Icon } from "lucide-react";
 import { speak, stopSpeaking, VoiceError } from "@/lib/voice";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import { Message, MessageContent } from "@/components/ui/message";
@@ -16,6 +16,8 @@ import { useStore } from "@/lib/store";
 import { dict } from "@/lib/i18n";
 import type { ChatTurn } from "@/lib/types";
 import { AgentOrb } from "./agent-orb";
+import { AgentWorking } from "./agent-status";
+import { ACTION, ActionTip } from "./action-tip";
 import { AnswerSources, ViewDataButton } from "./answer-sources";
 
 gsap.registerPlugin(useGSAP);
@@ -35,7 +37,7 @@ export function UserTurn({ text }: { text: string }) {
     <Message align="end" ref={ref}>
       <MessageContent>
         <Bubble variant="secondary" align="end">
-          <BubbleContent className="max-w-[34rem] px-4 py-2.5 text-[16px] leading-relaxed" dir="auto">
+          <BubbleContent className="max-w-[32rem] rounded-[22px] px-4 py-2.5 text-[15.5px] leading-relaxed" dir="auto">
             {text}
           </BubbleContent>
         </Bubble>
@@ -50,30 +52,39 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
   const t = dict[lang];
   const [copied, setCopied] = useState(false);
   const streaming = turn.status === "streaming";
-  const waiting = streaming && !turn.answer && !turn.steps.length;
+  const working = streaming && !turn.answer;
+  const doneSteps = turn.steps.filter((s) => s.done);
 
   return (
     <Message align="start" className="w-full">
       <MessageContent className="w-full max-w-none gap-4">
-        <div className="flex items-center gap-3">
-          <AgentOrb size={26} active={streaming} />
-          {waiting && <span className="shimmer text-sm text-muted-foreground">{t.thinking}</span>}
-          {turn.steps.length > 0 && (
-            <Trace className="w-auto flex-row flex-wrap gap-x-4 gap-y-1">
-              {turn.steps.map((s, i) => (
-                <TraceLine key={i} status={s.done ? undefined : "running"}>
-                  <TraceIcon>{s.done ? <CheckIcon className="text-[var(--good)]" /> : null}</TraceIcon>
-                  <TraceTitle>{s.label}</TraceTitle>
-                </TraceLine>
-              ))}
-            </Trace>
+        <div className="flex min-h-7 items-center gap-3">
+          <AgentOrb size={24} active={streaming} />
+          {working ? (
+            <AgentWorking turn={turn} />
+          ) : (
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-[14px] font-semibold tracking-[-0.01em]">{t.agentName}</span>
+              {doneSteps.length > 0 && (
+                <Trace className="w-auto flex-row flex-wrap gap-x-3 gap-y-1">
+                  {doneSteps.map((s, i) => (
+                    <TraceLine key={i}>
+                      <TraceIcon>
+                        <CheckIcon className="text-[var(--good)]" />
+                      </TraceIcon>
+                      <TraceTitle className="text-[12.5px]">{s.label.replace(/…$/, "")}</TraceTitle>
+                    </TraceLine>
+                  ))}
+                </Trace>
+              )}
+            </div>
           )}
         </div>
 
         {turn.answer && (
           <div className="relative">
             <Answer text={turn.answer} />
-            {streaming && <span aria-hidden className="ms-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse rounded-full bg-[var(--iris)]" />}
+            {streaming && <span aria-hidden className="ms-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse rounded-full bg-[var(--iris)]" />}
           </div>
         )}
 
@@ -86,7 +97,7 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
         )}
 
         {turn.status === "error" && turn.error && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-destructive/25 bg-destructive/[0.06] px-4 py-3 text-[14px]">
             <span>{turn.error.message}</span>
             {isLast && turn.error.code !== "daily_limit" && turn.error.code !== "not_configured" && (
               <Button variant="outline" size="sm" onClick={() => ask(turn.question)}>
@@ -98,31 +109,33 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
         )}
 
         {turn.status === "done" && turn.answer && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+          <div className="-ms-1.5 flex flex-wrap items-center gap-1 text-muted-foreground">
+            <ActionTip label={copied ? t.copied : t.copy}>
+              <button
+                className={ACTION}
+                aria-label={t.copy}
+                onClick={() => {
+                  void navigator.clipboard.writeText(turn.answer);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }}
+              >
+                {copied ? <CheckIcon className="size-4 text-[var(--good)]" /> : <CopyIcon className="size-4" />}
+              </button>
+            </ActionTip>
+            <ListenButton text={turn.answer} />
+            {turn.evidence && <ViewDataButton evidence={turn.evidence} />}
             {turn.grounded ? (
-              <span className="inline-flex items-center gap-1.5 text-[var(--good)]">
+              <span className="ms-1.5 inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--good)_10%,transparent)] px-2.5 py-1 text-[12px] text-[var(--good)]">
                 <ShieldCheckIcon className="size-3.5" />
                 {turn.revised ? t.revised : t.verified}
               </span>
             ) : turn.grounded === false ? (
-              <span className="inline-flex items-center gap-1.5 text-[var(--warn)]">
+              <span className="ms-1.5 inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--warn)_10%,transparent)] px-2.5 py-1 text-[12px] text-[var(--warn)]">
                 <ShieldAlertIcon className="size-3.5" />
                 {t.unverified(turn.ungrounded?.length ? turn.ungrounded.join(", ") : "—")}
               </span>
             ) : null}
-            <button
-              className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-muted hover:text-foreground"
-              onClick={() => {
-                void navigator.clipboard.writeText(turn.answer);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              }}
-            >
-              {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
-              {copied ? t.copied : t.copy}
-            </button>
-            <ListenButton text={turn.answer} />
-            {turn.evidence && <ViewDataButton evidence={turn.evidence} />}
           </div>
         )}
 
@@ -142,8 +155,10 @@ function ListenButton({ text }: { text: string }) {
   const lang = /[֐-׿]/.test(text) ? "he" : "en";
   return (
     <>
+      <ActionTip label={state === "loading" ? t.loadingVoice : state === "playing" ? t.stopListening : t.listen}>
       <button
-        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-muted hover:text-foreground"
+        className={ACTION}
+        aria-label={state === "playing" ? t.stopListening : t.listen}
         aria-pressed={state === "playing"}
         onClick={async () => {
           if (state !== "idle") {
@@ -164,15 +179,16 @@ function ListenButton({ text }: { text: string }) {
         }}
       >
         {state === "loading" ? (
-          <LoaderIcon className="size-3.5 animate-spin" />
+          <LoaderIcon className="size-4 animate-spin" />
         ) : state === "playing" ? (
-          <SquareIcon className="size-3 fill-current" />
+          <SquareIcon className="size-3.5 fill-current text-[var(--iris)]" />
         ) : (
-          <Volume2Icon className="size-3.5" />
+          <Volume2Icon className="size-4" />
         )}
-        {state === "loading" ? t.loadingVoice : state === "playing" ? t.stopListening : t.listen}
       </button>
-      {err && <span className="text-[var(--warn)]">{err}</span>}
+      </ActionTip>
+      {err && <span className="px-1 text-xs text-[var(--warn)]">{err}</span>}
     </>
   );
 }
+
