@@ -1,0 +1,28 @@
+# Raw session exports contain account details — never commit them
+session-export-*.zip
+docs/conversation/raw/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+
+# Data caches (re-downloadable)
+data/cache/
+
+# Tooling
+.vercel/
+frontend/.env*.local
+*.log

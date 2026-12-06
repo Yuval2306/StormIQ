@@ -1,0 +1,41 @@
+id,name_en,name_he,state,region,lat,lon,is_port,county_fips,county,notes_en
+MIA,Miami,מיאמי,FL,southeast,25.79,-80.29,1,12086,Miami-Dade,"Port + air cargo; tropical, hurricane-exposed"
+TPA,Tampa,טמפה,FL,southeast,27.96,-82.45,1,12057,Hillsborough,Port; Gulf hurricane + surge
+JAX,Jacksonville,ג'קסונוויל,FL,southeast,30.40,-81.55,1,12031,Duval,Port (JAXPORT); Atlantic hurricane
+SAV,Savannah,סוואנה,GA,southeast,32.12,-81.15,1,13051,Chatham,Major container port; hurricane
+CHS,Charleston,צ'רלסטון,SC,southeast,32.90,-79.97,1,45019,Charleston,Container port; hurricane + coastal flood
+ORF,Norfolk,נורפוק,VA,northeast,36.88,-76.30,1,51710,Norfolk,Port of Virginia; hurricanes + nor'easters + tidal flooding
+EWR,Newark,ניוארק,NJ,northeast,40.69,-74.15,1,34013,Essex,"Port of NY/NJ + EWR; nor'easters, coastal flood"
+BOS,Boston,בוסטון,MA,northeast,42.36,-71.06,1,25025,Suffolk,Port + metro DC; blizzards
+PHL,Philadelphia,פילדלפיה,PA,northeast,39.90,-75.20,1,42101,Philadelphia,Port + I-95 corridor
+BAL,Baltimore,בולטימור,MD,northeast,39.29,-76.61,1,24510,Baltimore,Port; mid-Atlantic mixed
+BUF,Buffalo,באפלו,NY,northeast,42.89,-78.85,0,36029,Erie,Canada border crossing; lake-effect snow extreme
+ATL,Atlanta,אטלנטה,GA,southeast,33.64,-84.43,0,13063,Clayton,"Air cargo + SE distribution; ice storms, heat"
+CLT,Charlotte,שרלוט,NC,southeast,35.21,-80.94,0,37119,Mecklenburg,"SE distribution; ice, tropical remnants"
+BNA,Nashville,נאשוויל,TN,southeast,36.13,-86.68,0,47037,Davidson,"Central distribution; flash flooding, tornadoes"
+MEM,Memphis,ממפיס,TN,southeast,35.04,-89.98,0,47157,Shelby,"Global air cargo hub + Mississippi River; flood, ice"
+SDF,Louisville,לואיוויל,KY,midwest,38.17,-85.74,0,21111,Jefferson,Global air cargo hub; Ohio River flooding
+CVG,Cincinnati / N. Kentucky,סינסינטי / צפון קנטקי,KY,midwest,39.05,-84.66,0,21015,Boone,Air cargo hub; Ohio River
+IND,Indianapolis,אינדיאנפוליס,IN,midwest,39.72,-86.29,0,18097,Marion,Air cargo + I-65/I-70 crossroads
+CMH,Columbus,קולומבוס,OH,midwest,39.81,-82.93,0,39049,Franklin,Rickenbacker intermodal + air cargo
+DTW,Detroit,דטרויט,MI,midwest,42.33,-83.05,0,26163,Wayne,Canada border (auto supply chain); snow
+CHI,Chicago,שיקגו,IL,midwest,41.83,-87.73,0,17031,Cook,"Largest US rail intermodal hub; snow, cold"
+MSP,Minneapolis,מיניאפוליס,MN,midwest,44.95,-93.20,0,27123,Ramsey,"Upper Midwest distribution; extreme cold, snow"
+FAR,Fargo,פארגו,ND,midwest,46.88,-96.79,0,38017,Cass,"Northern Plains; extreme cold, Red River flooding"
+MKC,Kansas City,קנזס סיטי,MO,midwest,39.10,-94.58,0,29095,Jackson,"Rail + I-35/I-70 hub; heat, flooding"
+STL,St. Louis,סנט לואיס,MO,midwest,38.63,-90.20,0,29510,St. Louis,Rail + river port; Mississippi flooding
+OMA,Omaha,אומהה,NE,midwest,41.26,-95.94,0,31055,Douglas,"Rail (UP HQ); Missouri River flooding, cold"
+OKC,Oklahoma City,אוקלהומה סיטי,OK,south_central,35.47,-97.52,0,40109,Oklahoma,"I-35/I-40 crossroads; ice storms, heat"
+DFW,Dallas,דאלאס,TX,south_central,32.78,-96.80,0,48113,Dallas,"Major inland DC + air cargo; heat, ice storms"
+HOU,Houston,יוסטון,TX,south_central,29.73,-95.27,1,48201,Harris,"Port of Houston; hurricane, flooding, heat"
+SAT,San Antonio,סן אנטוניו,TX,south_central,29.42,-98.49,0,48029,Bexar,"I-35 corridor; heat, flash flooding"
+LRD,Laredo,לרדו,TX,south_central,27.53,-99.49,0,48479,Webb,Busiest US-Mexico land port; extreme heat
+MSY,New Orleans,ניו אורלינס,LA,south_central,29.95,-90.07,1,22071,Orleans,Mississippi River port; hurricane + surge
+DEN,Denver,דנבר,CO,mountain_west,39.75,-104.99,0,08031,Denver,Mountain West hub; upslope snowstorms
+SLC,Salt Lake City,סולט לייק סיטי,UT,mountain_west,40.76,-111.95,0,49035,Salt Lake,"Intermountain distribution; snow, heat"
+PHX,Phoenix,פיניקס,AZ,mountain_west,33.43,-112.01,0,04013,Maricopa,SW distribution; extreme heat
+RNO,Reno,רינו,NV,mountain_west,39.53,-119.81,0,32031,Washoe,"West Coast overflow DCs; high desert, snow"
+LAX,Los Angeles / Long Beach,לוס אנג'לס / לונג ביץ',CA,west_coast,33.77,-118.22,1,06037,Los Angeles,Largest US port complex; mild (control) + heat
+OAK,Oakland,אוקלנד,CA,west_coast,37.80,-122.30,1,06001,Alameda,Port; mild maritime (control)
+SEA,Seattle / Tacoma,סיאטל / טקומה,WA,west_coast,47.58,-122.33,1,53033,King,"Northwest Seaport Alliance; mild, atmospheric rivers"
+PDX,Portland,פורטלנד,OR,west_coast,45.58,-122.70,1,41051,Multnomah,"Columbia River port; ice storms, mild"

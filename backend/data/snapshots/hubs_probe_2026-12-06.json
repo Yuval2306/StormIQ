@@ -1,0 +1,5483 @@
+{
+ "MIA": {
+  "id": "MIA",
+  "name": "Miami",
+  "state": "FL",
+  "lat": 25.79,
+  "lon": -80.29,
+  "archetype": "Port + air cargo; tropical, hurricane-exposed",
+  "county_ugc": "FLC086",
+  "zone_ugc": "FLZ074",
+  "cwa": "MFL",
+  "fips": "12086",
+  "nri": {
+   "STCOFIPS": "12086",
+   "COUNTY": "Miami-Dade",
+   "STATE": "Florida",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.30497455032244414,
+   "HRCN_ALR_NPCTL": 85.3118712273642,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 99.95975855130784,
+   "HRCN_RISKS": 99.95828118481434,
+   "IFLD_AFREQ": 4,
+   "IFLD_ALR_NPCTL": 49.65965346534654,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.56683168316832,
+   "IFLD_RISKS": 99.71374045801527,
+   "CFLD_AFREQ": 2.250236987657198,
+   "CFLD_ALR_NPCTL": 68.19727891156462,
+   "CFLD_EALR": "Very High",
+   "CFLD_EALS": 98.80952380952381,
+   "CFLD_RISKS": 99.6,
+   "WNTW_AFREQ": 0,
+   "WNTW_ALR_NPCTL": 0,
+   "WNTW_EALR": "No Expected Annual Losses",
+   "WNTW_EALS": 0,
+   "WNTW_RISKS": 0,
+   "HWAV_AFREQ": 6.156695974161307,
+   "HWAV_ALR_NPCTL": 16.052467207995,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.15677701436603,
+   "HWAV_RISKS": 99.26140012845215,
+   "CWAV_AFREQ": 1.2835288021155242,
+   "CWAV_ALR_NPCTL": 91.42945544554455,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.19554455445545,
+   "CWAV_RISKS": 99.52290076335878,
+   "ISTM_AFREQ": null,
+   "ISTM_ALR_NPCTL": null,
+   "ISTM_EALR": "Not Applicable",
+   "ISTM_EALS": null,
+   "ISTM_RISKS": null
+  },
+  "hurricanes_150km_since1950": 13,
+  "trop_storms_150km_since1950": 37,
+  "hu_ids": [
+   "AL031965",
+   "AL041992",
+   "AL051960",
+   "AL051964",
+   "AL091966",
+   "AL091979",
+   "AL111950",
+   "AL111964",
+   "AL112017",
+   "AL122005",
+   "AL131987",
+   "AL131999",
+   "AL252005"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 11,
+   "FLD": 3,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00012839",
+    "name": "MIAMI INTERNATIONAL AIRPORT, FL US",
+    "km": 2.7,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012839",
+      "name": "MIAMI INTERNATIONAL AIRPORT, FL US",
+      "km": 2.7,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.0,
+   "days_ge95": 4.8,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": null,
+    "name": null,
+    "km": null,
+    "completeness": 0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00012839",
+      "name": "MIAMI INTERNATIONAL AIRPORT, FL US",
+      "km": 2.7,
+      "completeness": 0.26
+     },
+     {
+      "id": "USW00092811",
+      "name": "MIAMI BEACH, FL US",
+      "km": 15.8,
+      "completeness": 0.419
+     },
+     {
+      "id": "USW00012849",
+      "name": "FORT LAUDERDALE INTERNATIONAL AIRPORT, FL US",
+      "km": 34.6,
+      "completeness": 0.047
+     },
+     {
+      "id": "USW00012826",
+      "name": "HOMESTEAD AFB, FL US",
+      "km": 35.4,
+      "completeness": 0.0
+     }
+    ]
+   },
+   "prcp_station": {
+    "id": "USW00012839",
+    "name": "MIAMI INTERNATIONAL AIRPORT, FL US",
+    "km": 2.7,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012839",
+      "name": "MIAMI INTERNATIONAL AIRPORT, FL US",
+      "km": 2.7,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 6.6,
+   "prcp_days_ge1": 20.4,
+   "prcp_annual_max_1day_in": 4.97
+  },
+  "hurricanes_100km_since1950": 11,
+  "trop_storms_100km_since1950": 27
+ },
+ "TPA": {
+  "id": "TPA",
+  "name": "Tampa",
+  "state": "FL",
+  "lat": 27.96,
+  "lon": -82.45,
+  "archetype": "Port; Gulf hurricane + surge",
+  "county_ugc": "FLC057",
+  "zone_ugc": "FLZ151",
+  "cwa": "TBW",
+  "fips": "12057",
+  "nri": {
+   "STCOFIPS": "12057",
+   "COUNTY": "Hillsborough",
+   "STATE": "Florida",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.24807363205546454,
+   "HRCN_ALR_NPCTL": 85.55331991951711,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 99.35613682092556,
+   "HRCN_RISKS": 99.29078014184397,
+   "IFLD_AFREQ": 2.142857142857143,
+   "IFLD_ALR_NPCTL": 27.073019801980198,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 97.86509900990099,
+   "IFLD_RISKS": 97.7735368956743,
+   "CFLD_AFREQ": 3.6870000000340477,
+   "CFLD_ALR_NPCTL": 65.81632653061224,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 94.04761904761905,
+   "CFLD_RISKS": 92.4,
+   "WNTW_AFREQ": 0,
+   "WNTW_ALR_NPCTL": 0,
+   "WNTW_EALR": "No Expected Annual Losses",
+   "WNTW_EALS": 0,
+   "WNTW_RISKS": 0,
+   "HWAV_AFREQ": 3.5145637104740284,
+   "HWAV_ALR_NPCTL": 15.271705184259837,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 97.06433479075578,
+   "HWAV_RISKS": 97.01348747591521,
+   "CWAV_AFREQ": 4.140056028018449,
+   "CWAV_ALR_NPCTL": 66.89356435643565,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.62871287128714,
+   "CWAV_RISKS": 99.45928753180662,
+   "ISTM_AFREQ": null,
+   "ISTM_ALR_NPCTL": null,
+   "ISTM_EALR": "Not Applicable",
+   "ISTM_EALS": null,
+   "ISTM_RISKS": null
+  },
+  "hurricanes_150km_since1950": 14,
+  "trop_storms_150km_since1950": 37,
+  "hu_ids": [
+   "AL011966",
+   "AL032004",
+   "AL051950",
+   "AL051960",
+   "AL051995",
+   "AL062004",
+   "AL092022",
+   "AL111950",
+   "AL112000",
+   "AL112004",
+   "AL112017",
+   "AL121953",
+   "AL141968",
+   "AL142024"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 13,
+   "FLD": 3,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00012842",
+    "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+    "km": 8.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012842",
+      "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+      "km": 8.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.0,
+   "days_ge95": 8.0,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00012842",
+    "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+    "km": 8.8,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00012842",
+      "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+      "km": 8.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.0,
+   "prcp_station": {
+    "id": "USW00012842",
+    "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+    "km": 8.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012842",
+      "name": "TAMPA INTERNATIONAL AIRPORT, FL US",
+      "km": 8.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 4.8,
+   "prcp_days_ge1": 15.9,
+   "prcp_annual_max_1day_in": 4.36
+  },
+  "hurricanes_100km_since1950": 8,
+  "trop_storms_100km_since1950": 22
+ },
+ "JAX": {
+  "id": "JAX",
+  "name": "Jacksonville",
+  "state": "FL",
+  "lat": 30.4,
+  "lon": -81.55,
+  "archetype": "Port (JAXPORT); Atlantic hurricane",
+  "county_ugc": "FLC031",
+  "zone_ugc": "FLZ125",
+  "cwa": "JAX",
+  "fips": "12031",
+  "nri": {
+   "STCOFIPS": "12031",
+   "COUNTY": "Duval",
+   "STATE": "Florida",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.2650170724132279,
+   "HRCN_ALR_NPCTL": 84.54728370221328,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 97.78672032193158,
+   "HRCN_RISKS": 97.66374634960367,
+   "IFLD_AFREQ": 3.4642857142857144,
+   "IFLD_ALR_NPCTL": 43.100247524752476,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 97.61757425742574,
+   "IFLD_RISKS": 97.55089058524173,
+   "CFLD_AFREQ": 2.776923406940449,
+   "CFLD_ALR_NPCTL": 64.62585034013605,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 92.3469387755102,
+   "CFLD_RISKS": 91,
+   "WNTW_AFREQ": 0.1057120139315483,
+   "WNTW_ALR_NPCTL": 13.312693498452013,
+   "WNTW_EALR": "Very Low",
+   "WNTW_EALS": 11.857585139318886,
+   "WNTW_RISKS": 7.92488860598345,
+   "HWAV_AFREQ": 4.579761418376859,
+   "HWAV_ALR_NPCTL": 5.683947532792005,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 96.90818238600875,
+   "HWAV_RISKS": 96.75658317276815,
+   "CWAV_AFREQ": 3.000266628868865,
+   "CWAV_ALR_NPCTL": 26.91831683168317,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 98.66955445544554,
+   "CWAV_RISKS": 98.53689567430025,
+   "ISTM_AFREQ": 0.027794820437957807,
+   "ISTM_ALR_NPCTL": 11.562812395868043,
+   "ISTM_EALR": "Very Low",
+   "ISTM_EALS": 17.66077974008664,
+   "ISTM_RISKS": 17.027657447517495
+  },
+  "hurricanes_150km_since1950": 10,
+  "trop_storms_150km_since1950": 51,
+  "hu_ids": [
+   "AL021985",
+   "AL032004",
+   "AL051960",
+   "AL061964",
+   "AL091979",
+   "AL101984",
+   "AL102023",
+   "AL111950",
+   "AL141968",
+   "AL142016"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 17,
+   "FLD": 3,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00003853",
+    "name": "MAYPORT PILOT STATION, FL US",
+    "km": 12.8,
+    "completeness": 0.855,
+    "tried": [
+     {
+      "id": "USW00003853",
+      "name": "MAYPORT PILOT STATION, FL US",
+      "km": 12.8,
+      "completeness": 0.855
+     }
+    ]
+   },
+   "temp_valid_years": [
+    24,
+    23
+   ],
+   "days_ge100": 0.7,
+   "days_ge95": 11.8,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.3,
+   "days_le0": 0.2,
+   "snow_station": {
+    "id": "USC00084366",
+    "name": "JACKSONVILLE BEACH, FL US",
+    "km": 19.6,
+    "completeness": 0.607,
+    "quality": "partial",
+    "tried": [
+     {
+      "id": "USW00003853",
+      "name": "MAYPORT PILOT STATION, FL US",
+      "km": 12.8,
+      "completeness": 0.271
+     },
+     {
+      "id": "USW00013889",
+      "name": "JACKSONVILLE INTERNATIONAL AIRPORT, FL US",
+      "km": 17.4,
+      "completeness": 0.554
+     },
+     {
+      "id": "USW00093837",
+      "name": "JACKSONVILLE NAS, FL US",
+      "km": 21.7,
+      "completeness": 0.298
+     },
+     {
+      "id": "USC00084366",
+      "name": "JACKSONVILLE BEACH, FL US",
+      "km": 19.6,
+      "completeness": 0.607
+     }
+    ]
+   },
+   "snow_valid_seasons": 16,
+   "snow_quality": "partial",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.0,
+   "prcp_station": {
+    "id": "USW00003853",
+    "name": "MAYPORT PILOT STATION, FL US",
+    "km": 12.8,
+    "completeness": 0.864,
+    "tried": [
+     {
+      "id": "USW00003853",
+      "name": "MAYPORT PILOT STATION, FL US",
+      "km": 12.8,
+      "completeness": 0.864
+     }
+    ]
+   },
+   "prcp_valid_years": 23,
+   "prcp_days_ge2": 3.78,
+   "prcp_days_ge1": 13.1,
+   "prcp_annual_max_1day_in": 3.96
+  },
+  "hurricanes_100km_since1950": 7,
+  "trop_storms_100km_since1950": 31
+ },
+ "SAV": {
+  "id": "SAV",
+  "name": "Savannah",
+  "state": "GA",
+  "lat": 32.12,
+  "lon": -81.15,
+  "archetype": "Major container port; hurricane",
+  "county_ugc": "GAC051",
+  "zone_ugc": "GAZ218",
+  "cwa": "CHS",
+  "fips": "13051",
+  "nri": {
+   "STCOFIPS": "13051",
+   "COUNTY": "Chatham",
+   "STATE": "Georgia",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.3494915219794104,
+   "HRCN_ALR_NPCTL": 96.53923541247484,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 99.47686116700201,
+   "HRCN_RISKS": 99.37421777221527,
+   "IFLD_AFREQ": 1.2857142857142858,
+   "IFLD_ALR_NPCTL": 29.548267326732674,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 90.5940594059406,
+   "IFLD_RISKS": 90.83969465648855,
+   "CFLD_AFREQ": 3.672428407539888,
+   "CFLD_ALR_NPCTL": 82.99319727891157,
+   "CFLD_EALR": "Very High",
+   "CFLD_EALS": 96.5986394557823,
+   "CFLD_RISKS": 96,
+   "WNTW_AFREQ": 0.6089363464486266,
+   "WNTW_ALR_NPCTL": 51.20743034055728,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 68.97832817337462,
+   "WNTW_RISKS": 67.85486950986632,
+   "HWAV_AFREQ": 9.528512870771863,
+   "HWAV_ALR_NPCTL": 15.677701436602124,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.53404122423485,
+   "HWAV_RISKS": 95.27938342967245,
+   "CWAV_AFREQ": 0.6058275649809988,
+   "CWAV_ALR_NPCTL": 31.71410891089109,
+   "CWAV_EALR": "Relatively Moderate",
+   "CWAV_EALS": 81.03341584158416,
+   "CWAV_RISKS": 79.67557251908397,
+   "ISTM_AFREQ": 0.48278229603903383,
+   "ISTM_ALR_NPCTL": 72.77574141952682,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 89.93668777074308,
+   "ISTM_RISKS": 89.63678773742086
+  },
+  "hurricanes_150km_since1950": 7,
+  "trop_storms_150km_since1950": 45,
+  "hu_ids": [
+   "AL021952",
+   "AL021985",
+   "AL032004",
+   "AL081959",
+   "AL091979",
+   "AL111989",
+   "AL142016"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 4,
+   "FLD": 2,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00003822",
+    "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+    "km": 5.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00003822",
+      "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+      "km": 5.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.5,
+   "days_ge95": 21.6,
+   "days_tmax_le35": 0.2,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00003822",
+    "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+    "km": 5.1,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00003822",
+      "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+      "km": 5.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.1,
+   "prcp_station": {
+    "id": "USW00003822",
+    "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+    "km": 5.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00003822",
+      "name": "SAVANNAH HILTON HEAD INTERNATIONAL AIRPORT, GA US",
+      "km": 5.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 3.07,
+   "prcp_days_ge1": 13.2,
+   "prcp_annual_max_1day_in": 4.18
+  },
+  "hurricanes_100km_since1950": 5,
+  "trop_storms_100km_since1950": 36
+ },
+ "CHS": {
+  "id": "CHS",
+  "name": "Charleston",
+  "state": "SC",
+  "lat": 32.9,
+  "lon": -79.97,
+  "archetype": "Container port; hurricane + coastal flood",
+  "county_ugc": "SCC019",
+  "zone_ugc": "SCZ150",
+  "cwa": "CHS",
+  "fips": "45019",
+  "nri": {
+   "STCOFIPS": "45019",
+   "COUNTY": "Charleston",
+   "STATE": "South Carolina",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.3381677812456164,
+   "HRCN_ALR_NPCTL": 97.102615694165,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 99.79879275653923,
+   "HRCN_RISKS": 99.62453066332915,
+   "IFLD_AFREQ": 3.5357142857142856,
+   "IFLD_ALR_NPCTL": 7.116336633663366,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 91.1509900990099,
+   "IFLD_RISKS": 89.85368956743002,
+   "CFLD_AFREQ": 3.647206394991505,
+   "CFLD_ALR_NPCTL": 92.17687074829932,
+   "CFLD_EALR": "Very High",
+   "CFLD_EALS": 100,
+   "CFLD_RISKS": 99.8,
+   "WNTW_AFREQ": 0.9476761301189355,
+   "WNTW_ALR_NPCTL": 44.67492260061919,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 86.40866873065015,
+   "WNTW_RISKS": 84.18204964990453,
+   "HWAV_AFREQ": 9.582023934780771,
+   "HWAV_ALR_NPCTL": 31.261711430356026,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 85.97751405371643,
+   "HWAV_RISKS": 82.69107257546564,
+   "CWAV_AFREQ": 0.7897312059695814,
+   "CWAV_ALR_NPCTL": 34.12747524752475,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 90.19183168316832,
+   "CWAV_RISKS": 87.11832061068702,
+   "ISTM_AFREQ": 0.8790360135838837,
+   "ISTM_ALR_NPCTL": 74.90836387870709,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 95.80139953348883,
+   "ISTM_RISKS": 94.50183272242586
+  },
+  "hurricanes_150km_since1950": 20,
+  "trop_storms_150km_since1950": 67,
+  "hu_ids": [
+   "AL012014",
+   "AL021952",
+   "AL021985",
+   "AL032004",
+   "AL041959",
+   "AL051960",
+   "AL052019",
+   "AL072004",
+   "AL081958",
+   "AL081959",
+   "AL081963",
+   "AL081999",
+   "AL091979",
+   "AL092020",
+   "AL092022",
+   "AL111989",
+   "AL131999",
+   "AL141954",
+   "AL141968",
+   "AL142016"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 8,
+   "FLD": 1,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013880",
+    "name": "CHARLESTON INTL. AIRPORT, SC US",
+    "km": 6.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013758",
+      "name": "CHARLESTON NAS, SC US",
+      "km": 6.6,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00013880",
+      "name": "CHARLESTON INTL. AIRPORT, SC US",
+      "km": 6.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.7,
+   "days_ge95": 14.0,
+   "days_tmax_le35": 0.4,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00013880",
+    "name": "CHARLESTON INTL. AIRPORT, SC US",
+    "km": 6.6,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013758",
+      "name": "CHARLESTON NAS, SC US",
+      "km": 6.6,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00013880",
+      "name": "CHARLESTON INTL. AIRPORT, SC US",
+      "km": 6.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.1,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.4,
+   "prcp_station": {
+    "id": "USW00013880",
+    "name": "CHARLESTON INTL. AIRPORT, SC US",
+    "km": 6.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013758",
+      "name": "CHARLESTON NAS, SC US",
+      "km": 6.6,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00013880",
+      "name": "CHARLESTON INTL. AIRPORT, SC US",
+      "km": 6.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 3.93,
+   "prcp_days_ge1": 16.2,
+   "prcp_annual_max_1day_in": 4.41
+  },
+  "hurricanes_100km_since1950": 10,
+  "trop_storms_100km_since1950": 39
+ },
+ "ORF": {
+  "id": "ORF",
+  "name": "Norfolk",
+  "state": "VA",
+  "lat": 36.88,
+  "lon": -76.3,
+  "archetype": "Port of Virginia; hurricanes + nor'easters + tidal flooding",
+  "county_ugc": "VAC710",
+  "zone_ugc": "VAZ530",
+  "cwa": "AKQ",
+  "fips": "51710",
+  "nri": {
+   "STCOFIPS": "51710",
+   "COUNTY": "Norfolk",
+   "STATE": "Virginia",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.23665007745162375,
+   "HRCN_ALR_NPCTL": 83.74245472837022,
+   "HRCN_EALR": "Relatively High",
+   "HRCN_EALS": 92.4748490945674,
+   "HRCN_RISKS": 92.94952023362536,
+   "IFLD_AFREQ": 1.8214285714285714,
+   "IFLD_ALR_NPCTL": 2.5371287128712874,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 77.6608910891089,
+   "IFLD_RISKS": 75.3498727735369,
+   "CFLD_AFREQ": 3.6470000001308467,
+   "CFLD_ALR_NPCTL": 83.84353741496598,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 86.22448979591837,
+   "CFLD_RISKS": 82.39999999999999,
+   "WNTW_AFREQ": 2.8501673698074486,
+   "WNTW_ALR_NPCTL": 15.479876160990713,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 71.36222910216719,
+   "WNTW_RISKS": 69.82813494589433,
+   "HWAV_AFREQ": 6.191269883870295,
+   "HWAV_ALR_NPCTL": 13.179262960649593,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 89.25671455340412,
+   "HWAV_RISKS": 88.2466281310212,
+   "CWAV_AFREQ": 0.4707800374914179,
+   "CWAV_ALR_NPCTL": 25.773514851485146,
+   "CWAV_EALR": "Relatively Moderate",
+   "CWAV_EALS": 73.45297029702971,
+   "CWAV_RISKS": 70.35623409669212,
+   "ISTM_AFREQ": 0.483374639960775,
+   "ISTM_ALR_NPCTL": 56.98100633122293,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 70.37654115294902,
+   "ISTM_RISKS": 69.57680773075641
+  },
+  "hurricanes_150km_since1950": 11,
+  "trop_storms_150km_since1950": 53,
+  "hu_ids": [
+   "AL012014",
+   "AL021955",
+   "AL021998",
+   "AL031953",
+   "AL051960",
+   "AL051986",
+   "AL081955",
+   "AL081999",
+   "AL091985",
+   "AL092011",
+   "AL132003"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 5,
+   "FLD": 1,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013750",
+    "name": "NORFOLK NAS, VA US",
+    "km": 6.5,
+    "completeness": 0.901,
+    "tried": [
+     {
+      "id": "USW00013750",
+      "name": "NORFOLK NAS, VA US",
+      "km": 6.5,
+      "completeness": 0.901
+     }
+    ]
+   },
+   "temp_valid_years": [
+    26,
+    26
+   ],
+   "days_ge100": 0.7,
+   "days_ge95": 9.9,
+   "days_tmax_le35": 4.15,
+   "days_le10": 2.6,
+   "days_le0": 2.1,
+   "snow_station": {
+    "id": "USW00013737",
+    "name": "NORFOLK INTERNATIONAL AIRPORT, VA US",
+    "km": 9.9,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013750",
+      "name": "NORFOLK NAS, VA US",
+      "km": 6.5,
+      "completeness": 0.287
+     },
+     {
+      "id": "USW00013737",
+      "name": "NORFOLK INTERNATIONAL AIRPORT, VA US",
+      "km": 9.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 1.1,
+   "snow_days_ge6": 0.1,
+   "snow_annual_in": 5.5,
+   "prcp_station": {
+    "id": "USW00013750",
+    "name": "NORFOLK NAS, VA US",
+    "km": 6.5,
+    "completeness": 0.9,
+    "tried": [
+     {
+      "id": "USW00013750",
+      "name": "NORFOLK NAS, VA US",
+      "km": 6.5,
+      "completeness": 0.9
+     }
+    ]
+   },
+   "prcp_valid_years": 26,
+   "prcp_days_ge2": 2.23,
+   "prcp_days_ge1": 10.7,
+   "prcp_annual_max_1day_in": 4.06
+  },
+  "hurricanes_100km_since1950": 7,
+  "trop_storms_100km_since1950": 38
+ },
+ "EWR": {
+  "id": "EWR",
+  "name": "Newark",
+  "state": "NJ",
+  "lat": 40.69,
+  "lon": -74.15,
+  "archetype": "Port of NY/NJ + EWR; nor'easters, coastal flood",
+  "county_ugc": "NJC013",
+  "zone_ugc": "NJZ106",
+  "cwa": "OKX",
+  "fips": "34013",
+  "nri": {
+   "STCOFIPS": "34013",
+   "COUNTY": "Essex",
+   "STATE": "New Jersey",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.10699847721751196,
+   "HRCN_ALR_NPCTL": 67.28370221327968,
+   "HRCN_EALR": "Relatively Moderate",
+   "HRCN_EALS": 88.57142857142857,
+   "HRCN_RISKS": 91.82311222361285,
+   "IFLD_AFREQ": 3.0714285714285716,
+   "IFLD_ALR_NPCTL": 69.98762376237624,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 97.95792079207921,
+   "IFLD_RISKS": 98.82315521628499,
+   "CFLD_AFREQ": 3.7619999999999996,
+   "CFLD_ALR_NPCTL": 55.78231292517006,
+   "CFLD_EALR": "Relatively Moderate",
+   "CFLD_EALS": 66.66666666666666,
+   "CFLD_RISKS": 65.4,
+   "WNTW_AFREQ": 11.29661753254758,
+   "WNTW_ALR_NPCTL": 23.77708978328173,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 94.86068111455108,
+   "WNTW_RISKS": 97.00827498408657,
+   "HWAV_AFREQ": 9.258934507440625,
+   "HWAV_ALR_NPCTL": 10.930668332292317,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 98.65708931917551,
+   "HWAV_RISKS": 98.97238278741169,
+   "CWAV_AFREQ": 0.5677169120615215,
+   "CWAV_ALR_NPCTL": 6.311881188118812,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 92.69801980198021,
+   "CWAV_RISKS": 95.41984732824427,
+   "ISTM_AFREQ": 0.7444907727629343,
+   "ISTM_ALR_NPCTL": 15.594801732755748,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 73.90869710096635,
+   "ISTM_RISKS": 78.70709763412196
+  },
+  "hurricanes_150km_since1950": 5,
+  "trop_storms_150km_since1950": 23,
+  "hu_ids": [
+   "AL051960",
+   "AL061954",
+   "AL071976",
+   "AL091985",
+   "AL182012"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 5,
+   "FLD": 4,
+   "WIN": 4
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014734",
+    "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+    "km": 1.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014734",
+      "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+      "km": 1.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.3,
+   "days_ge95": 9.0,
+   "days_tmax_le35": 23.2,
+   "days_le10": 3.1,
+   "days_le0": 0.1,
+   "snow_station": {
+    "id": "USW00014734",
+    "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+    "km": 1.8,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014734",
+      "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+      "km": 1.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 4.7,
+   "snow_days_ge6": 1.3,
+   "snow_annual_in": 30.6,
+   "prcp_station": {
+    "id": "USW00014734",
+    "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+    "km": 1.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014734",
+      "name": "NEWARK LIBERTY INTERNATIONAL AIRPORT, NJ US",
+      "km": 1.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.17,
+   "prcp_days_ge1": 12.4,
+   "prcp_annual_max_1day_in": 3.69
+  },
+  "hurricanes_100km_since1950": 3,
+  "trop_storms_100km_since1950": 19
+ },
+ "BOS": {
+  "id": "BOS",
+  "name": "Boston",
+  "state": "MA",
+  "lat": 42.36,
+  "lon": -71.06,
+  "archetype": "Port + metro DC; blizzards",
+  "county_ugc": "MAC025",
+  "zone_ugc": "MAZ015",
+  "cwa": "BOX",
+  "fips": "25025",
+  "nri": {
+   "STCOFIPS": "25025",
+   "COUNTY": "Suffolk",
+   "STATE": "Massachusetts",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.1840550052372138,
+   "HRCN_ALR_NPCTL": 75.21126760563381,
+   "HRCN_EALR": "Relatively High",
+   "HRCN_EALS": 91.95171026156942,
+   "HRCN_RISKS": 93.6587400917814,
+   "IFLD_AFREQ": 1.6785714285714286,
+   "IFLD_ALR_NPCTL": 6.868811881188119,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 93.40965346534654,
+   "IFLD_RISKS": 94.72010178117048,
+   "CFLD_AFREQ": 7.398594273184265,
+   "CFLD_ALR_NPCTL": 66.83673469387756,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 92.00680272108843,
+   "CFLD_RISKS": 92.2,
+   "WNTW_AFREQ": 12.224775481181009,
+   "WNTW_ALR_NPCTL": 35.015479876160995,
+   "WNTW_EALR": "Relatively Low",
+   "WNTW_EALS": 42.87925696594427,
+   "WNTW_RISKS": 44.143857415658815,
+   "HWAV_AFREQ": 5.254292372238223,
+   "HWAV_ALR_NPCTL": 7.713928794503436,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 97.09556527170518,
+   "HWAV_RISKS": 97.4630700064226,
+   "CWAV_AFREQ": 1.1855844588972362,
+   "CWAV_ALR_NPCTL": 6.714108910891089,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 92.66707920792079,
+   "CWAV_RISKS": 94.17938931297711,
+   "ISTM_AFREQ": 1.0125975202135784,
+   "ISTM_ALR_NPCTL": 18.26057980673109,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 77.97400866377873,
+   "ISTM_RISKS": 79.87337554148617
+  },
+  "hurricanes_150km_since1950": 5,
+  "trop_storms_150km_since1950": 26,
+  "hu_ids": [
+   "AL031991",
+   "AL051960",
+   "AL061954",
+   "AL081954",
+   "AL091985"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 2,
+   "FLD": 9,
+   "WIN": 6
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014739",
+    "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+    "km": 4.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014739",
+      "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+      "km": 4.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 3.3,
+   "days_tmax_le35": 34.4,
+   "days_le10": 6.0,
+   "days_le0": 0.6,
+   "snow_station": {
+    "id": "USW00014739",
+    "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+    "km": 4.1,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014739",
+      "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+      "km": 4.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 6.5,
+   "snow_days_ge6": 2.2,
+   "snow_annual_in": 46.2,
+   "prcp_station": {
+    "id": "USW00014739",
+    "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+    "km": 4.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014739",
+      "name": "BOSTON LOGAN INTERNATIONAL AIRPORT, MA US",
+      "km": 4.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.57,
+   "prcp_days_ge1": 10.2,
+   "prcp_annual_max_1day_in": 2.86
+  },
+  "hurricanes_100km_since1950": 5,
+  "trop_storms_100km_since1950": 18
+ },
+ "PHL": {
+  "id": "PHL",
+  "name": "Philadelphia",
+  "state": "PA",
+  "lat": 39.9,
+  "lon": -75.2,
+  "archetype": "Port + I-95 corridor",
+  "county_ugc": "PAC101",
+  "zone_ugc": "PAZ071",
+  "cwa": "PHI",
+  "fips": "42101",
+  "nri": {
+   "STCOFIPS": "42101",
+   "COUNTY": "Philadelphia",
+   "STATE": "Pennsylvania",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.0920281406715741,
+   "HRCN_ALR_NPCTL": 64.38631790744466,
+   "HRCN_EALR": "Relatively High",
+   "HRCN_EALS": 91.50905432595573,
+   "HRCN_RISKS": 94.28452231956612,
+   "IFLD_AFREQ": 5.821428571428571,
+   "IFLD_ALR_NPCTL": 61.07673267326733,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 99.31930693069307,
+   "IFLD_RISKS": 99.58651399491094,
+   "CFLD_AFREQ": 3.691738417483138,
+   "CFLD_ALR_NPCTL": 61.05442176870748,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 85.54421768707483,
+   "CFLD_RISKS": 85.39999999999999,
+   "WNTW_AFREQ": 10.540599974229146,
+   "WNTW_ALR_NPCTL": 21.981424148606813,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 98.9783281733746,
+   "WNTW_RISKS": 99.77721196690005,
+   "HWAV_AFREQ": 11.066768550717427,
+   "HWAV_ALR_NPCTL": 4.871955028107433,
+   "HWAV_EALR": "Very High",
+   "HWAV_EALS": 99.90630855715177,
+   "HWAV_RISKS": 99.9678869621066,
+   "CWAV_AFREQ": 0.7911009615365745,
+   "CWAV_ALR_NPCTL": 8.106435643564357,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.69059405940595,
+   "CWAV_RISKS": 99.80916030534351,
+   "ISTM_AFREQ": 1.4443113749569927,
+   "ISTM_ALR_NPCTL": 20.393202265911363,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 91.20293235588137,
+   "ISTM_RISKS": 94.16861046317894
+  },
+  "hurricanes_150km_since1950": 4,
+  "trop_storms_150km_since1950": 27,
+  "hu_ids": [
+   "AL051960",
+   "AL071976",
+   "AL091985",
+   "AL182012"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 6,
+   "FLD": 4,
+   "WIN": 3
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013739",
+    "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+    "km": 3.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013739",
+      "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+      "km": 3.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.3,
+   "days_ge95": 7.0,
+   "days_tmax_le35": 20.67,
+   "days_le10": 2.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00013739",
+    "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+    "km": 3.8,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013739",
+      "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+      "km": 3.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.4,
+   "snow_days_ge6": 0.9,
+   "snow_annual_in": 23.0,
+   "prcp_station": {
+    "id": "USW00013739",
+    "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+    "km": 3.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013739",
+      "name": "PHILADELPHIA INTERNATIONAL AIRPORT, PA US",
+      "km": 3.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.17,
+   "prcp_days_ge1": 11.2,
+   "prcp_annual_max_1day_in": 3.34
+  },
+  "hurricanes_100km_since1950": 1,
+  "trop_storms_100km_since1950": 15
+ },
+ "BAL": {
+  "id": "BAL",
+  "name": "Baltimore",
+  "state": "MD",
+  "lat": 39.29,
+  "lon": -76.61,
+  "archetype": "Port; mid-Atlantic mixed",
+  "county_ugc": "MDC510",
+  "zone_ugc": "MDZ011",
+  "cwa": "LWX",
+  "fips": "24510",
+  "nri": {
+   "STCOFIPS": "24510",
+   "COUNTY": "Baltimore",
+   "STATE": "Maryland",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.10353157713102526,
+   "HRCN_ALR_NPCTL": 74.32595573440643,
+   "HRCN_EALR": "Relatively High",
+   "HRCN_EALS": 89.85915492957747,
+   "HRCN_RISKS": 92.32373800584064,
+   "IFLD_AFREQ": 1.8928571428571428,
+   "IFLD_ALR_NPCTL": 6.342821782178218,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 92.57425742574257,
+   "IFLD_RISKS": 94.27480916030534,
+   "CFLD_AFREQ": 3.6870000010020973,
+   "CFLD_ALR_NPCTL": 54.761904761904766,
+   "CFLD_EALR": "Relatively Moderate",
+   "CFLD_EALS": 66.83673469387756,
+   "CFLD_RISKS": 64,
+   "WNTW_AFREQ": 10.830854066061423,
+   "WNTW_ALR_NPCTL": 9.411764705882353,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 96.43962848297214,
+   "WNTW_RISKS": 97.80394653087205,
+   "HWAV_AFREQ": 6.798817617236648,
+   "HWAV_ALR_NPCTL": 4.52841973766396,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.28169893816364,
+   "HWAV_RISKS": 99.42196531791907,
+   "CWAV_AFREQ": 1.495063590365115,
+   "CWAV_ALR_NPCTL": 7.889851485148515,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 95.51361386138613,
+   "CWAV_RISKS": 96.94656488549617,
+   "ISTM_AFREQ": 0.9529481834425275,
+   "ISTM_ALR_NPCTL": 19.026991002999,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 72.54248583805398,
+   "ISTM_RISKS": 76.541152949017
+  },
+  "hurricanes_150km_since1950": 2,
+  "trop_storms_150km_since1950": 17,
+  "hu_ids": [
+   "AL141954",
+   "AL182012"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 3,
+   "FLD": 0,
+   "WIN": 4
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00093721",
+    "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+    "km": 14.5,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093721",
+      "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+      "km": 14.5,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.4,
+   "days_ge95": 10.7,
+   "days_tmax_le35": 16.97,
+   "days_le10": 2.9,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00093721",
+    "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+    "km": 14.5,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00093721",
+      "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+      "km": 14.5,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.0,
+   "snow_days_ge6": 0.6,
+   "snow_annual_in": 19.1,
+   "prcp_station": {
+    "id": "USW00093721",
+    "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+    "km": 14.5,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093721",
+      "name": "BALTIMORE WASHINGTON INTERNATIONAL AIRPORT, MD US",
+      "km": 14.5,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.37,
+   "prcp_days_ge1": 11.3,
+   "prcp_annual_max_1day_in": 3.32
+  },
+  "hurricanes_100km_since1950": 1,
+  "trop_storms_100km_since1950": 12
+ },
+ "BUF": {
+  "id": "BUF",
+  "name": "Buffalo",
+  "state": "NY",
+  "lat": 42.89,
+  "lon": -78.85,
+  "archetype": "Canada border crossing; lake-effect snow extreme",
+  "county_ugc": "NYC029",
+  "zone_ugc": "NYZ010",
+  "cwa": "BUF",
+  "fips": "36029",
+  "nri": {
+   "STCOFIPS": "36029",
+   "COUNTY": "Erie",
+   "STATE": "New York",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.02972344220277381,
+   "HRCN_ALR_NPCTL": 38.672032193158955,
+   "HRCN_EALR": "Relatively Low",
+   "HRCN_EALS": 70.10060362173039,
+   "HRCN_RISKS": 71.29745515227367,
+   "IFLD_AFREQ": 3.607142857142857,
+   "IFLD_ALR_NPCTL": 75.27846534653465,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.88613861386139,
+   "IFLD_RISKS": 99.01399491094148,
+   "CFLD_AFREQ": 0.01409734533589962,
+   "CFLD_ALR_NPCTL": 31.292517006802722,
+   "CFLD_EALR": "Relatively Low",
+   "CFLD_EALS": 49.65986394557823,
+   "CFLD_RISKS": 44.4,
+   "WNTW_AFREQ": 44.913827758490044,
+   "WNTW_ALR_NPCTL": 6.8730650154798765,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 99.28792569659443,
+   "WNTW_RISKS": 99.52259707192871,
+   "HWAV_AFREQ": 2.1047848836389558,
+   "HWAV_ALR_NPCTL": 52.311055590256096,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.19050593379139,
+   "HWAV_RISKS": 95.37572254335261,
+   "CWAV_AFREQ": 4.899838749538364,
+   "CWAV_ALR_NPCTL": 9.436881188118813,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.56683168316832,
+   "CWAV_RISKS": 99.55470737913485,
+   "ISTM_AFREQ": 2.667861868047676,
+   "ISTM_ALR_NPCTL": 25.924691769410195,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 94.06864378540486,
+   "ISTM_RISKS": 93.73542152615795
+  },
+  "hurricanes_150km_since1950": 1,
+  "trop_storms_150km_since1950": 7,
+  "hu_ids": [
+   "AL141954"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 7,
+   "WIN": 3
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014733",
+    "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+    "km": 10.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014733",
+      "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+      "km": 10.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.0,
+   "days_ge95": 0.2,
+   "days_tmax_le35": 63.83,
+   "days_le10": 16.1,
+   "days_le0": 2.9,
+   "snow_station": {
+    "id": "USW00014733",
+    "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+    "km": 10.8,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014733",
+      "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+      "km": 10.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 14.4,
+   "snow_days_ge6": 3.3,
+   "snow_annual_in": 96.5,
+   "prcp_station": {
+    "id": "USW00014733",
+    "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+    "km": 10.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014733",
+      "name": "BUFFALO NIAGARA INTERNATIONAL AIRPOR, NY US",
+      "km": 10.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.4,
+   "prcp_days_ge1": 6.6,
+   "prcp_annual_max_1day_in": 1.9
+  },
+  "hurricanes_100km_since1950": 1,
+  "trop_storms_100km_since1950": 4
+ },
+ "ATL": {
+  "id": "ATL",
+  "name": "Atlanta",
+  "state": "GA",
+  "lat": 33.64,
+  "lon": -84.43,
+  "archetype": "Air cargo + SE distribution; ice storms, heat",
+  "county_ugc": "GAC063",
+  "zone_ugc": "GAZ055",
+  "cwa": "FFC",
+  "fips": "13063",
+  "nri": {
+   "STCOFIPS": "13063",
+   "COUNTY": "Clayton",
+   "STATE": "Georgia",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.04856686744711968,
+   "HRCN_ALR_NPCTL": 44.14486921529175,
+   "HRCN_EALR": "Relatively Low",
+   "HRCN_EALS": 62.776659959758554,
+   "HRCN_RISKS": 64.1218189403421,
+   "IFLD_AFREQ": 0.5,
+   "IFLD_ALR_NPCTL": 21.844059405940595,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 87.5309405940594,
+   "IFLD_RISKS": 87.78625954198473,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 1.580054362631323,
+   "WNTW_ALR_NPCTL": 50.18575851393189,
+   "WNTW_EALR": "Relatively Low",
+   "WNTW_EALS": 33.8390092879257,
+   "WNTW_RISKS": 30.872056015276893,
+   "HWAV_AFREQ": 2.6326607826193595,
+   "HWAV_ALR_NPCTL": 9.088069956277327,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 84.63460337289195,
+   "HWAV_RISKS": 83.84714193962749,
+   "CWAV_AFREQ": 0.8425329654664065,
+   "CWAV_ALR_NPCTL": 48.66955445544555,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 90.00618811881188,
+   "CWAV_RISKS": 89.69465648854961,
+   "ISTM_AFREQ": 1.2608251034900773,
+   "ISTM_ALR_NPCTL": 76.00799733422193,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 85.07164278573809,
+   "ISTM_RISKS": 85.404865044985
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 5,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 3,
+   "FLD": 2,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013874",
+    "name": "ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",
+    "km": 1.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013874",
+      "name": "ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",
+      "km": 1.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.7,
+   "days_ge95": 10.6,
+   "days_tmax_le35": 2.43,
+   "days_le10": 0.2,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USC00094700",
+    "name": "JONESBORO, GA US",
+    "km": 14.0,
+    "completeness": 0.783,
+    "quality": "partial",
+    "tried": [
+     {
+      "id": "USW00013874",
+      "name": "ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",
+      "km": 1.6,
+      "completeness": 0.76
+     },
+     {
+      "id": "USW00013864",
+      "name": "MARIETTA DOBBINS AFB, GA US",
+      "km": 31.8,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00053819",
+      "name": "PEACHTREE CITY FALCON FIELD, GA US",
+      "km": 34.3,
+      "completeness": 0.186
+     },
+     {
+      "id": "USC00094700",
+      "name": "JONESBORO, GA US",
+      "km": 14.0,
+      "completeness": 0.783
+     }
+    ]
+   },
+   "snow_valid_seasons": 22,
+   "snow_quality": "partial",
+   "snow_days_ge2": 0.1,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.7,
+   "prcp_station": {
+    "id": "USW00013874",
+    "name": "ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",
+    "km": 1.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013874",
+      "name": "ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",
+      "km": 1.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 3.1,
+   "prcp_days_ge1": 14.3,
+   "prcp_annual_max_1day_in": 3.26
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 2
+ },
+ "CLT": {
+  "id": "CLT",
+  "name": "Charlotte",
+  "state": "NC",
+  "lat": 35.21,
+  "lon": -80.94,
+  "archetype": "SE distribution; ice, tropical remnants",
+  "county_ugc": "NCC119",
+  "zone_ugc": "NCZ071",
+  "cwa": "GSP",
+  "fips": "37119",
+  "nri": {
+   "STCOFIPS": "37119",
+   "COUNTY": "Mecklenburg",
+   "STATE": "North Carolina",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.08593852673254691,
+   "HRCN_ALR_NPCTL": 55.93561368209256,
+   "HRCN_EALR": "Relatively Moderate",
+   "HRCN_EALS": 83.86317907444668,
+   "HRCN_RISKS": 84.18856904463912,
+   "IFLD_AFREQ": 3.5,
+   "IFLD_ALR_NPCTL": 76.98019801980197,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 99.25742574257426,
+   "IFLD_RISKS": 98.95038167938931,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 5.263163314068956,
+   "WNTW_ALR_NPCTL": 31.207430340557273,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 87.9876160990712,
+   "WNTW_RISKS": 85.35964353914704,
+   "HWAV_AFREQ": 3.0000178518519327,
+   "HWAV_ALR_NPCTL": 5.527795128044972,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.47158026233605,
+   "HWAV_RISKS": 94.34810533076428,
+   "CWAV_AFREQ": 0.31579036627680573,
+   "CWAV_ALR_NPCTL": 41.120049504950494,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 86.78836633663366,
+   "CWAV_RISKS": 82.15648854961832,
+   "ISTM_AFREQ": 2.103518166500311,
+   "ISTM_ALR_NPCTL": 52.34921692769077,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 96.70109963345551,
+   "ISTM_RISKS": 94.90169943352215
+  },
+  "hurricanes_150km_since1950": 1,
+  "trop_storms_150km_since1950": 16,
+  "hu_ids": [
+   "AL111989"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 2,
+   "FLD": 0,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013881",
+    "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+    "km": 1.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013881",
+      "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+      "km": 1.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.9,
+   "days_ge95": 12.4,
+   "days_tmax_le35": 2.97,
+   "days_le10": 0.5,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00013881",
+    "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+    "km": 1.9,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013881",
+      "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+      "km": 1.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.6,
+   "snow_days_ge6": 0.1,
+   "snow_annual_in": 3.6,
+   "prcp_station": {
+    "id": "USW00013881",
+    "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+    "km": 1.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013881",
+      "name": "CHARLOTTE DOUGLAS AIRPORT, NC US",
+      "km": 1.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.23,
+   "prcp_days_ge1": 12.0,
+   "prcp_annual_max_1day_in": 3.03
+  },
+  "hurricanes_100km_since1950": 1,
+  "trop_storms_100km_since1950": 10
+ },
+ "BNA": {
+  "id": "BNA",
+  "name": "Nashville",
+  "state": "TN",
+  "lat": 36.13,
+  "lon": -86.68,
+  "archetype": "Central distribution; flash flooding, tornadoes",
+  "county_ugc": "TNC037",
+  "zone_ugc": "TNZ027",
+  "cwa": "OHX",
+  "fips": "47037",
+  "nri": {
+   "STCOFIPS": "47037",
+   "COUNTY": "Davidson",
+   "STATE": "Tennessee",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.013086380006098014,
+   "HRCN_ALR_NPCTL": 19.839034205231385,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 53.239436619718305,
+   "HRCN_RISKS": 53.650396328744264,
+   "IFLD_AFREQ": 3.7857142857142856,
+   "IFLD_ALR_NPCTL": 65.28465346534654,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.17450495049505,
+   "IFLD_RISKS": 98.18702290076335,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 5.4736842105263035,
+   "WNTW_ALR_NPCTL": 32.01238390092879,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 83.21981424148606,
+   "WNTW_RISKS": 82.36791852323361,
+   "HWAV_AFREQ": 4.789473684210526,
+   "HWAV_ALR_NPCTL": 46.90818238600875,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.65896314803248,
+   "HWAV_RISKS": 95.43994861913937,
+   "CWAV_AFREQ": 1.2105263157894706,
+   "CWAV_ALR_NPCTL": 23.638613861386137,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 91.67698019801979,
+   "CWAV_RISKS": 90.5852417302799,
+   "ISTM_AFREQ": 0.68588195345519,
+   "ISTM_ALR_NPCTL": 36.821059646784406,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 80.67310896367877,
+   "ISTM_RISKS": 80.43985338220592
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 13,
+   "WIN": 4
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013897",
+    "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+    "km": 2.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013897",
+      "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+      "km": 2.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.3,
+   "days_ge95": 15.1,
+   "days_tmax_le35": 10.37,
+   "days_le10": 1.8,
+   "days_le0": 0.1,
+   "snow_station": {
+    "id": "USW00013897",
+    "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+    "km": 2.3,
+    "completeness": 0.96,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013897",
+      "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+      "km": 2.3,
+      "completeness": 0.96
+     }
+    ]
+   },
+   "snow_valid_seasons": 27,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.7,
+   "snow_days_ge6": 0.1,
+   "snow_annual_in": 5.2,
+   "prcp_station": {
+    "id": "USW00013897",
+    "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+    "km": 2.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013897",
+      "name": "NASHVILLE INTERNATIONAL AIRPORT, TN US",
+      "km": 2.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.8,
+   "prcp_days_ge1": 13.4,
+   "prcp_annual_max_1day_in": 3.29
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 2
+ },
+ "MEM": {
+  "id": "MEM",
+  "name": "Memphis",
+  "state": "TN",
+  "lat": 35.04,
+  "lon": -89.98,
+  "archetype": "Global air cargo hub + Mississippi River; flood, ice",
+  "county_ugc": "TNC157",
+  "zone_ugc": "TNZ088",
+  "cwa": "MEG",
+  "fips": "47157",
+  "nri": {
+   "STCOFIPS": "47157",
+   "COUNTY": "Shelby",
+   "STATE": "Tennessee",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.02362460104611768,
+   "HRCN_ALR_NPCTL": 31.58953722334004,
+   "HRCN_EALR": "Relatively Low",
+   "HRCN_EALS": 64.10462776659959,
+   "HRCN_RISKS": 67.1255736337088,
+   "IFLD_AFREQ": 5.178571428571429,
+   "IFLD_ALR_NPCTL": 40.34653465346535,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.05074257425743,
+   "IFLD_RISKS": 98.66412213740458,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 5.263157894736852,
+   "WNTW_ALR_NPCTL": 31.455108359133128,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 86.0061919504644,
+   "WNTW_RISKS": 88.66963717377466,
+   "HWAV_AFREQ": 21.736842105263324,
+   "HWAV_ALR_NPCTL": 8.77576514678326,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.5627732667083,
+   "HWAV_RISKS": 99.55041746949261,
+   "CWAV_AFREQ": 1.6842105263157832,
+   "CWAV_ALR_NPCTL": 13.830445544554456,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.75247524752476,
+   "CWAV_RISKS": 99.77735368956743,
+   "ISTM_AFREQ": 1.0944219790662346,
+   "ISTM_ALR_NPCTL": 41.08630456514496,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 89.27024325224924,
+   "ISTM_RISKS": 91.23625458180607
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 4,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 13,
+   "WIN": 5
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013893",
+    "name": "MEMPHIS INTERNATIONAL AIRPORT, TN US",
+    "km": 1.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013893",
+      "name": "MEMPHIS INTERNATIONAL AIRPORT, TN US",
+      "km": 1.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 3.2,
+   "days_ge95": 25.7,
+   "days_tmax_le35": 7.5,
+   "days_le10": 0.9,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USC00227066",
+    "name": "PLEASANT HILL, MS US",
+    "km": 13.4,
+    "completeness": 0.876,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013893",
+      "name": "MEMPHIS INTERNATIONAL AIRPORT, TN US",
+      "km": 1.9,
+      "completeness": 0.76
+     },
+     {
+      "id": "USW00093839",
+      "name": "MEMPHIS NAS, TN US",
+      "km": 36.0,
+      "completeness": 0.019
+     },
+     {
+      "id": "USC00227066",
+      "name": "PLEASANT HILL, MS US",
+      "km": 13.4,
+      "completeness": 0.876
+     }
+    ]
+   },
+   "snow_valid_seasons": 20,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.4,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 2.1,
+   "prcp_station": {
+    "id": "USW00013893",
+    "name": "MEMPHIS INTERNATIONAL AIRPORT, TN US",
+    "km": 1.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013893",
+      "name": "MEMPHIS INTERNATIONAL AIRPORT, TN US",
+      "km": 1.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 4.33,
+   "prcp_days_ge1": 18.3,
+   "prcp_annual_max_1day_in": 3.51
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 3
+ },
+ "SDF": {
+  "id": "SDF",
+  "name": "Louisville",
+  "state": "KY",
+  "lat": 38.17,
+  "lon": -85.74,
+  "archetype": "Global air cargo hub; Ohio River flooding",
+  "county_ugc": "KYC111",
+  "zone_ugc": "KYZ030",
+  "cwa": "LMK",
+  "fips": "21111",
+  "nri": {
+   "STCOFIPS": "21111",
+   "COUNTY": "Jefferson",
+   "STATE": "Kentucky",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.005808205800079152,
+   "HRCN_ALR_NPCTL": 8.893360160965795,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 35.2112676056338,
+   "HRCN_RISKS": 35.83646224447226,
+   "IFLD_AFREQ": 3.892857142857143,
+   "IFLD_ALR_NPCTL": 87.59282178217822,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.97896039603961,
+   "IFLD_RISKS": 99.10941475826972,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 9.578947368421039,
+   "WNTW_ALR_NPCTL": 39.81424148606811,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 90.86687306501547,
+   "WNTW_RISKS": 92.29789942711648,
+   "HWAV_AFREQ": 5.63157894736843,
+   "HWAV_ALR_NPCTL": 6.527170518425985,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 96.68956901936289,
+   "HWAV_RISKS": 96.88503532434169,
+   "CWAV_AFREQ": 1.2631578947368451,
+   "CWAV_ALR_NPCTL": 22.462871287128714,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 93.90470297029702,
+   "CWAV_RISKS": 94.8473282442748,
+   "ISTM_AFREQ": 0.8953157474639356,
+   "ISTM_ALR_NPCTL": 38.987004331889366,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 84.73842052649117,
+   "ISTM_RISKS": 85.67144285238254
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 11,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00093821",
+    "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093821",
+      "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.1,
+   "days_ge95": 9.5,
+   "days_tmax_le35": 19.57,
+   "days_le10": 3.9,
+   "days_le0": 0.3,
+   "snow_station": {
+    "id": "USW00093821",
+    "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 0.986,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00093821",
+      "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 0.986
+     }
+    ]
+   },
+   "snow_valid_seasons": 27,
+   "snow_quality": "full",
+   "snow_days_ge2": 1.9,
+   "snow_days_ge6": 0.2,
+   "snow_annual_in": 12.8,
+   "prcp_station": {
+    "id": "USW00093821",
+    "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 0.999,
+    "tried": [
+     {
+      "id": "USW00093821",
+      "name": "LOUISVILLE INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 0.999
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.57,
+   "prcp_days_ge1": 13.3,
+   "prcp_annual_max_1day_in": 3.31
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "CVG": {
+  "id": "CVG",
+  "name": "Cincinnati / N. Kentucky",
+  "state": "KY",
+  "lat": 39.05,
+  "lon": -84.66,
+  "archetype": "Air cargo hub; Ohio River",
+  "county_ugc": "KYC015",
+  "zone_ugc": "KYZ091",
+  "cwa": "ILN",
+  "fips": "21015",
+  "nri": {
+   "STCOFIPS": "21015",
+   "COUNTY": "Boone",
+   "STATE": "Kentucky",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.005751754377448197,
+   "HRCN_ALR_NPCTL": 9.738430583501007,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 17.22334004024145,
+   "HRCN_RISKS": 13.516896120150188,
+   "IFLD_AFREQ": 2.107142857142857,
+   "IFLD_ALR_NPCTL": 10.334158415841584,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 77.81559405940595,
+   "IFLD_RISKS": 66.4440203562341,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 10.842105263157892,
+   "WNTW_ALR_NPCTL": 72.10526315789474,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 71.85758513931889,
+   "WNTW_RISKS": 60.057288351368555,
+   "HWAV_AFREQ": 6.684210526315786,
+   "HWAV_ALR_NPCTL": 27.514053716427235,
+   "HWAV_EALR": "Relatively Low",
+   "HWAV_EALS": 66.86445971267958,
+   "HWAV_RISKS": 54.04624277456648,
+   "CWAV_AFREQ": 1.7894736842105265,
+   "CWAV_ALR_NPCTL": 19.554455445544555,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 95.32797029702971,
+   "CWAV_RISKS": 91.50763358778626,
+   "ISTM_AFREQ": 0.9102378477802782,
+   "ISTM_ALR_NPCTL": 43.985338220593135,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 77.24091969343552,
+   "ISTM_RISKS": 69.71009663445517
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 1,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 3,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00093814",
+    "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093814",
+      "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.4,
+   "days_ge95": 3.6,
+   "days_tmax_le35": 32.63,
+   "days_le10": 8.9,
+   "days_le0": 2.3,
+   "snow_station": {
+    "id": "USW00093814",
+    "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00093814",
+      "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.6,
+   "snow_days_ge6": 0.3,
+   "snow_annual_in": 22.5,
+   "prcp_station": {
+    "id": "USW00093814",
+    "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+    "km": 1.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093814",
+      "name": "CINCINNATI NORTHERN KENTUCKY INTERNATIONAL AIRPORT, KY US",
+      "km": 1.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.07,
+   "prcp_days_ge1": 11.1,
+   "prcp_annual_max_1day_in": 2.72
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "IND": {
+  "id": "IND",
+  "name": "Indianapolis",
+  "state": "IN",
+  "lat": 39.72,
+  "lon": -86.29,
+  "archetype": "Air cargo + I-65/I-70 crossroads",
+  "county_ugc": "INC097",
+  "zone_ugc": "INZ047",
+  "cwa": "IND",
+  "fips": "18097",
+  "nri": {
+   "STCOFIPS": "18097",
+   "COUNTY": "Marion",
+   "STATE": "Indiana",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.007704409718069811,
+   "HRCN_ALR_NPCTL": 7.565392354124749,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 34.40643863179074,
+   "HRCN_RISKS": 34.08427200667501,
+   "IFLD_AFREQ": 2.9285714285714284,
+   "IFLD_ALR_NPCTL": 53.34158415841584,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.20544554455446,
+   "IFLD_RISKS": 98.2824427480916,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 10.052631578947379,
+   "WNTW_ALR_NPCTL": 40.12383900928793,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 93.43653250773994,
+   "WNTW_RISKS": 93.69828134945894,
+   "HWAV_AFREQ": 4.368421052631583,
+   "HWAV_ALR_NPCTL": 6.589631480324797,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 98.68831980012493,
+   "HWAV_RISKS": 98.65125240847784,
+   "CWAV_AFREQ": 3.105263157894722,
+   "CWAV_ALR_NPCTL": 11.788366336633663,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 98.79331683168317,
+   "CWAV_RISKS": 98.69592875318067,
+   "ISTM_AFREQ": 0.7759608116863153,
+   "ISTM_ALR_NPCTL": 37.75408197267577,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 85.67144285238254,
+   "ISTM_RISKS": 85.33822059313562
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 1,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 10,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00093819",
+    "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+    "km": 0.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093819",
+      "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+      "km": 0.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.4,
+   "days_ge95": 2.6,
+   "days_tmax_le35": 40.5,
+   "days_le10": 12.9,
+   "days_le0": 3.1,
+   "snow_station": {
+    "id": "USW00093819",
+    "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+    "km": 0.9,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00093819",
+      "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+      "km": 0.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.7,
+   "snow_days_ge6": 0.7,
+   "snow_annual_in": 24.4,
+   "prcp_station": {
+    "id": "USW00093819",
+    "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+    "km": 0.9,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00093819",
+      "name": "INDIANAPOLIS INTERNATIONAL AIRPORT, IN US",
+      "km": 0.9,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.8,
+   "prcp_days_ge1": 10.6,
+   "prcp_annual_max_1day_in": 2.83
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "CMH": {
+  "id": "CMH",
+  "name": "Columbus",
+  "state": "OH",
+  "lat": 39.81,
+  "lon": -82.93,
+  "archetype": "Rickenbacker intermodal + air cargo",
+  "county_ugc": "OHC049",
+  "zone_ugc": "OHZ055",
+  "cwa": "ILN",
+  "fips": "39049",
+  "nri": {
+   "STCOFIPS": "39049",
+   "COUNTY": "Franklin",
+   "STATE": "Ohio",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.005751754320770685,
+   "HRCN_ALR_NPCTL": 13.521126760563378,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 50.10060362173038,
+   "HRCN_RISKS": 49.68710888610764,
+   "IFLD_AFREQ": 3.5,
+   "IFLD_ALR_NPCTL": 47.18440594059406,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 98.91707920792079,
+   "IFLD_RISKS": 98.79134860050891,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 11.3157894736842,
+   "WNTW_ALR_NPCTL": 41.95046439628483,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 96.1609907120743,
+   "WNTW_RISKS": 96.33991088478676,
+   "HWAV_AFREQ": 4.15789473684211,
+   "HWAV_ALR_NPCTL": 6.2460961898813245,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.0630855715178,
+   "HWAV_RISKS": 98.90815671162491,
+   "CWAV_AFREQ": 3.6315789473684483,
+   "CWAV_ALR_NPCTL": 12.19059405940594,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.22648514851485,
+   "CWAV_RISKS": 99.20483460559797,
+   "ISTM_AFREQ": 0.7273497386612662,
+   "ISTM_ALR_NPCTL": 35.888037320893034,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 88.13728757080973,
+   "ISTM_RISKS": 87.50416527824059
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 4,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 8,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014821",
+    "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+    "km": 20.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013812",
+      "name": "COLUMBUS RICKENBACKER, OH US",
+      "km": 0.8,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00014821",
+      "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+      "km": 20.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 2.5,
+   "days_tmax_le35": 39.7,
+   "days_le10": 9.4,
+   "days_le0": 2.0,
+   "snow_station": {
+    "id": "USW00014821",
+    "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+    "km": 20.6,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013812",
+      "name": "COLUMBUS RICKENBACKER, OH US",
+      "km": 0.8,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00014821",
+      "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+      "km": 20.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.7,
+   "snow_days_ge6": 0.3,
+   "snow_annual_in": 26.9,
+   "prcp_station": {
+    "id": "USW00014821",
+    "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+    "km": 20.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013812",
+      "name": "COLUMBUS RICKENBACKER, OH US",
+      "km": 0.8,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00014821",
+      "name": "JOHN GLENN INTERNATIONAL AIRPORT, OH US",
+      "km": 20.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.53,
+   "prcp_days_ge1": 8.8,
+   "prcp_annual_max_1day_in": 2.44
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "DTW": {
+  "id": "DTW",
+  "name": "Detroit",
+  "state": "MI",
+  "lat": 42.33,
+  "lon": -83.05,
+  "archetype": "Canada border (auto supply chain); snow",
+  "county_ugc": "MIC163",
+  "zone_ugc": "MIZ076",
+  "cwa": "DTX",
+  "fips": "26163",
+  "nri": {
+   "STCOFIPS": "26163",
+   "COUNTY": "Wayne",
+   "STATE": "Michigan",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.010942842350211498,
+   "HRCN_ALR_NPCTL": 14.72837022132797,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 54.48692152917505,
+   "HRCN_RISKS": 57.78055903212349,
+   "IFLD_AFREQ": 3.142857142857143,
+   "IFLD_ALR_NPCTL": 30.971534653465348,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 99.16460396039604,
+   "IFLD_RISKS": 99.39567430025446,
+   "CFLD_AFREQ": 0.014589341662723266,
+   "CFLD_ALR_NPCTL": 31.462585034013607,
+   "CFLD_EALR": "Relatively Low",
+   "CFLD_EALS": 54.93197278911565,
+   "CFLD_RISKS": 49.6,
+   "WNTW_AFREQ": 10.210526315789497,
+   "WNTW_ALR_NPCTL": 77.08978328173374,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 92.10526315789474,
+   "WNTW_RISKS": 94.74856779121579,
+   "HWAV_AFREQ": 4.315789473684219,
+   "HWAV_ALR_NPCTL": 6.558400999375389,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.18800749531543,
+   "HWAV_RISKS": 99.29351316634553,
+   "CWAV_AFREQ": 2.6842105263158005,
+   "CWAV_ALR_NPCTL": 9.003712871287128,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.72153465346535,
+   "CWAV_RISKS": 99.74554707379136,
+   "ISTM_AFREQ": 1.8821806105065,
+   "ISTM_ALR_NPCTL": 50.44985004998333,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 98.50049983338887,
+   "ISTM_RISKS": 99.00033322225926
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 6,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014822",
+    "name": "DETROIT CITY AIRPORT, MI US",
+    "km": 9.2,
+    "completeness": 0.947,
+    "tried": [
+     {
+      "id": "USW00014822",
+      "name": "DETROIT CITY AIRPORT, MI US",
+      "km": 9.2,
+      "completeness": 0.947
+     }
+    ]
+   },
+   "temp_valid_years": [
+    28,
+    28
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 2.0,
+   "days_tmax_le35": 53.39,
+   "days_le10": 11.8,
+   "days_le0": 1.6,
+   "snow_station": {
+    "id": "USW00094847",
+    "name": "DETROIT METRO AIRPORT, MI US",
+    "km": 25.6,
+    "completeness": 0.998,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014822",
+      "name": "DETROIT CITY AIRPORT, MI US",
+      "km": 9.2,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00094847",
+      "name": "DETROIT METRO AIRPORT, MI US",
+      "km": 25.6,
+      "completeness": 0.998
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 7.1,
+   "snow_days_ge6": 1.0,
+   "snow_annual_in": 44.3,
+   "prcp_station": {
+    "id": "USW00094847",
+    "name": "DETROIT METRO AIRPORT, MI US",
+    "km": 25.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014822",
+      "name": "DETROIT CITY AIRPORT, MI US",
+      "km": 9.2,
+      "completeness": 0.754
+     },
+     {
+      "id": "USW00094847",
+      "name": "DETROIT METRO AIRPORT, MI US",
+      "km": 25.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.8,
+   "prcp_days_ge1": 6.1,
+   "prcp_annual_max_1day_in": 2.28
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "CHI": {
+  "id": "CHI",
+  "name": "Chicago",
+  "state": "IL",
+  "lat": 41.83,
+  "lon": -87.73,
+  "archetype": "Largest US rail intermodal hub; snow, cold",
+  "county_ugc": "ILC031",
+  "zone_ugc": "ILZ104",
+  "cwa": "LOT",
+  "fips": "17031",
+  "nri": {
+   "STCOFIPS": "17031",
+   "COUNTY": "Cook",
+   "STATE": "Illinois",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.009292029663615345,
+   "HRCN_ALR_NPCTL": 6.921529175050302,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 47.68611670020121,
+   "HRCN_RISKS": 48.894451397580305,
+   "IFLD_AFREQ": 5.892857142857143,
+   "IFLD_ALR_NPCTL": 78.0940594059406,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.87623762376238,
+   "IFLD_RISKS": 99.93638676844783,
+   "CFLD_AFREQ": 0.012086644731381744,
+   "CFLD_ALR_NPCTL": 25.170068027210885,
+   "CFLD_EALR": "Relatively Low",
+   "CFLD_EALS": 48.63945578231292,
+   "CFLD_RISKS": 44,
+   "WNTW_AFREQ": 14.59880820330166,
+   "WNTW_ALR_NPCTL": 43.962848297213625,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 99.93808049535605,
+   "WNTW_RISKS": 100,
+   "HWAV_AFREQ": 2.9026886558101475,
+   "HWAV_ALR_NPCTL": 22.361024359775143,
+   "HWAV_EALR": "Very High",
+   "HWAV_EALS": 99.84384759525297,
+   "HWAV_RISKS": 99.83943481053308,
+   "CWAV_AFREQ": 4.2509644490462115,
+   "CWAV_ALR_NPCTL": 4.919554455445545,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 100,
+   "CWAV_RISKS": 100,
+   "ISTM_AFREQ": 0.5755526292849785,
+   "ISTM_ALR_NPCTL": 33.322225924691764,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 97.00099966677774,
+   "ISTM_RISKS": 97.1676107964012
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 10,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00094846",
+    "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+    "km": 22.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00094846",
+      "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+      "km": 22.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.3,
+   "days_ge95": 2.9,
+   "days_tmax_le35": 58.27,
+   "days_le10": 20.4,
+   "days_le0": 6.1,
+   "snow_station": {
+    "id": "USW00094846",
+    "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+    "km": 22.1,
+    "completeness": 0.973,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00094846",
+      "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+      "km": 22.1,
+      "completeness": 0.973
+     }
+    ]
+   },
+   "snow_valid_seasons": 26,
+   "snow_quality": "full",
+   "snow_days_ge2": 6.7,
+   "snow_days_ge6": 0.8,
+   "snow_annual_in": 39.1,
+   "prcp_station": {
+    "id": "USW00094846",
+    "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+    "km": 22.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00094846",
+      "name": "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+      "km": 22.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.37,
+   "prcp_days_ge1": 8.0,
+   "prcp_annual_max_1day_in": 2.9
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "MSP": {
+  "id": "MSP",
+  "name": "Minneapolis",
+  "state": "MN",
+  "lat": 44.95,
+  "lon": -93.2,
+  "archetype": "Upper Midwest distribution; extreme cold, snow",
+  "county_ugc": "MNC123",
+  "zone_ugc": "MNZ062",
+  "cwa": "MPX",
+  "fips": "27123",
+  "nri": {
+   "STCOFIPS": "27123",
+   "COUNTY": "Ramsey",
+   "STATE": "Minnesota",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 0.7142857142857143,
+   "IFLD_ALR_NPCTL": 23.01980198019802,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 94.33787128712872,
+   "IFLD_RISKS": 93.79770992366412,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 16.526315789473696,
+   "WNTW_ALR_NPCTL": 46.22291021671827,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 92.75541795665634,
+   "WNTW_RISKS": 92.23424570337365,
+   "HWAV_AFREQ": 6.684210526315798,
+   "HWAV_ALR_NPCTL": 7.214241099312929,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 98.37601499063085,
+   "HWAV_RISKS": 98.23378291586384,
+   "CWAV_AFREQ": 8.842105263157881,
+   "CWAV_ALR_NPCTL": 5.816831683168317,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.28836633663366,
+   "CWAV_RISKS": 99.14122137404581,
+   "ISTM_AFREQ": 0.4631261657917838,
+   "ISTM_ALR_NPCTL": 31.889370209930025,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 67.34421859380207,
+   "ISTM_RISKS": 65.27824058647118
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 9,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014922",
+    "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+    "km": 7.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014922",
+      "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+      "km": 7.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 3.2,
+   "days_tmax_le35": 86.43,
+   "days_le10": 44.5,
+   "days_le0": 20.9,
+   "snow_station": {
+    "id": "USW00014922",
+    "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+    "km": 7.6,
+    "completeness": 0.867,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014922",
+      "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+      "km": 7.6,
+      "completeness": 0.867
+     }
+    ]
+   },
+   "snow_valid_seasons": 25,
+   "snow_quality": "full",
+   "snow_days_ge2": 8.3,
+   "snow_days_ge6": 1.4,
+   "snow_annual_in": 51.0,
+   "prcp_station": {
+    "id": "USW00014922",
+    "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+    "km": 7.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014922",
+      "name": "MINNEAPOLIS ST. PAUL INTERNATIONAL AIRPORT, MN US",
+      "km": 7.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.27,
+   "prcp_days_ge1": 6.4,
+   "prcp_annual_max_1day_in": 2.44
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "FAR": {
+  "id": "FAR",
+  "name": "Fargo",
+  "state": "ND",
+  "lat": 46.88,
+  "lon": -96.79,
+  "archetype": "Northern Plains; extreme cold, Red River flooding",
+  "county_ugc": "NDC017",
+  "zone_ugc": "NDZ039",
+  "cwa": "FGF",
+  "fips": "38017",
+  "nri": {
+   "STCOFIPS": "38017",
+   "COUNTY": "Cass",
+   "STATE": "North Dakota",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 2.1785714285714284,
+   "IFLD_ALR_NPCTL": 41.55321782178218,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 88.86138613861387,
+   "IFLD_RISKS": 80.62977099236642,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 24.263157894736707,
+   "WNTW_ALR_NPCTL": 88.9783281733746,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 99.90712074303406,
+   "WNTW_RISKS": 99.55442393380012,
+   "HWAV_AFREQ": 1.6315789473684206,
+   "HWAV_ALR_NPCTL": 65.33416614615865,
+   "HWAV_EALR": "Relatively Low",
+   "HWAV_EALS": 71.79887570268582,
+   "HWAV_RISKS": 57.129094412331405,
+   "CWAV_AFREQ": 18.578947368421094,
+   "CWAV_ALR_NPCTL": 84.25123762376238,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 94.2141089108911,
+   "CWAV_RISKS": 88.13613231552164,
+   "ISTM_AFREQ": 0.4303160810938404,
+   "ISTM_ALR_NPCTL": 84.6384538487171,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 98.76707764078641,
+   "ISTM_RISKS": 95.9680106631123
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 15,
+   "WIN": 4
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014914",
+    "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+    "km": 5.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014914",
+      "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+      "km": 5.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 2.6,
+   "days_tmax_le35": 107.0,
+   "days_le10": 70.8,
+   "days_le0": 41.1,
+   "snow_station": {
+    "id": "USW00014914",
+    "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+    "km": 5.2,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014914",
+      "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+      "km": 5.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 7.8,
+   "snow_days_ge6": 1.1,
+   "snow_annual_in": 49.4,
+   "prcp_station": {
+    "id": "USW00014914",
+    "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+    "km": 5.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00014914",
+      "name": "FARGO HECTOR INTERNATIONAL AIRPORT, ND US",
+      "km": 5.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.8,
+   "prcp_days_ge1": 4.3,
+   "prcp_annual_max_1day_in": 2.25
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "MKC": {
+  "id": "MKC",
+  "name": "Kansas City",
+  "state": "MO",
+  "lat": 39.1,
+  "lon": -94.58,
+  "archetype": "Rail + I-35/I-70 hub; heat, flooding",
+  "county_ugc": "MOC095",
+  "zone_ugc": "MOZ037",
+  "cwa": "EAX",
+  "fips": "29095",
+  "nri": {
+   "STCOFIPS": "29095",
+   "COUNTY": "Jackson",
+   "STATE": "Missouri",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0,
+   "HRCN_ALR_NPCTL": 0,
+   "HRCN_EALR": "No Expected Annual Losses",
+   "HRCN_EALS": 0,
+   "HRCN_RISKS": 0,
+   "IFLD_AFREQ": 4.357142857142857,
+   "IFLD_ALR_NPCTL": 32.054455445544555,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 96.75123762376238,
+   "IFLD_RISKS": 96.50127226463104,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 11.210526315789474,
+   "WNTW_ALR_NPCTL": 42.476780185758514,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 91.671826625387,
+   "WNTW_RISKS": 91.1839592616168,
+   "HWAV_AFREQ": 14.947368421052627,
+   "HWAV_ALR_NPCTL": 10.524672079950031,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.21923797626484,
+   "HWAV_RISKS": 99.13294797687861,
+   "CWAV_AFREQ": 2.263157894736836,
+   "CWAV_ALR_NPCTL": 8.787128712871286,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 96.19430693069307,
+   "CWAV_RISKS": 95.96055979643766,
+   "ISTM_AFREQ": 0.9246996206505876,
+   "ISTM_ALR_NPCTL": 39.15361546151283,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 84.03865378207264,
+   "ISTM_RISKS": 82.33922025991336
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 11,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013988",
+    "name": "KANSAS CITY DOWNTOWN AIRPORT, MO US",
+    "km": 3.2,
+    "completeness": 0.997,
+    "tried": [
+     {
+      "id": "USW00013988",
+      "name": "KANSAS CITY DOWNTOWN AIRPORT, MO US",
+      "km": 3.2,
+      "completeness": 0.997
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 4.3,
+   "days_ge95": 19.0,
+   "days_tmax_le35": 30.0,
+   "days_le10": 10.3,
+   "days_le0": 1.6,
+   "snow_station": {
+    "id": "USW00003947",
+    "name": "KANSAS CITY INTERNATIONAL AIRPORT, MO US",
+    "km": 25.5,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013988",
+      "name": "KANSAS CITY DOWNTOWN AIRPORT, MO US",
+      "km": 3.2,
+      "completeness": 0.56
+     },
+     {
+      "id": "USW00003947",
+      "name": "KANSAS CITY INTERNATIONAL AIRPORT, MO US",
+      "km": 25.5,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 2.8,
+   "snow_days_ge6": 0.4,
+   "snow_annual_in": 17.6,
+   "prcp_station": {
+    "id": "USW00013988",
+    "name": "KANSAS CITY DOWNTOWN AIRPORT, MO US",
+    "km": 3.2,
+    "completeness": 0.995,
+    "tried": [
+     {
+      "id": "USW00013988",
+      "name": "KANSAS CITY DOWNTOWN AIRPORT, MO US",
+      "km": 3.2,
+      "completeness": 0.995
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.43,
+   "prcp_days_ge1": 10.4,
+   "prcp_annual_max_1day_in": 3.13
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "STL": {
+  "id": "STL",
+  "name": "St. Louis",
+  "state": "MO",
+  "lat": 38.63,
+  "lon": -90.2,
+  "archetype": "Rail + river port; Mississippi flooding",
+  "county_ugc": "MOC510",
+  "zone_ugc": "MOZ064",
+  "cwa": "LSX",
+  "fips": "29510",
+  "nri": {
+   "STCOFIPS": "29510",
+   "COUNTY": "St. Louis",
+   "STATE": "Missouri",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.011503508746823921,
+   "HRCN_ALR_NPCTL": 10.46277665995976,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 29.21529175050302,
+   "HRCN_RISKS": 32.08176887776387,
+   "IFLD_AFREQ": 1.2857142857142858,
+   "IFLD_ALR_NPCTL": 84.99381188118812,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 95.82301980198021,
+   "IFLD_RISKS": 96.97837150127226,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 8.736842105263138,
+   "WNTW_ALR_NPCTL": 40.9907120743034,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 76.25386996904024,
+   "WNTW_RISKS": 79.72628898790579,
+   "HWAV_AFREQ": 15.05263157894741,
+   "HWAV_ALR_NPCTL": 4.747033104309806,
+   "HWAV_EALR": "Very High",
+   "HWAV_EALS": 99.81261711430356,
+   "HWAV_RISKS": 99.8073217726397,
+   "CWAV_AFREQ": 1.6842105263157892,
+   "CWAV_ALR_NPCTL": 5.507425742574258,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 84.00371287128714,
+   "CWAV_RISKS": 87.21374045801527,
+   "ISTM_AFREQ": 1.546896646933531,
+   "ISTM_ALR_NPCTL": 47.28423858713762,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 81.30623125624791,
+   "ISTM_RISKS": 83.70543152282572
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 12,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013994",
+    "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+    "km": 20.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013994",
+      "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+      "km": 20.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 3.3,
+   "days_ge95": 16.9,
+   "days_tmax_le35": 27.03,
+   "days_le10": 7.2,
+   "days_le0": 1.1,
+   "snow_station": {
+    "id": "USW00013994",
+    "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+    "km": 20.3,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013994",
+      "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+      "km": 20.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 2.4,
+   "snow_days_ge6": 0.3,
+   "snow_annual_in": 16.2,
+   "prcp_station": {
+    "id": "USW00013994",
+    "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+    "km": 20.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013994",
+      "name": "ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",
+      "km": 20.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.1,
+   "prcp_days_ge1": 11.4,
+   "prcp_annual_max_1day_in": 3.06
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "OMA": {
+  "id": "OMA",
+  "name": "Omaha",
+  "state": "NE",
+  "lat": 41.26,
+  "lon": -95.94,
+  "archetype": "Rail (UP HQ); Missouri River flooding, cold",
+  "county_ugc": "NEC055",
+  "zone_ugc": "NEZ052",
+  "cwa": "OAX",
+  "fips": "31055",
+  "nri": {
+   "STCOFIPS": "31055",
+   "COUNTY": "Douglas",
+   "STATE": "Nebraska",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0,
+   "HRCN_ALR_NPCTL": 0,
+   "HRCN_EALR": "No Expected Annual Losses",
+   "HRCN_EALS": 0,
+   "HRCN_RISKS": 0,
+   "IFLD_AFREQ": 1.7857142857142858,
+   "IFLD_ALR_NPCTL": 44.801980198019805,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 95.63737623762376,
+   "IFLD_RISKS": 95.06997455470739,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 13.684210526315749,
+   "WNTW_ALR_NPCTL": 47.987616099071204,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 98.63777089783282,
+   "WNTW_RISKS": 98.28134945894334,
+   "HWAV_AFREQ": 8.157894736842103,
+   "HWAV_ALR_NPCTL": 79.41911305434104,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 98.15740162398501,
+   "HWAV_RISKS": 97.52729608220938,
+   "CWAV_AFREQ": 4.7368421052631495,
+   "CWAV_ALR_NPCTL": 19.52351485148515,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 97.74133663366337,
+   "CWAV_RISKS": 97.29643765903307,
+   "ISTM_AFREQ": 0.9086666835921717,
+   "ISTM_ALR_NPCTL": 75.37487504165277,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 98.63378873708764,
+   "ISTM_RISKS": 97.60079973342219
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 13,
+   "WIN": 3
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00014942",
+    "name": "OMAHA EPPLEY AIRFIELD, NE US",
+    "km": 6.6,
+    "completeness": 0.986,
+    "tried": [
+     {
+      "id": "USW00014942",
+      "name": "OMAHA EPPLEY AIRFIELD, NE US",
+      "km": 6.6,
+      "completeness": 0.986
+     }
+    ]
+   },
+   "temp_valid_years": [
+    28,
+    28
+   ],
+   "days_ge100": 1.9,
+   "days_ge95": 12.0,
+   "days_tmax_le35": 51.29,
+   "days_le10": 25.5,
+   "days_le0": 8.9,
+   "snow_station": {
+    "id": "USW00014942",
+    "name": "OMAHA EPPLEY AIRFIELD, NE US",
+    "km": 6.6,
+    "completeness": 0.901,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00014942",
+      "name": "OMAHA EPPLEY AIRFIELD, NE US",
+      "km": 6.6,
+      "completeness": 0.901
+     }
+    ]
+   },
+   "snow_valid_seasons": 24,
+   "snow_quality": "full",
+   "snow_days_ge2": 4.3,
+   "snow_days_ge6": 0.9,
+   "snow_annual_in": 26.8,
+   "prcp_station": {
+    "id": "USW00014942",
+    "name": "OMAHA EPPLEY AIRFIELD, NE US",
+    "km": 6.6,
+    "completeness": 0.995,
+    "tried": [
+     {
+      "id": "USW00014942",
+      "name": "OMAHA EPPLEY AIRFIELD, NE US",
+      "km": 6.6,
+      "completeness": 0.995
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.37,
+   "prcp_days_ge1": 7.7,
+   "prcp_annual_max_1day_in": 2.68
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "OKC": {
+  "id": "OKC",
+  "name": "Oklahoma City",
+  "state": "OK",
+  "lat": 35.47,
+  "lon": -97.52,
+  "archetype": "I-35/I-40 crossroads; ice storms, heat",
+  "county_ugc": "OKC109",
+  "zone_ugc": "OKZ025",
+  "cwa": "OUN",
+  "fips": "40109",
+  "nri": {
+   "STCOFIPS": "40109",
+   "COUNTY": "Oklahoma",
+   "STATE": "Oklahoma",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.011503508656362342,
+   "HRCN_ALR_NPCTL": 16.82092555331992,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 49.21529175050302,
+   "HRCN_RISKS": 49.52023362536504,
+   "IFLD_AFREQ": 3.0714285714285716,
+   "IFLD_ALR_NPCTL": 46.62747524752475,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 97.4319306930693,
+   "IFLD_RISKS": 97.64631043256998,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 9.47368421052638,
+   "WNTW_ALR_NPCTL": 38.204334365325074,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 90.55727554179566,
+   "WNTW_RISKS": 91.91597708465945,
+   "HWAV_AFREQ": 18.157894736842238,
+   "HWAV_ALR_NPCTL": 6.214865708931917,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.62523422860711,
+   "HWAV_RISKS": 99.51830443159922,
+   "CWAV_AFREQ": 1.8421052631578996,
+   "CWAV_ALR_NPCTL": 27.568069306930692,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 96.50371287128714,
+   "CWAV_RISKS": 97.20101781170484,
+   "ISTM_AFREQ": 1.1884484293980508,
+   "ISTM_ALR_NPCTL": 91.96934355214928,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 99.76674441852715,
+   "ISTM_RISKS": 99.80006664445185
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 12,
+   "WIN": 6
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013967",
+    "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+    "km": 11.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013967",
+      "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+      "km": 11.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 13.6,
+   "days_ge95": 36.6,
+   "days_tmax_le35": 11.33,
+   "days_le10": 2.4,
+   "days_le0": 0.2,
+   "snow_station": {
+    "id": "USW00013967",
+    "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+    "km": 11.6,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013967",
+      "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+      "km": 11.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 1.3,
+   "snow_days_ge6": 0.1,
+   "snow_annual_in": 7.3,
+   "prcp_station": {
+    "id": "USW00013967",
+    "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+    "km": 11.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00013967",
+      "name": "OKLAHOMA CITY WILL ROGERS WORLD AIRPORT, OK US",
+      "km": 11.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.5,
+   "prcp_days_ge1": 11.1,
+   "prcp_annual_max_1day_in": 3.51
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "DFW": {
+  "id": "DFW",
+  "name": "Dallas",
+  "state": "TX",
+  "lat": 32.78,
+  "lon": -96.8,
+  "archetype": "Major inland DC + air cargo; heat, ice storms",
+  "county_ugc": "TXC113",
+  "zone_ugc": "TXZ119",
+  "cwa": "FWD",
+  "fips": "48113",
+  "nri": {
+   "STCOFIPS": "48113",
+   "COUNTY": "Dallas",
+   "STATE": "Texas",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.011526913696094829,
+   "HRCN_ALR_NPCTL": 28.85311871227364,
+   "HRCN_EALR": "Relatively Low",
+   "HRCN_EALS": 70.62374245472837,
+   "HRCN_RISKS": 73.55027117229871,
+   "IFLD_AFREQ": 4.607142857142857,
+   "IFLD_ALR_NPCTL": 38.58292079207921,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.4740099009901,
+   "IFLD_RISKS": 99.55470737913485,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 4.052631578947395,
+   "WNTW_ALR_NPCTL": 27.18266253869969,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 97.86377708978328,
+   "WNTW_RISKS": 98.66327180140038,
+   "HWAV_AFREQ": 19.10526315789487,
+   "HWAV_ALR_NPCTL": 5.090568394753279,
+   "HWAV_EALR": "Very High",
+   "HWAV_EALS": 99.93753903810119,
+   "HWAV_RISKS": 99.93577392421324,
+   "CWAV_AFREQ": 0.9473684210526295,
+   "CWAV_ALR_NPCTL": 21.03960396039604,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.87623762376238,
+   "CWAV_RISKS": 99.87277353689568,
+   "ISTM_AFREQ": 1.2260731300071142,
+   "ISTM_ALR_NPCTL": 38.75374875041653,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 99.40019993335555,
+   "ISTM_RISKS": 99.66677774075309
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 2,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 3,
+   "FLD": 5,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00013960",
+    "name": "DALLAS FAA AIRPORT, TX US",
+    "km": 7.3,
+    "completeness": 0.999,
+    "tried": [
+     {
+      "id": "USW00013960",
+      "name": "DALLAS FAA AIRPORT, TX US",
+      "km": 7.3,
+      "completeness": 0.999
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 25.4,
+   "days_ge95": 67.4,
+   "days_tmax_le35": 3.03,
+   "days_le10": 0.1,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00003927",
+    "name": "DAL FTW WSCMO AIRPORT, TX US",
+    "km": 24.5,
+    "completeness": 0.998,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00013960",
+      "name": "DALLAS FAA AIRPORT, TX US",
+      "km": 7.3,
+      "completeness": 0.784
+     },
+     {
+      "id": "USW00003927",
+      "name": "DAL FTW WSCMO AIRPORT, TX US",
+      "km": 24.5,
+      "completeness": 0.998
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.3,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 2.0,
+   "prcp_station": {
+    "id": "USW00013960",
+    "name": "DALLAS FAA AIRPORT, TX US",
+    "km": 7.3,
+    "completeness": 0.988,
+    "tried": [
+     {
+      "id": "USW00013960",
+      "name": "DALLAS FAA AIRPORT, TX US",
+      "km": 7.3,
+      "completeness": 0.988
+     }
+    ]
+   },
+   "prcp_valid_years": 28,
+   "prcp_days_ge2": 3.29,
+   "prcp_days_ge1": 11.2,
+   "prcp_annual_max_1day_in": 3.76
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 1
+ },
+ "HOU": {
+  "id": "HOU",
+  "name": "Houston",
+  "state": "TX",
+  "lat": 29.73,
+  "lon": -95.27,
+  "archetype": "Port of Houston; hurricane, flooding, heat",
+  "county_ugc": "TXC201",
+  "zone_ugc": "TXZ213",
+  "cwa": "HGX",
+  "fips": "48201",
+  "nri": {
+   "STCOFIPS": "48201",
+   "COUNTY": "Harris",
+   "STATE": "Texas",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.18361075931264648,
+   "HRCN_ALR_NPCTL": 83.82293762575452,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 100,
+   "HRCN_RISKS": 100,
+   "IFLD_AFREQ": 5.142857142857143,
+   "IFLD_ALR_NPCTL": 85.51980198019803,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.9381188118812,
+   "IFLD_RISKS": 99.96819338422391,
+   "CFLD_AFREQ": 3.760667716463098,
+   "CFLD_ALR_NPCTL": 48.29931972789115,
+   "CFLD_EALR": "Relatively Moderate",
+   "CFLD_EALS": 84.01360544217688,
+   "CFLD_RISKS": 83.2,
+   "WNTW_AFREQ": 1.1209441209500433,
+   "WNTW_ALR_NPCTL": 17.492260061919502,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 86.31578947368422,
+   "WNTW_RISKS": 88.82877148313176,
+   "HWAV_AFREQ": 14.860648870418725,
+   "HWAV_ALR_NPCTL": 8.963148032479701,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.75015615240474,
+   "HWAV_RISKS": 99.71098265895954,
+   "CWAV_AFREQ": 0.4811618571410316,
+   "CWAV_ALR_NPCTL": 26.701732673267326,
+   "CWAV_EALR": "Very High",
+   "CWAV_EALS": 99.9381188118812,
+   "CWAV_RISKS": 99.90458015267176,
+   "ISTM_AFREQ": 0.905122323859159,
+   "ISTM_ALR_NPCTL": 47.85071642785738,
+   "ISTM_EALR": "Very High",
+   "ISTM_EALS": 99.30023325558147,
+   "ISTM_RISKS": 99.56681106297901
+  },
+  "hurricanes_150km_since1950": 12,
+  "trop_storms_150km_since1950": 29,
+  "hu_ids": [
+   "AL021957",
+   "AL021986",
+   "AL022024",
+   "AL031983",
+   "AL041989",
+   "AL051959",
+   "AL092007",
+   "AL092008",
+   "AL101973",
+   "AL141989",
+   "AL142021",
+   "AL182005"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 9,
+   "FLD": 10,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00012918",
+    "name": "HOUSTON WILLIAM P HOBBY AIRPORT, TX US",
+    "km": 9.4,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012918",
+      "name": "HOUSTON WILLIAM P HOBBY AIRPORT, TX US",
+      "km": 9.4,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 5.0,
+   "days_ge95": 39.9,
+   "days_tmax_le35": 0.3,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00012960",
+    "name": "HOUSTON INTERCONTINENTAL AIRPORT, TX US",
+    "km": 29.6,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00012918",
+      "name": "HOUSTON WILLIAM P HOBBY AIRPORT, TX US",
+      "km": 9.4,
+      "completeness": 0.167
+     },
+     {
+      "id": "USW00012906",
+      "name": "HOUSTON ELLINGTON AFB, TX US",
+      "km": 16.1,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00012960",
+      "name": "HOUSTON INTERCONTINENTAL AIRPORT, TX US",
+      "km": 29.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.1,
+   "prcp_station": {
+    "id": "USW00012918",
+    "name": "HOUSTON WILLIAM P HOBBY AIRPORT, TX US",
+    "km": 9.4,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012918",
+      "name": "HOUSTON WILLIAM P HOBBY AIRPORT, TX US",
+      "km": 9.4,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 4.93,
+   "prcp_days_ge1": 16.0,
+   "prcp_annual_max_1day_in": 5.01
+  },
+  "hurricanes_100km_since1950": 9,
+  "trop_storms_100km_since1950": 22
+ },
+ "SAT": {
+  "id": "SAT",
+  "name": "San Antonio",
+  "state": "TX",
+  "lat": 29.42,
+  "lon": -98.49,
+  "archetype": "I-35 corridor; heat, flash flooding",
+  "county_ugc": "TXC029",
+  "zone_ugc": "TXZ205",
+  "cwa": "EWX",
+  "fips": "48029",
+  "nri": {
+   "STCOFIPS": "48029",
+   "COUNTY": "Bexar",
+   "STATE": "Texas",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.03531941815150177,
+   "HRCN_ALR_NPCTL": 48.49094567404427,
+   "HRCN_EALR": "Relatively Moderate",
+   "HRCN_EALS": 80.60362173038229,
+   "HRCN_RISKS": 83.52106800166875,
+   "IFLD_AFREQ": 7.464285714285714,
+   "IFLD_ALR_NPCTL": 57.271039603960396,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.62871287128714,
+   "IFLD_RISKS": 99.6501272264631,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 2.842105263157912,
+   "WNTW_ALR_NPCTL": 22.63157894736842,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 86.62538699690403,
+   "WNTW_RISKS": 88.28771483131763,
+   "HWAV_AFREQ": 10.315789473684147,
+   "HWAV_ALR_NPCTL": 7.464084946908183,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.34415990006245,
+   "HWAV_RISKS": 99.38985228002569,
+   "CWAV_AFREQ": 0.5263157894736809,
+   "CWAV_ALR_NPCTL": 24.474009900990097,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 93.40965346534654,
+   "CWAV_RISKS": 94.75190839694656,
+   "ISTM_AFREQ": 0.19004665467182968,
+   "ISTM_ALR_NPCTL": 24.225258247250917,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 77.54081972675775,
+   "ISTM_RISKS": 79.14028657114295
+  },
+  "hurricanes_150km_since1950": 3,
+  "trop_storms_150km_since1950": 11,
+  "hu_ids": [
+   "AL031961",
+   "AL041970",
+   "AL092017"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 5,
+   "FLD": 4,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00012921",
+    "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+    "km": 13.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012909",
+      "name": "SAN ANTONIO KELLY FIELD AFB, TX US",
+      "km": 9.9,
+      "completeness": 0.216
+     },
+     {
+      "id": "USW00012921",
+      "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+      "km": 13.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 21.7,
+   "days_ge95": 70.3,
+   "days_tmax_le35": 0.93,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00012921",
+    "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+    "km": 13.8,
+    "completeness": 0.877,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00012909",
+      "name": "SAN ANTONIO KELLY FIELD AFB, TX US",
+      "km": 9.9,
+      "completeness": 0.001
+     },
+     {
+      "id": "USW00012921",
+      "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+      "km": 13.8,
+      "completeness": 0.877
+     }
+    ]
+   },
+   "snow_valid_seasons": 24,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.1,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.4,
+   "prcp_station": {
+    "id": "USW00012921",
+    "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+    "km": 13.8,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012909",
+      "name": "SAN ANTONIO KELLY FIELD AFB, TX US",
+      "km": 9.9,
+      "completeness": 0.214
+     },
+     {
+      "id": "USW00012921",
+      "name": "SAN ANTONIO INTERNATIONAL AIRPORT, TX US",
+      "km": 13.8,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 2.37,
+   "prcp_days_ge1": 8.6,
+   "prcp_annual_max_1day_in": 3.79
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 4
+ },
+ "LRD": {
+  "id": "LRD",
+  "name": "Laredo",
+  "state": "TX",
+  "lat": 27.53,
+  "lon": -99.49,
+  "archetype": "Busiest US-Mexico land port; extreme heat",
+  "county_ugc": "TXC479",
+  "zone_ugc": "TXZ239",
+  "cwa": "CRP",
+  "fips": "48479",
+  "nri": {
+   "STCOFIPS": "48479",
+   "COUNTY": "Webb",
+   "STATE": "Texas",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.062460073066803574,
+   "HRCN_ALR_NPCTL": 66.55935613682092,
+   "HRCN_EALR": "Relatively Moderate",
+   "HRCN_EALS": 79.79879275653924,
+   "HRCN_RISKS": 85.73216520650814,
+   "IFLD_AFREQ": 2.642857142857143,
+   "IFLD_ALR_NPCTL": 20.575495049504948,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 85.48886138613861,
+   "IFLD_RISKS": 91.03053435114504,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 0.6842105263157899,
+   "WNTW_ALR_NPCTL": 13.653250773993808,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 66.81114551083591,
+   "WNTW_RISKS": 77.84850413749204,
+   "HWAV_AFREQ": 10.263157894736837,
+   "HWAV_ALR_NPCTL": 14.896939412866958,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.78388507183011,
+   "HWAV_RISKS": 97.43095696852923,
+   "CWAV_AFREQ": 1.2631578947368463,
+   "CWAV_ALR_NPCTL": 40.19183168316832,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 92.07920792079209,
+   "CWAV_RISKS": 96.11959287531806,
+   "ISTM_AFREQ": 0.07926213158114502,
+   "ISTM_ALR_NPCTL": 41.88603798733755,
+   "ISTM_EALR": "Relatively Low",
+   "ISTM_EALS": 56.08130623125624,
+   "ISTM_RISKS": 66.31122959013662
+  },
+  "hurricanes_150km_since1950": 4,
+  "trop_storms_150km_since1950": 13,
+  "hu_ids": [
+   "AL031999",
+   "AL041970",
+   "AL041980",
+   "AL131967"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 6,
+   "FLD": 1,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USC00415060",
+    "name": "LAREDO 2, TX US",
+    "km": 7.1,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00012907",
+      "name": "LAREDO INTERNATIONAL AIRPORT, TX US",
+      "km": 2.3,
+      "completeness": 0.441
+     },
+     {
+      "id": "USC00415060",
+      "name": "LAREDO 2, TX US",
+      "km": 7.1,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 74.2,
+   "days_ge95": 129.0,
+   "days_tmax_le35": 0.2,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USC00415060",
+    "name": "LAREDO 2, TX US",
+    "km": 7.1,
+    "completeness": 0.847,
+    "quality": "partial",
+    "tried": [
+     {
+      "id": "USW00012907",
+      "name": "LAREDO INTERNATIONAL AIRPORT, TX US",
+      "km": 2.3,
+      "completeness": 0.435
+     },
+     {
+      "id": "USC00415060",
+      "name": "LAREDO 2, TX US",
+      "km": 7.1,
+      "completeness": 0.847
+     },
+     {
+      "id": "USC00412906",
+      "name": "ENCINAL, TX US",
+      "km": 50.8,
+      "completeness": 0.45
+     }
+    ]
+   },
+   "snow_valid_seasons": 24,
+   "snow_quality": "partial",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.1,
+   "prcp_station": {
+    "id": "USC00415060",
+    "name": "LAREDO 2, TX US",
+    "km": 7.1,
+    "completeness": 0.998,
+    "tried": [
+     {
+      "id": "USW00012907",
+      "name": "LAREDO INTERNATIONAL AIRPORT, TX US",
+      "km": 2.3,
+      "completeness": 0.441
+     },
+     {
+      "id": "USC00415060",
+      "name": "LAREDO 2, TX US",
+      "km": 7.1,
+      "completeness": 0.998
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 1.73,
+   "prcp_days_ge1": 5.7,
+   "prcp_annual_max_1day_in": 3.17
+  },
+  "hurricanes_100km_since1950": 1,
+  "trop_storms_100km_since1950": 7
+ },
+ "MSY": {
+  "id": "MSY",
+  "name": "New Orleans",
+  "state": "LA",
+  "lat": 29.95,
+  "lon": -90.07,
+  "archetype": "Mississippi River port; hurricane + surge",
+  "county_ugc": "LAC071",
+  "zone_ugc": "LAZ077",
+  "cwa": "LIX",
+  "fips": "22071",
+  "nri": {
+   "STCOFIPS": "22071",
+   "COUNTY": "Orleans",
+   "STATE": "Louisiana",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.2503071820135409,
+   "HRCN_ALR_NPCTL": 98.83299798792756,
+   "HRCN_EALR": "Very High",
+   "HRCN_EALS": 99.67806841046277,
+   "HRCN_RISKS": 99.66624947851481,
+   "IFLD_AFREQ": 2.6785714285714284,
+   "IFLD_ALR_NPCTL": 33.10643564356436,
+   "IFLD_EALR": "Relatively Moderate",
+   "IFLD_EALS": 91.61509900990099,
+   "IFLD_RISKS": 93.51145038167938,
+   "CFLD_AFREQ": 3.7514052756800758,
+   "CFLD_ALR_NPCTL": 62.925170068027214,
+   "CFLD_EALR": "Relatively Moderate",
+   "CFLD_EALS": 80.4421768707483,
+   "CFLD_RISKS": 81.2,
+   "WNTW_AFREQ": 0.7514645716534212,
+   "WNTW_ALR_NPCTL": 37.306501547987615,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 81.79566563467492,
+   "WNTW_RISKS": 84.53214513049014,
+   "HWAV_AFREQ": 14.233320211857171,
+   "HWAV_ALR_NPCTL": 34.85321673953779,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 96.53341661461586,
+   "HWAV_RISKS": 97.23827874116891,
+   "CWAV_AFREQ": 0.6534923983140164,
+   "CWAV_ALR_NPCTL": 28.774752475247524,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 96.68935643564357,
+   "CWAV_RISKS": 97.67811704834605,
+   "ISTM_AFREQ": 0.2023773868309223,
+   "ISTM_ALR_NPCTL": 19.160279906697767,
+   "ISTM_EALR": "Relatively Low",
+   "ISTM_EALS": 60.44651782739086,
+   "ISTM_RISKS": 64.64511829390204
+  },
+  "hurricanes_150km_since1950": 21,
+  "trop_storms_150km_since1950": 42,
+  "hu_ids": [
+   "AL031965",
+   "AL032005",
+   "AL041979",
+   "AL041992",
+   "AL051985",
+   "AL051997",
+   "AL061960",
+   "AL061977",
+   "AL062024",
+   "AL071956",
+   "AL071988",
+   "AL071998",
+   "AL072008",
+   "AL091969",
+   "AL092012",
+   "AL092021",
+   "AL101964",
+   "AL121985",
+   "AL122005",
+   "AL162017",
+   "AL282020"
+  ],
+  "fema_decl_since1990": {
+   "HUR": 16,
+   "FLD": 0,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00012930",
+    "name": "NEW ORLEANS AUDUBON, LA US",
+    "km": 6.9,
+    "completeness": 0.926,
+    "tried": [
+     {
+      "id": "USW00012930",
+      "name": "NEW ORLEANS AUDUBON, LA US",
+      "km": 6.9,
+      "completeness": 0.926
+     }
+    ]
+   },
+   "temp_valid_years": [
+    26,
+    25
+   ],
+   "days_ge100": 1.9,
+   "days_ge95": 34.2,
+   "days_tmax_le35": 0.12,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": null,
+    "name": null,
+    "km": null,
+    "completeness": 0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00012930",
+      "name": "NEW ORLEANS AUDUBON, LA US",
+      "km": 6.9,
+      "completeness": 0.525
+     },
+     {
+      "id": "USW00053917",
+      "name": "NEW ORLEANS LAKEFRONT AIRPORT, LA US",
+      "km": 11.7,
+      "completeness": 0.538
+     },
+     {
+      "id": "USW00012958",
+      "name": "NEW ORLEANS ALVIN CALLENDER FIELD, LA US",
+      "km": 15.7,
+      "completeness": 0.278
+     },
+     {
+      "id": "USW00012916",
+      "name": "NEW ORLEANS AIRPORT, LA US",
+      "km": 20.7,
+      "completeness": 0.33
+     }
+    ]
+   },
+   "prcp_station": {
+    "id": "USW00012930",
+    "name": "NEW ORLEANS AUDUBON, LA US",
+    "km": 6.9,
+    "completeness": 0.952,
+    "tried": [
+     {
+      "id": "USW00012930",
+      "name": "NEW ORLEANS AUDUBON, LA US",
+      "km": 6.9,
+      "completeness": 0.952
+     }
+    ]
+   },
+   "prcp_valid_years": 29,
+   "prcp_days_ge2": 5.79,
+   "prcp_days_ge1": 20.0,
+   "prcp_annual_max_1day_in": 5.62
+  },
+  "hurricanes_100km_since1950": 13,
+  "trop_storms_100km_since1950": 29
+ },
+ "DEN": {
+  "id": "DEN",
+  "name": "Denver",
+  "state": "CO",
+  "lat": 39.75,
+  "lon": -104.99,
+  "archetype": "Mountain West hub; upslope snowstorms",
+  "county_ugc": "COC031",
+  "zone_ugc": "COZ040",
+  "cwa": "BOU",
+  "fips": "08031",
+  "nri": {
+   "STCOFIPS": "08031",
+   "COUNTY": "Denver",
+   "STATE": "Colorado",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 0.8214285714285714,
+   "IFLD_ALR_NPCTL": 34.3440594059406,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 96.00866336633663,
+   "IFLD_RISKS": 95.26081424936386,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 13.73781288571919,
+   "WNTW_ALR_NPCTL": 43.28173374613003,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 93.343653250774,
+   "WNTW_RISKS": 91.94780394653087,
+   "HWAV_AFREQ": 0.999741105488073,
+   "HWAV_ALR_NPCTL": 24.797001873828858,
+   "HWAV_EALR": "Relatively Low",
+   "HWAV_EALS": 77.98251093066834,
+   "HWAV_RISKS": 71.48362235067437,
+   "CWAV_AFREQ": 1.2629637216824057,
+   "CWAV_ALR_NPCTL": 31.002475247524753,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 94.18316831683168,
+   "CWAV_RISKS": 92.14376590330788,
+   "ISTM_AFREQ": 0.015665323352972604,
+   "ISTM_ALR_NPCTL": 11.29623458847051,
+   "ISTM_EALR": "Very Low",
+   "ISTM_EALS": 14.561812729090304,
+   "ISTM_RISKS": 12.129290236587805
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 2,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00023062",
+    "name": "DENVER CENTRAL PARK, CO US",
+    "km": 10.5,
+    "completeness": 0.996,
+    "tried": [
+     {
+      "id": "USW00023012",
+      "name": "DENVER LOWRY AFB, CO US",
+      "km": 8.5,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00023062",
+      "name": "DENVER CENTRAL PARK, CO US",
+      "km": 10.5,
+      "completeness": 0.996
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.7,
+   "days_ge95": 16.8,
+   "days_tmax_le35": 27.63,
+   "days_le10": 18.7,
+   "days_le0": 5.1,
+   "snow_station": {
+    "id": "USW00023062",
+    "name": "DENVER CENTRAL PARK, CO US",
+    "km": 10.5,
+    "completeness": 0.999,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00023012",
+      "name": "DENVER LOWRY AFB, CO US",
+      "km": 8.5,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00023062",
+      "name": "DENVER CENTRAL PARK, CO US",
+      "km": 10.5,
+      "completeness": 0.999
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 8.2,
+   "snow_days_ge6": 1.1,
+   "snow_annual_in": 47.4,
+   "prcp_station": {
+    "id": "USW00023062",
+    "name": "DENVER CENTRAL PARK, CO US",
+    "km": 10.5,
+    "completeness": 0.997,
+    "tried": [
+     {
+      "id": "USW00023012",
+      "name": "DENVER LOWRY AFB, CO US",
+      "km": 8.5,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00023062",
+      "name": "DENVER CENTRAL PARK, CO US",
+      "km": 10.5,
+      "completeness": 0.997
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.33,
+   "prcp_days_ge1": 2.3,
+   "prcp_annual_max_1day_in": 1.87
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "SLC": {
+  "id": "SLC",
+  "name": "Salt Lake City",
+  "state": "UT",
+  "lat": 40.76,
+  "lon": -111.95,
+  "archetype": "Intermountain distribution; snow, heat",
+  "county_ugc": "UTC035",
+  "zone_ugc": "UTZ105",
+  "cwa": "SLC",
+  "fips": "49035",
+  "nri": {
+   "STCOFIPS": "49035",
+   "COUNTY": "Salt Lake",
+   "STATE": "Utah",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 1.1428571428571428,
+   "IFLD_ALR_NPCTL": 4.857673267326732,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 95.35891089108911,
+   "IFLD_RISKS": 92.93893129770993,
+   "CFLD_AFREQ": 0,
+   "CFLD_ALR_NPCTL": 0,
+   "CFLD_EALR": "No Expected Annual Losses",
+   "CFLD_EALS": 0,
+   "CFLD_RISKS": 0,
+   "WNTW_AFREQ": 28.201891327508374,
+   "WNTW_ALR_NPCTL": 7.801857585139318,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 99.44272445820434,
+   "WNTW_RISKS": 98.72692552514322,
+   "HWAV_AFREQ": 2.160801669691784,
+   "HWAV_ALR_NPCTL": 42.50468457214241,
+   "HWAV_EALR": "Relatively Moderate",
+   "HWAV_EALS": 95.31542785758901,
+   "HWAV_RISKS": 92.93513166345537,
+   "CWAV_AFREQ": 0.05645645414361782,
+   "CWAV_ALR_NPCTL": 20.20420792079208,
+   "CWAV_EALR": "Relatively Low",
+   "CWAV_EALS": 45.79207920792079,
+   "CWAV_RISKS": 32.63358778625955,
+   "ISTM_AFREQ": 0.014889999999999952,
+   "ISTM_ALR_NPCTL": 11.09630123292236,
+   "ISTM_EALR": "Very Low",
+   "ISTM_EALS": 17.727424191936024,
+   "ISTM_RISKS": 13.7620793068977
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 1,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00024127",
+    "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+    "km": 1.7,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00024127",
+      "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+      "km": 1.7,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 9.6,
+   "days_ge95": 34.5,
+   "days_tmax_le35": 29.33,
+   "days_le10": 5.4,
+   "days_le0": 0.5,
+   "snow_station": {
+    "id": "USW00024127",
+    "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+    "km": 1.7,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00024127",
+      "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+      "km": 1.7,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 8.6,
+   "snow_days_ge6": 1.3,
+   "snow_annual_in": 49.2,
+   "prcp_station": {
+    "id": "USW00024127",
+    "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+    "km": 1.7,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00024127",
+      "name": "SALT LAKE CITY INTERNATIONAL AIRPORT, UT US",
+      "km": 1.7,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.0,
+   "prcp_days_ge1": 0.7,
+   "prcp_annual_max_1day_in": 1.04
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "PHX": {
+  "id": "PHX",
+  "name": "Phoenix",
+  "state": "AZ",
+  "lat": 33.43,
+  "lon": -112.01,
+  "archetype": "SW distribution; extreme heat",
+  "county_ugc": "AZC013",
+  "zone_ugc": "AZZ543",
+  "cwa": "PSR",
+  "fips": "04013",
+  "nri": {
+   "STCOFIPS": "04013",
+   "COUNTY": "Maricopa",
+   "STATE": "Arizona",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0.011536957817713132,
+   "HRCN_ALR_NPCTL": 7.042253521126761,
+   "HRCN_EALR": "Very Low",
+   "HRCN_EALS": 27.96780684104628,
+   "HRCN_RISKS": 26.574885273258243,
+   "IFLD_AFREQ": 8.464285714285714,
+   "IFLD_ALR_NPCTL": 87.06683168316832,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.90717821782178,
+   "IFLD_RISKS": 99.87277353689568,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 0.5665586293437125,
+   "WNTW_ALR_NPCTL": 15.448916408668731,
+   "WNTW_EALR": "Relatively Low",
+   "WNTW_EALS": 45.139318885448915,
+   "WNTW_RISKS": 38.733290897517506,
+   "HWAV_AFREQ": 19.825946211001455,
+   "HWAV_ALR_NPCTL": 51.905059337913805,
+   "HWAV_EALR": "Very High",
+   "HWAV_EALS": 100,
+   "HWAV_RISKS": 100,
+   "CWAV_AFREQ": 0,
+   "CWAV_ALR_NPCTL": 0,
+   "CWAV_EALR": "No Expected Annual Losses",
+   "CWAV_EALS": 0,
+   "CWAV_RISKS": 0,
+   "ISTM_AFREQ": null,
+   "ISTM_ALR_NPCTL": null,
+   "ISTM_EALR": "Not Applicable",
+   "ISTM_EALS": null,
+   "ISTM_RISKS": null
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 6,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00023183",
+    "name": "PHOENIX AIRPORT, AZ US",
+    "km": 0.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023183",
+      "name": "PHOENIX AIRPORT, AZ US",
+      "km": 0.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 112.9,
+   "days_ge95": 146.3,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USC00028499",
+    "name": "TEMPE ASU, AZ US",
+    "km": 8.2,
+    "completeness": 0.992,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00023183",
+      "name": "PHOENIX AIRPORT, AZ US",
+      "km": 0.6,
+      "completeness": 0.207
+     },
+     {
+      "id": "USW00023104",
+      "name": "PHOENIX WILLIAMS GATEWAY AIRPORT, AZ US",
+      "km": 35.0,
+      "completeness": 0.0
+     },
+     {
+      "id": "USW00023111",
+      "name": "PHOENIX LUKE AFB, AZ US",
+      "km": 35.7,
+      "completeness": 0.0
+     },
+     {
+      "id": "USC00028499",
+      "name": "TEMPE ASU, AZ US",
+      "km": 8.2,
+      "completeness": 0.992
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.0,
+   "snow_days_ge6": 0.0,
+   "snow_annual_in": 0.0,
+   "prcp_station": {
+    "id": "USW00023183",
+    "name": "PHOENIX AIRPORT, AZ US",
+    "km": 0.6,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023183",
+      "name": "PHOENIX AIRPORT, AZ US",
+      "km": 0.6,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.1,
+   "prcp_days_ge1": 0.8,
+   "prcp_annual_max_1day_in": 1.13
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "RNO": {
+  "id": "RNO",
+  "name": "Reno",
+  "state": "NV",
+  "lat": 39.53,
+  "lon": -119.81,
+  "archetype": "West Coast overflow DCs; high desert, snow",
+  "county_ugc": "NVC031",
+  "zone_ugc": "NVZ003",
+  "cwa": "REV",
+  "fips": "32031",
+  "nri": {
+   "STCOFIPS": "32031",
+   "COUNTY": "Washoe",
+   "STATE": "Nevada",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 1.3928571428571428,
+   "IFLD_ALR_NPCTL": 48.85519801980198,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 95.42079207920791,
+   "IFLD_RISKS": 94.529262086514,
+   "CFLD_AFREQ": null,
+   "CFLD_ALR_NPCTL": null,
+   "CFLD_EALR": "Not Applicable",
+   "CFLD_EALS": null,
+   "CFLD_RISKS": null,
+   "WNTW_AFREQ": 11.603930758620026,
+   "WNTW_ALR_NPCTL": 17.244582043343655,
+   "WNTW_EALR": "Very High",
+   "WNTW_EALS": 99.13312693498452,
+   "WNTW_RISKS": 99.01336728198599,
+   "HWAV_AFREQ": 3.2081086971700885,
+   "HWAV_ALR_NPCTL": 63.92879450343535,
+   "HWAV_EALR": "Relatively Low",
+   "HWAV_EALS": 65.14678326046221,
+   "HWAV_RISKS": 58.4136159280668,
+   "CWAV_AFREQ": 5.476711190003227e-06,
+   "CWAV_ALR_NPCTL": 62.933168316831676,
+   "CWAV_EALR": "Very Low",
+   "CWAV_EALS": 4.826732673267327,
+   "CWAV_RISKS": 2.162849872773537,
+   "ISTM_AFREQ": 0.014890000000000021,
+   "ISTM_ALR_NPCTL": 1.432855714761746,
+   "ISTM_EALR": "Relatively Moderate",
+   "ISTM_EALS": 82.9723425524825,
+   "ISTM_RISKS": 80.73975341552816
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 4,
+   "WIN": 0
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00023185",
+    "name": "RENO AIRPORT, NV US",
+    "km": 4.4,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023185",
+      "name": "RENO AIRPORT, NV US",
+      "km": 4.4,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 8.1,
+   "days_ge95": 33.3,
+   "days_tmax_le35": 8.07,
+   "days_le10": 2.1,
+   "days_le0": 0.3,
+   "snow_station": {
+    "id": "USC00267820",
+    "name": "STEAD, NV US",
+    "km": 12.3,
+    "completeness": 0.92,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00023185",
+      "name": "RENO AIRPORT, NV US",
+      "km": 4.4,
+      "completeness": 0.715
+     },
+     {
+      "id": "USC00267820",
+      "name": "STEAD, NV US",
+      "km": 12.3,
+      "completeness": 0.92
+     }
+    ]
+   },
+   "snow_valid_seasons": 25,
+   "snow_quality": "full",
+   "snow_days_ge2": 3.4,
+   "snow_days_ge6": 0.6,
+   "snow_annual_in": 16.7,
+   "prcp_station": {
+    "id": "USW00023185",
+    "name": "RENO AIRPORT, NV US",
+    "km": 4.4,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023185",
+      "name": "RENO AIRPORT, NV US",
+      "km": 4.4,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.03,
+   "prcp_days_ge1": 0.9,
+   "prcp_annual_max_1day_in": 1.1
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "LAX": {
+  "id": "LAX",
+  "name": "Los Angeles / Long Beach",
+  "state": "CA",
+  "lat": 33.77,
+  "lon": -118.22,
+  "archetype": "Largest US port complex; mild (control) + heat",
+  "county_ugc": "CAC037",
+  "zone_ugc": "CAZ366",
+  "cwa": "LOX",
+  "fips": "06037",
+  "nri": {
+   "STCOFIPS": "06037",
+   "COUNTY": "Los Angeles",
+   "STATE": "California",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": 0,
+   "HRCN_ALR_NPCTL": 0,
+   "HRCN_EALR": "No Expected Annual Losses",
+   "HRCN_EALS": 0,
+   "HRCN_RISKS": 0,
+   "IFLD_AFREQ": 3.9642857142857144,
+   "IFLD_ALR_NPCTL": 94.61633663366337,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 100,
+   "IFLD_RISKS": 100,
+   "CFLD_AFREQ": 2.169435486715076,
+   "CFLD_ALR_NPCTL": 55.61224489795919,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 90.64625850340136,
+   "CFLD_RISKS": 90,
+   "WNTW_AFREQ": 6.586680139136999,
+   "WNTW_ALR_NPCTL": 4.055727554179567,
+   "WNTW_EALR": "Relatively Moderate",
+   "WNTW_EALS": 73.12693498452012,
+   "WNTW_RISKS": 74.76129853596434,
+   "HWAV_AFREQ": 9.453293814637068,
+   "HWAV_ALR_NPCTL": 48.1261711430356,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 99.25046845721424,
+   "HWAV_RISKS": 99.32562620423893,
+   "CWAV_AFREQ": 0.032251838127287664,
+   "CWAV_ALR_NPCTL": 14.665841584158414,
+   "CWAV_EALR": "Very Low",
+   "CWAV_EALS": 8.23019801980198,
+   "CWAV_RISKS": 5.820610687022901,
+   "ISTM_AFREQ": null,
+   "ISTM_ALR_NPCTL": null,
+   "ISTM_EALR": "Not Applicable",
+   "ISTM_EALS": null,
+   "ISTM_RISKS": null
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 16,
+   "WIN": 3
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00023129",
+    "name": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+    "km": 8.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023129",
+      "name": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+      "km": 8.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 2.0,
+   "days_ge95": 7.4,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": null,
+    "name": null,
+    "km": null,
+    "completeness": 0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00023129",
+      "name": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+      "km": 8.2,
+      "completeness": 0.053
+     },
+     {
+      "id": "USW00003122",
+      "name": "TORRANCE AIRPORT, CA US",
+      "km": 11.8,
+      "completeness": 0.527
+     },
+     {
+      "id": "USW00023174",
+      "name": "LOS ANGELES INTERNATIONAL AIRPORT, CA US",
+      "km": 24.2,
+      "completeness": 0.08
+     },
+     {
+      "id": "USW00093134",
+      "name": "LOS ANGELES DOWNTOWN USC, CA US",
+      "km": 29.0,
+      "completeness": 0.0
+     }
+    ]
+   },
+   "prcp_station": {
+    "id": "USW00023129",
+    "name": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+    "km": 8.2,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00023129",
+      "name": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+      "km": 8.2,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.67,
+   "prcp_days_ge1": 3.3,
+   "prcp_annual_max_1day_in": 1.88
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "OAK": {
+  "id": "OAK",
+  "name": "Oakland",
+  "state": "CA",
+  "lat": 37.8,
+  "lon": -122.3,
+  "archetype": "Port; mild maritime (control)",
+  "county_ugc": "CAC001",
+  "zone_ugc": "CAZ508",
+  "cwa": "MTR",
+  "fips": "06001",
+  "nri": {
+   "STCOFIPS": "06001",
+   "COUNTY": "Alameda",
+   "STATE": "California",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 2.25,
+   "IFLD_ALR_NPCTL": 88.49009900990099,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.72153465346535,
+   "IFLD_RISKS": 99.68193384223919,
+   "CFLD_AFREQ": 0.977000000033627,
+   "CFLD_ALR_NPCTL": 68.70748299319727,
+   "CFLD_EALR": "Relatively High",
+   "CFLD_EALS": 90.3061224489796,
+   "CFLD_RISKS": 86,
+   "WNTW_AFREQ": 0.6913078269083374,
+   "WNTW_ALR_NPCTL": 16.563467492260063,
+   "WNTW_EALR": "Very Low",
+   "WNTW_EALS": 8.26625386996904,
+   "WNTW_RISKS": 4.29662635264163,
+   "HWAV_AFREQ": 7.100776693684888,
+   "HWAV_ALR_NPCTL": 54.40349781386633,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 97.97001873828857,
+   "HWAV_RISKS": 97.55940912010276,
+   "CWAV_AFREQ": 0,
+   "CWAV_ALR_NPCTL": 0,
+   "CWAV_EALR": "No Expected Annual Losses",
+   "CWAV_EALS": 0,
+   "CWAV_RISKS": 0,
+   "ISTM_AFREQ": null,
+   "ISTM_ALR_NPCTL": null,
+   "ISTM_EALR": "Not Applicable",
+   "ISTM_EALS": null,
+   "ISTM_RISKS": null
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 11,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00023272",
+    "name": "SAN FRANCISCO DOWNTOWN, CA US",
+    "km": 11.6,
+    "completeness": 0.995,
+    "tried": [
+     {
+      "id": "USW00023230",
+      "name": "OAKLAND INTERNATIONAL AIRPORT, CA US",
+      "km": 10.9,
+      "completeness": 0.832
+     },
+     {
+      "id": "USW00023272",
+      "name": "SAN FRANCISCO DOWNTOWN, CA US",
+      "km": 11.6,
+      "completeness": 0.995
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 1.0,
+   "days_tmax_le35": 0.0,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": null,
+    "name": null,
+    "km": null,
+    "completeness": 0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00023230",
+      "name": "OAKLAND INTERNATIONAL AIRPORT, CA US",
+      "km": 10.9,
+      "completeness": 0.255
+     },
+     {
+      "id": "USW00023272",
+      "name": "SAN FRANCISCO DOWNTOWN, CA US",
+      "km": 11.6,
+      "completeness": 0.152
+     },
+     {
+      "id": "USW00023234",
+      "name": "SAN FRANCISCO INTERNATIONAL AIRPORT, CA US",
+      "km": 20.9,
+      "completeness": 0.053
+     },
+     {
+      "id": "USC00046336",
+      "name": "OAKLAND MUSEUM, CA US",
+      "km": 3.2,
+      "completeness": 0.579
+     }
+    ]
+   },
+   "prcp_station": {
+    "id": "USW00023272",
+    "name": "SAN FRANCISCO DOWNTOWN, CA US",
+    "km": 11.6,
+    "completeness": 0.997,
+    "tried": [
+     {
+      "id": "USW00023230",
+      "name": "OAKLAND INTERNATIONAL AIRPORT, CA US",
+      "km": 10.9,
+      "completeness": 0.832
+     },
+     {
+      "id": "USW00023272",
+      "name": "SAN FRANCISCO DOWNTOWN, CA US",
+      "km": 11.6,
+      "completeness": 0.997
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.8,
+   "prcp_days_ge1": 5.0,
+   "prcp_annual_max_1day_in": 2.31
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "SEA": {
+  "id": "SEA",
+  "name": "Seattle / Tacoma",
+  "state": "WA",
+  "lat": 47.58,
+  "lon": -122.33,
+  "archetype": "Northwest Seaport Alliance; mild, atmospheric rivers",
+  "county_ugc": "WAC033",
+  "zone_ugc": "WAZ315",
+  "cwa": "SEW",
+  "fips": "53033",
+  "nri": {
+   "STCOFIPS": "53033",
+   "COUNTY": "King",
+   "STATE": "Washington",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 0.2857142857142857,
+   "IFLD_ALR_NPCTL": 48.17450495049505,
+   "IFLD_EALR": "Very High",
+   "IFLD_EALS": 99.69059405940595,
+   "IFLD_RISKS": 99.45928753180662,
+   "CFLD_AFREQ": 3.1770000006593446,
+   "CFLD_ALR_NPCTL": 51.19047619047619,
+   "CFLD_EALR": "Relatively Moderate",
+   "CFLD_EALS": 78.91156462585033,
+   "CFLD_RISKS": 71,
+   "WNTW_AFREQ": 26.872910256940425,
+   "WNTW_ALR_NPCTL": 34.860681114551085,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 95.75851393188854,
+   "WNTW_RISKS": 94.71674092934437,
+   "HWAV_AFREQ": 3.8096451202004946,
+   "HWAV_ALR_NPCTL": 54.37226733291693,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 98.5946283572767,
+   "HWAV_RISKS": 98.16955684007708,
+   "CWAV_AFREQ": 0.04544406961427804,
+   "CWAV_ALR_NPCTL": 47.339108910891085,
+   "CWAV_EALR": "Relatively Low",
+   "CWAV_EALS": 35.148514851485146,
+   "CWAV_RISKS": 26.52671755725191,
+   "ISTM_AFREQ": 0.7653478795314713,
+   "ISTM_ALR_NPCTL": 36.587804065311566,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 93.90203265578141,
+   "ISTM_RISKS": 91.1029656781073
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 17,
+   "WIN": 2
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00024234",
+    "name": "SEATTLE BOEING FIELD, WA US",
+    "km": 4.0,
+    "completeness": 0.865,
+    "tried": [
+     {
+      "id": "USW00024234",
+      "name": "SEATTLE BOEING FIELD, WA US",
+      "km": 4.0,
+      "completeness": 0.865
+     }
+    ]
+   },
+   "temp_valid_years": [
+    26,
+    26
+   ],
+   "days_ge100": 0.2,
+   "days_ge95": 0.7,
+   "days_tmax_le35": 2.23,
+   "days_le10": 0.1,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00094290",
+    "name": "SEATTLE SAND POINT WEATHER FORECAST OFFICE, WA US",
+    "km": 13.2,
+    "completeness": 0.687,
+    "quality": "partial",
+    "tried": [
+     {
+      "id": "USW00024234",
+      "name": "SEATTLE BOEING FIELD, WA US",
+      "km": 4.0,
+      "completeness": 0.002
+     },
+     {
+      "id": "USW00094290",
+      "name": "SEATTLE SAND POINT WEATHER FORECAST OFFICE, WA US",
+      "km": 13.2,
+      "completeness": 0.687
+     },
+     {
+      "id": "USW00024233",
+      "name": "SEATTLE TACOMA AIRPORT, WA US",
+      "km": 15.1,
+      "completeness": 0.594
+     },
+     {
+      "id": "USW00024222",
+      "name": "EVERETT SNOHOMISH CO AIRPORT, WA US",
+      "km": 38.3,
+      "completeness": 0.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 17,
+   "snow_quality": "partial",
+   "snow_days_ge2": 0.6,
+   "snow_days_ge6": 0.1,
+   "snow_annual_in": 3.5,
+   "prcp_station": {
+    "id": "USW00024234",
+    "name": "SEATTLE BOEING FIELD, WA US",
+    "km": 4.0,
+    "completeness": 0.866,
+    "tried": [
+     {
+      "id": "USW00024234",
+      "name": "SEATTLE BOEING FIELD, WA US",
+      "km": 4.0,
+      "completeness": 0.866
+     }
+    ]
+   },
+   "prcp_valid_years": 26,
+   "prcp_days_ge2": 0.27,
+   "prcp_days_ge1": 4.1,
+   "prcp_annual_max_1day_in": 1.86
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ },
+ "PDX": {
+  "id": "PDX",
+  "name": "Portland",
+  "state": "OR",
+  "lat": 45.58,
+  "lon": -122.7,
+  "archetype": "Columbia River port; ice storms, mild",
+  "county_ugc": "ORC051",
+  "zone_ugc": "ORZ111",
+  "cwa": "PQR",
+  "fips": "41051",
+  "nri": {
+   "STCOFIPS": "41051",
+   "COUNTY": "Multnomah",
+   "STATE": "Oregon",
+   "NRI_VER": "December 2025",
+   "HRCN_AFREQ": null,
+   "HRCN_ALR_NPCTL": null,
+   "HRCN_EALR": "Not Applicable",
+   "HRCN_EALS": null,
+   "HRCN_RISKS": null,
+   "IFLD_AFREQ": 0.39285714285714285,
+   "IFLD_ALR_NPCTL": 10.767326732673267,
+   "IFLD_EALR": "Relatively High",
+   "IFLD_EALS": 95.88490099009901,
+   "IFLD_RISKS": 95.54707379134861,
+   "CFLD_AFREQ": 0.2869921316431813,
+   "CFLD_ALR_NPCTL": 31.63265306122449,
+   "CFLD_EALR": "Relatively Low",
+   "CFLD_EALS": 50,
+   "CFLD_RISKS": 43.4,
+   "WNTW_AFREQ": 16.35343203230186,
+   "WNTW_ALR_NPCTL": 11.547987616099071,
+   "WNTW_EALR": "Relatively High",
+   "WNTW_EALS": 86.53250773993808,
+   "WNTW_RISKS": 85.23233609166137,
+   "HWAV_AFREQ": 6.335630599487327,
+   "HWAV_ALR_NPCTL": 57.46408494690818,
+   "HWAV_EALR": "Relatively High",
+   "HWAV_EALS": 97.18925671455341,
+   "HWAV_RISKS": 96.82080924855492,
+   "CWAV_AFREQ": 0.32352908546142134,
+   "CWAV_ALR_NPCTL": 17.728960396039604,
+   "CWAV_EALR": "Relatively High",
+   "CWAV_EALS": 92.63613861386139,
+   "CWAV_RISKS": 90.96692111959288,
+   "ISTM_AFREQ": 1.61464443185414,
+   "ISTM_ALR_NPCTL": 48.38387204265245,
+   "ISTM_EALR": "Relatively High",
+   "ISTM_EALS": 93.1356214595135,
+   "ISTM_RISKS": 91.80273242252582
+  },
+  "hurricanes_150km_since1950": 0,
+  "trop_storms_150km_since1950": 0,
+  "hu_ids": [],
+  "fema_decl_since1990": {
+   "HUR": 0,
+   "FLD": 2,
+   "WIN": 1
+  },
+  "ghcn": {
+   "temp_station": {
+    "id": "USW00024229",
+    "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+    "km": 7.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00024229",
+      "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+      "km": 7.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "temp_valid_years": [
+    30,
+    30
+   ],
+   "days_ge100": 1.6,
+   "days_ge95": 6.1,
+   "days_tmax_le35": 3.6,
+   "days_le10": 0.0,
+   "days_le0": 0.0,
+   "snow_station": {
+    "id": "USW00024229",
+    "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+    "km": 7.3,
+    "completeness": 1.0,
+    "quality": "full",
+    "tried": [
+     {
+      "id": "USW00024229",
+      "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+      "km": 7.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "snow_valid_seasons": 29,
+   "snow_quality": "full",
+   "snow_days_ge2": 0.8,
+   "snow_days_ge6": 0.2,
+   "snow_annual_in": 4.6,
+   "prcp_station": {
+    "id": "USW00024229",
+    "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+    "km": 7.3,
+    "completeness": 1.0,
+    "tried": [
+     {
+      "id": "USW00024229",
+      "name": "PORTLAND INTERNATIONAL AIRPORT, OR US",
+      "km": 7.3,
+      "completeness": 1.0
+     }
+    ]
+   },
+   "prcp_valid_years": 30,
+   "prcp_days_ge2": 0.47,
+   "prcp_days_ge1": 4.6,
+   "prcp_annual_max_1day_in": 1.76
+  },
+  "hurricanes_100km_since1950": 0,
+  "trop_storms_100km_since1950": 0
+ }
+}

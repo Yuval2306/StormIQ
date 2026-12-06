@@ -1,0 +1,138 @@
+hub        HUR       FLD       WIN      HEAT      COLD  composite [range]   band
+MSY    84.6[h]   51.6[m]    3.4[m]    8.6[h]    0.0[h]   49.7 [45-56]  moderate
+MIA    71.1[h]   60.1[h]    3.4[m]    1.1[h]    0.0[h]   46.6 [42-51]  moderate
+HOU    61.6[h]   65.7[h]   10.4[h]   11.4[h]    0.0[h]   45.5 [41-48]  moderate
+CHS    74.2[h]   41.3[h]    9.0[h]    3.5[h]    0.0[h]   42.7 [37-48]  moderate
+FAR     0.0[h]   36.8[m]   34.7[h]    0.7[h]   83.7[h]   40.4 [36-47]  moderate
+JAX    67.0[h]   44.6[h]    1.6[m]    3.0[h]    0.4[h]   40.3 [37-48]  moderate
+BUF    14.1[h]   31.5[m]   79.2[h]    0.0[h]   13.3[h]   39.7 [35-46]  low
+TPA    62.7[h]   46.6[h]    3.4[h]    1.8[h]    0.0[h]   39.1 [34-44]  low
+PHX     1.8[h]   29.0[m]    0.0[h]   89.0[h]    0.0[h]   37.4 [32-43]  low
+SAV    56.3[h]   41.6[h]    4.8[h]    5.6[h]    0.0[h]   35.1 [28-44]  low
+ORF    60.1[h]   31.7[h]    9.1[h]    2.6[h]    3.6[h]   34.3 [28-40]  low
+BOS    41.5[h]   32.6[h]   48.1[h]    0.8[h]    4.5[h]   34.1 [29-38]  low
+EWR    37.1[h]   42.9[h]   32.1[h]    2.6[h]    2.2[h]   31.8 [26-38]  low
+LRD    27.2[m]   21.4[h]    2.2[m]   65.8[h]    0.0[h]   30.8 [26-37]  low
+PHL    30.2[h]   40.9[h]   32.3[h]    1.7[h]    1.3[h]   29.2 [22-37]  low
+MEM     9.2[h]   54.0[h]   18.6[h]    7.3[h]    0.6[h]   28.8 [25-32]  low
+STL     3.1[h]   51.8[m]   24.5[h]    5.4[h]    5.8[h]   28.3 [22-36]  low
+SDF     2.7[h]   54.1[h]   17.5[h]    2.7[h]    2.9[h]   28.2 [22-35]  low
+MSP     0.0[h]   27.6[h]   32.3[h]    0.8[h]   48.2[h]   27.3 [24-31]  low
+BNA     5.8[h]   52.4[h]   14.7[h]    4.0[h]    1.3[h]   27.2 [24-32]  low
+OKC     4.6[h]   46.2[h]   23.5[h]   14.9[h]    1.8[h]   26.1 [22-32]  low
+OMA     0.0[h]   39.1[h]   28.7[h]    3.6[h]   24.9[h]   25.3 [20-31]  low
+CHI     1.7[h]   41.1[h]   27.0[h]    0.8[h]   19.0[h]   25.0 [20-30]  low
+LAX     0.0[h]   49.7[m]    5.1[m]    2.6[h]    0.0[h]   25.0 [19-34]  low
+DFW    10.1[h]   39.7[h]   14.3[h]   27.7[h]    0.1[h]   24.0 [20-29]  low
+SAT    17.9[h]   38.9[h]    3.4[h]   26.5[h]    0.0[h]   23.8 [18-31]  low
+CLT    22.6[h]   35.1[h]   24.7[h]    3.2[h]    0.3[h]   23.6 [13-32]  low
+OAK     0.0[h]   46.8[m]    1.7[m]    0.3[h]    0.0[h]   23.4 [18-31]  low
+IND     2.3[h]   39.7[h]   23.6[h]    0.8[h]   11.4[h]   22.9 [20-28]  low
+DTW     4.1[h]   24.3[h]   41.4[h]    0.5[h]    9.3[h]   22.5 [17-27]  low
+BAL    28.9[h]   25.3[h]   25.7[h]    3.1[h]    1.9[h]   22.4 [15-30]  low
+MKC     0.0[h]   39.8[h]   19.6[h]    6.4[h]    8.3[h]   22.1 [18-25]  low
+SEA     0.0[h]   39.3[m]   12.3[m]    0.3[h]    0.1[h]   20.4 [13-28]  low
+CMH     3.8[h]   33.1[h]   19.8[h]    0.7[h]    8.0[h]   19.1 [16-24]  very_low
+ATL    14.4[h]   29.3[h]   12.9[m]    2.7[h]    0.1[h]   17.3 [12-23]  very_low
+DEN     0.0[h]   15.2[h]   25.1[h]    4.6[h]   17.0[h]   15.2 [11-20]  very_low
+CVG     2.4[h]   21.5[h]   22.0[h]    1.0[h]    8.0[h]   15.0 [12-18]  very_low
+SLC     0.0[h]    2.2[h]   27.1[h]   12.5[h]    4.0[h]   13.2 [10-17]  very_low
+PDX     0.0[h]   13.1[h]   20.5[h]    2.2[h]    0.0[h]   11.3 [6-14]  very_low
+RNO     0.0[h]   17.1[h]   10.8[h]   11.4[h]    1.7[h]   10.8 [6-16]  very_low
+HUR  top5 ['MSY', 'CHS', 'MIA', 'JAX', 'TPA'] bottom5 ['OMA', 'PDX', 'RNO', 'SEA', 'SLC']
+FLD  top5 ['HOU', 'MIA', 'SDF', 'MEM', 'BNA'] bottom5 ['LRD', 'RNO', 'DEN', 'PDX', 'SLC']
+WIN  top5 ['BUF', 'BOS', 'DTW', 'FAR', 'MSP'] bottom5 ['TPA', 'LRD', 'OAK', 'JAX', 'PHX']
+HEAT top5 ['PHX', 'LRD', 'DFW', 'SAT', 'OKC'] bottom5 ['FAR', 'DTW', 'OAK', 'SEA', 'BUF']
+COLD top5 ['FAR', 'MSP', 'OMA', 'CHI', 'DEN'] bottom5 ['PDX', 'PHX', 'SAT', 'SAV', 'TPA']
+
+SATURATION (raw value beyond the 100 anchor):
+  nri_istm_afreq       hi=2: [('BUF', 2.67), ('CLT', 2.1)]
+
+CAVEATS / non-high confidence:
+  MIA WIN  medium cov=1.0 dis=None ['SNOW_INFERRED_FROM_TEMPERATURE']
+  TPA HUR  high   cov=1.0 dis=28.7 ['COUNTY_LEVEL_INPUT']
+  JAX HUR  high   cov=1.0 dis=34.0 ['COUNTY_LEVEL_INPUT']
+  JAX WIN  medium cov=1.0 dis=None ['PARTIAL_STATION']
+  EWR HUR  high   cov=1.0 dis=25.2 ['COUNTY_LEVEL_INPUT']
+  EWR FLD  high   cov=1.0 dis=12.5 ['COUNTY_LEVEL_INPUT']
+  BOS FLD  high   cov=1.0 dis=13.0 ['COUNTY_LEVEL_INPUT']
+  PHL HUR  high   cov=1.0 dis=37.1 ['COUNTY_LEVEL_INPUT']
+  PHL FLD  high   cov=1.0 dis=13.1 ['COUNTY_LEVEL_INPUT']
+  PHL WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  BAL HUR  high   cov=1.0 dis=39.4 ['COUNTY_LEVEL_INPUT']
+  BAL WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  BUF FLD  medium cov=1.0 dis=40.4 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  ATL WIN  medium cov=1.0 dis=None ['PARTIAL_STATION']
+  CLT HUR  high   cov=1.0 dis=27.3 ['COUNTY_LEVEL_INPUT']
+  CLT FLD  high   cov=1.0 dis=6.4 ['COUNTY_LEVEL_INPUT']
+  CLT WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  BNA FLD  high   cov=1.0 dis=29.2 ['COUNTY_LEVEL_INPUT']
+  SDF FLD  high   cov=1.0 dis=36.8 ['COUNTY_LEVEL_INPUT']
+  CVG WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  IND FLD  high   cov=1.0 dis=26.6 ['COUNTY_LEVEL_INPUT']
+  CMH FLD  high   cov=1.0 dis=22.9 ['COUNTY_LEVEL_INPUT']
+  DTW FLD  high   cov=1.0 dis=16.5 ['COUNTY_LEVEL_INPUT']
+  CHI FLD  high   cov=1.0 dis=30.9 ['COUNTY_LEVEL_INPUT']
+  MSP FLD  high   cov=1.0 dis=15.7 ['COUNTY_LEVEL_INPUT']
+  FAR FLD  medium cov=1.0 dis=46.4 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  MKC FLD  high   cov=1.0 dis=11.4 ['COUNTY_LEVEL_INPUT']
+  STL FLD  medium cov=1.0 dis=43.8 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  STL WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  OMA FLD  high   cov=1.0 dis=35.0 ['COUNTY_LEVEL_INPUT']
+  OKC FLD  high   cov=1.0 dis=18.2 ['COUNTY_LEVEL_INPUT']
+  OKC WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+  HOU FLD  high   cov=1.0 dis=3.9 ['COUNTY_LEVEL_INPUT']
+  LRD HUR  medium cov=1.0 dis=44.3 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  LRD WIN  medium cov=1.0 dis=None ['PARTIAL_STATION']
+  MSY FLD  medium cov=1.0 dis=49.8 ['SOURCE_DISAGREEMENT']
+  MSY WIN  medium cov=1.0 dis=None ['SNOW_INFERRED_FROM_TEMPERATURE']
+  PHX FLD  medium cov=1.0 dis=58.1 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  LAX FLD  medium cov=1.0 dis=69.6 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  LAX WIN  medium cov=1.0 dis=None ['SNOW_INFERRED_FROM_TEMPERATURE']
+  OAK FLD  medium cov=1.0 dis=57.2 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  OAK WIN  medium cov=1.0 dis=None ['SNOW_INFERRED_FROM_TEMPERATURE']
+  SEA FLD  medium cov=1.0 dis=57.0 ['SOURCE_DISAGREEMENT', 'COUNTY_LEVEL_INPUT']
+  SEA WIN  medium cov=1.0 dis=None ['PARTIAL_STATION']
+  PDX WIN  high   cov=1.0 dis=None ['COUNTY_LEVEL_INPUT']
+
+COMPOSITE RANK [p5-p95 under weight perturbation] (tied_with):
+   1 MSY  49.7 [1-5] []
+   2 MIA  46.6 [2-5] ['HOU']
+   3 HOU  45.5 [1-6] ['MIA']
+   4 CHS  42.7 [3-8] ['FAR', 'JAX']
+   5 FAR  40.4 [1-15] ['CHS', 'JAX', 'BUF', 'TPA']
+   6 JAX  40.3 [5-10] ['CHS', 'FAR', 'BUF', 'TPA']
+   7 BUF  39.7 [1-16] ['FAR', 'JAX', 'TPA', 'PHX']
+   8 TPA  39.1 [6-11] ['FAR', 'JAX', 'BUF', 'PHX']
+   9 PHX  37.4 [1-28] ['BUF', 'TPA', 'SAV']
+  10 SAV  35.1 [7-17] ['PHX', 'ORF', 'BOS']
+  11 ORF  34.3 [7-24] ['SAV', 'BOS', 'EWR']
+  12 BOS  34.1 [6-17] ['SAV', 'ORF', 'EWR']
+  13 EWR  31.8 [10-15] ['ORF', 'BOS', 'LRD']
+  14 LRD  30.8 [6-31] ['EWR', 'PHL', 'MEM']
+  15 PHL  29.2 [13-20] ['LRD', 'MEM', 'STL', 'SDF', 'MSP', 'BNA']
+  16 MEM  28.8 [9-21] ['LRD', 'PHL', 'STL', 'SDF', 'MSP', 'BNA']
+  17 STL  28.3 [12-21] ['PHL', 'MEM', 'SDF', 'MSP', 'BNA', 'OKC']
+  18 SDF  28.2 [11-25] ['PHL', 'MEM', 'STL', 'MSP', 'BNA', 'OKC']
+  19 MSP  27.3 [9-31] ['PHL', 'MEM', 'STL', 'SDF', 'BNA', 'OKC', 'OMA', 'CHI', 'LAX']
+  20 BNA  27.2 [14-27] ['PHL', 'MEM', 'STL', 'SDF', 'MSP', 'OKC', 'OMA', 'CHI', 'LAX']
+  21 OKC  26.1 [18-25] ['STL', 'SDF', 'MSP', 'BNA', 'OMA', 'CHI', 'LAX', 'DFW', 'SAT']
+  22 OMA  25.3 [17-27] ['MSP', 'BNA', 'OKC', 'CHI', 'LAX', 'DFW', 'SAT', 'CLT', 'OAK', 'IND']
+  23 CHI  25.0 [20-27] ['MSP', 'BNA', 'OKC', 'OMA', 'LAX', 'DFW', 'SAT', 'CLT', 'OAK', 'IND']
+  24 LAX  25.0 [17-31] ['MSP', 'BNA', 'OKC', 'OMA', 'CHI', 'DFW', 'SAT', 'CLT', 'OAK', 'IND']
+  25 DFW  24.0 [20-29] ['OKC', 'OMA', 'CHI', 'LAX', 'SAT', 'CLT', 'OAK', 'IND', 'DTW', 'BAL', 'MKC']
+  26 SAT  23.8 [20-31] ['OKC', 'OMA', 'CHI', 'LAX', 'DFW', 'CLT', 'OAK', 'IND', 'DTW', 'BAL', 'MKC']
+  27 CLT  23.6 [20-30] ['OMA', 'CHI', 'LAX', 'DFW', 'SAT', 'OAK', 'IND', 'DTW', 'BAL', 'MKC']
+  28 OAK  23.4 [21-33] ['OMA', 'CHI', 'LAX', 'DFW', 'SAT', 'CLT', 'IND', 'DTW', 'BAL', 'MKC']
+  29 IND  22.9 [24-30] ['OMA', 'CHI', 'LAX', 'DFW', 'SAT', 'CLT', 'OAK', 'DTW', 'BAL', 'MKC']
+  30 DTW  22.5 [16-35] ['DFW', 'SAT', 'CLT', 'OAK', 'IND', 'BAL', 'MKC', 'SEA']
+  31 BAL  22.4 [17-33] ['DFW', 'SAT', 'CLT', 'OAK', 'IND', 'DTW', 'MKC', 'SEA']
+  32 MKC  22.1 [27-32] ['DFW', 'SAT', 'CLT', 'OAK', 'IND', 'DTW', 'BAL', 'SEA']
+  33 SEA  20.4 [30-36] ['DTW', 'BAL', 'MKC', 'CMH']
+  34 CMH  19.1 [32-34] ['SEA', 'ATL']
+  35 ATL  17.3 [34-38] ['CMH', 'DEN', 'CVG']
+  36 DEN  15.2 [33-37] ['ATL', 'CVG', 'SLC']
+  37 CVG  15.0 [36-38] ['ATL', 'DEN', 'SLC']
+  38 SLC  13.2 [35-40] ['DEN', 'CVG', 'PDX', 'RNO']
+  39 PDX  11.3 [39-40] ['SLC', 'RNO']
+  40 RNO  10.8 [38-40] ['SLC', 'PDX']

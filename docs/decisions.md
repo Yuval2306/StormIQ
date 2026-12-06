@@ -1,0 +1,55 @@
+# StormIQ — Decision Log
+
+The newest decisions are at the top. Each entry states the decision, why it was made and its status. Assumptions are listed at the end.
+
+## Accepted 2026-12-06 (third planning round)
+
+| # | Decision | Rationale / notes |
+|---|---|---|
+| D-20 | **Hosting:** Vercel (Next.js frontend), Railway (FastAPI API + always-on scheduler worker), Supabase (PostgreSQL) | The scheduler needs an always-on process, which Railway provides; Supabase gives managed Postgres with a free tier and no compute autosuspend surprises for the poller |
+| D-21 | **Access:** a single shared app password (signed, httpOnly session cookie), plus a **daily AI usage cap** enforced server-side (tokens and voice characters) | Keeps the public deploy private and bounds cost. When the cap is reached, chat and voice switch off and the dashboard stays read-only |
+| D-22 | **Alerts:** in-app (live via SSE) **and email** | Email sender to be confirmed (see "Accounts needed" in the README) |
+| D-23 | **Voice:** Azure AI Speech for STT and TTS in English (`en-US`) and Hebrew (`he-IL`, Hila/Avri neural voices) | The transcript is shown and editable before sending. Hebrew accuracy is untested until we have keys |
+| D-24 | **Extreme temperature is two hazards:** HEAT and COLD, scored separately | A single max(heat, cold) score hid the second hazard |
+| D-25 | **Units follow the language:** imperial in English, metric in Hebrew, with a user toggle | Tools return both display strings, so the model never converts units |
+| D-26 | **Private GitHub repository** | — |
+| D-27 | **Hurricane search radius: 100 km** for both hurricane-force and tropical-storm-force passes | See risk-scoring §3, sensitivity table |
+| D-28 | **Planning is closed; build now.** Remaining issues are handled during development and logged here | — |
+| D-30 | The browser calls the API through **Next.js rewrites** (`/api/*` on the Vercel domain → Railway), so the session cookie is first-party | A cross-site cookie between the Vercel and Railway domains (`SameSite=None`) is blocked by Safari. **To verify during build:** that streaming chat (SSE) survives the proxy; the fallback is a direct call with a short-lived token |
+| D-31 | **The API fails closed:** with `ENVIRONMENT` unset it requires `APP_PASSWORD`, `DATABASE_URL` and a real `SESSION_SECRET`, or it refuses to start | Prevents an accidentally public deploy |
+| D-29 | Methodology v1.0.0 accepted with an explicit revision guardrail (changes only with a mechanism) and a limitations list (L1–L11) | [risk-scoring.md](risk-scoring.md) |
+
+## Accepted earlier on 2026-12-06
+
+| # | Decision | Notes |
+|---|---|---|
+| D-10 | **Stack:** Next.js + TypeScript (App Router), FastAPI (Python 3.12, uv), PostgreSQL | User decision |
+| D-11 | **Agent:** runs in our backend on the Anthropic Messages API (`claude-opus-5-5`, adaptive thinking, explicit effort, strict tools); not Managed Agents | [agent-reliability.md](agent-reliability.md) |
+| D-12 | **Two lenses:** strategic (long-term, investment) and operational (next 72 h); the agent can drive the dashboard | User liked both |
+| D-13 | **40 hubs** with geographic and hazard diversity, including MIA, HOU, DEN and DFW | [hubs.md](hubs.md) |
+| D-14 | **English + Hebrew** everywhere, RTL, English default; the agent answers in the user's language | — |
+| D-15 | **Deterministic scoring.** The LLM never calculates or ranks | — |
+| D-16 | **Absolute anchored normalization** (supersedes the proposal's percentile normalization) | A score must not change when hubs are added or removed |
+| D-17 | **Data:** official free government sources only — NOAA NWS / NCEI / NHC, FEMA (OpenFEMA, NRI), USGS | [data-sources.md](data-sources.md) |
+| D-18 | **Scheduled automatic alerts** when hub levels change (supersedes the proposal's in-app-only alerts) | risk-scoring §7 |
+| D-19 | **Online deployment** (supersedes the proposal's local-only demo) | D-20 |
+
+## Open items (handle during build)
+- Login rate limiting must use the client IP from the proxy header (`X-Forwarded-For` from Vercel/Railway), not the proxy's own IP.
+- The email provider is **Resend** (proposed by Claude, not yet confirmed by the user).
+- Verify the judgment anchors at non-hub reference points (risk-scoring §2, L12).
+- `architecture-proposal.md` is historical; this log and risk-scoring.md override it.
+
+## Superseded
+- architecture-proposal §5: percentile normalization → **D-16**.
+- architecture-proposal: alerts in-app only → **D-18/D-22**.
+- architecture-proposal: local demo only → **D-19/D-20**.
+- Methodology draft: a single "extreme temperature" hazard → **D-24**.
+
+## Assumptions (to revisit)
+- **A-1:** hub coordinates are metro approximations, not facilities.
+- **A-2:** contiguous US only.
+- **A-3:** hazard weights reflect our judgment of logistics impact, not outage data.
+- **A-4:** a 1995–2024 climatology represents current exposure; trends are not projected.
+- **A-5:** analysts are trusted internal users behind one shared password; there are no per-user accounts in v1.
+- **A-6:** the email recipients for alerts are a configurable list set by an admin through an environment variable.
