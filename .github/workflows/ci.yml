@@ -48,6 +48,6 @@ jobs:
       - name: Lint
         run: pnpm lint
       - name: Types
-        run: pnpm exec tsc --noEmit
+        run: pnpm exec next typegen && pnpm exec tsc --noEmit # route types (LayoutProps etc.) come from typegen
       - name: Build
         run: pnpm build
