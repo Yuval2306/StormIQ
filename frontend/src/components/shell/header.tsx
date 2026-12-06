@@ -119,11 +119,13 @@ export function Header() {
         </span>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm" onClick={startTour} className="h-8 rounded-full bg-card px-3 font-medium shadow-[var(--shadow-float)]">
-          <PlayIcon data-icon="inline-start" className="fill-[var(--iris)] text-[var(--iris)] rtl:-scale-x-100" />
+        <button onClick={startTour} className="tour-cta group">
+          <span className="tour-cta-icon" aria-hidden>
+            <PlayIcon className="size-2.5 fill-current rtl:-scale-x-100" />
+          </span>
           <span className="hidden sm:inline">{t.takeTour}</span>
           <span className="sr-only sm:hidden">{t.takeTour}</span>
-        </Button>
+        </button>
         {turns.length > 0 && (
           <Button variant="outline" size="sm" onClick={newChat} className="h-8 rounded-full border-[var(--cta-border)] bg-[var(--cta-bg)] px-3.5 font-medium text-[var(--cta-fg)] shadow-[var(--shadow-button)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] hover:opacity-90">
             <PlusIcon data-icon="inline-start" />

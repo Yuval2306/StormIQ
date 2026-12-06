@@ -135,6 +135,7 @@
   --cta-bg: #0a0d0e;
   --cta-fg: #ffffff;
   --cta-border: transparent;
+  --iris-fg: #ffffff;
   --aura: none;
 }
 
@@ -183,6 +184,7 @@
   --cta-bg: #14181a;
   --cta-fg: #eceeee;
   --cta-border: rgb(255 255 255 / 0.1);
+  --iris-fg: #0b0d0e;
   --aura: radial-gradient(110% 55% at 0% 0%, rgb(79 216 190 / 0.06), transparent 60%);
 }
 
@@ -286,6 +288,54 @@
 
 /* ---- Product tour ------------------------------------------------------------------------------ */
 
+/* "Take a Tour": the one teal button in the header. Until the visitor opens the tour, a soft ring
+   breathes out of it every few seconds, and the play badge nudges forward. */
+.tour-cta {
+  position: relative;
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding-inline: 0.375rem 0.875rem;
+  background: var(--iris);
+  color: var(--iris-fg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 20px -10px var(--iris);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+}
+.tour-cta:hover { transform: translateY(-1px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 12px 24px -10px var(--iris); }
+.tour-cta:active { transform: scale(0.97); }
+.tour-cta-icon {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--iris-fg) 18%, transparent);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tour-cta:hover .tour-cta-icon { transform: scale(1.12); }
+.tour-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tour-fresh .tour-cta::after { animation: cta-ring 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite; }
+.tour-fresh .tour-cta-icon { animation: cta-nudge 3.2s ease-in-out 1.2s infinite; }
+@keyframes cta-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--iris) 55%, transparent); }
+  55%, 100% { box-shadow: 0 0 0 11px color-mix(in oklab, var(--iris) 0%, transparent); }
+}
+@keyframes cta-nudge {
+  0%, 18%, 100% { transform: none; }
+  8% { transform: scale(1.16); }
+}
+
 /* A hole in a dimmed screen, ringed in the brand teal; it glides from one element to the next. */
 .tour-spot {
   --tour-dim: rgb(10 13 14 / 0.4);
@@ -322,6 +372,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wave-word > span { animation: none; color: var(--foreground); }
+  .tour-fresh .tour-cta::after, .tour-fresh .tour-cta-icon { animation: none; }
+  .tour-fresh .tour-cta::after { box-shadow: 0 0 0 3px color-mix(in oklab, var(--iris) 30%, transparent); }
   .isobar { stroke-dashoffset: 0; }
 }
 

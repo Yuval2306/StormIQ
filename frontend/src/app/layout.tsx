@@ -22,7 +22,8 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved theme and language before first paint (no flash). Dark ("Night") is the default.
-const boot = `try{var t=localStorage.getItem("stormiq.theme")||"dark";if(t==="dark")document.documentElement.classList.add("dark");var l=localStorage.getItem("stormiq.lang");if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rtl"}}catch(e){document.documentElement.classList.add("dark")}`;
+// "tour-fresh" marks a visitor who has not opened the tour yet: the Take a Tour button pulses for them.
+const boot = `try{var t=localStorage.getItem("stormiq.theme")||"dark";if(t==="dark")document.documentElement.classList.add("dark");var l=localStorage.getItem("stormiq.lang");if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rtl"}if(!localStorage.getItem("stormiq.toured"))document.documentElement.classList.add("tour-fresh")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

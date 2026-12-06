@@ -115,8 +115,13 @@ If the Hebrew voice reads a brand name better in English letters, replace only t
 The on-screen subtitles use the same words without nikud, with digits and the names in English letters
 (`frontend/src/components/tour/tour-script.ts`).
 
-## After the videos arrive
+## The recordings
 
-1. Copy them to `frontend/public/tour/tour-en.mp4` and `tour-he.mp4`.
-2. Measure when each subtitle line starts and ends (from the .srt, or from the audio), and fill in `timing` for
-   that language in `tour-script.ts`. Until then the tour estimates the timings from the word count.
+The delivered videos are in `frontend/public/tour/` (1280×720, 25 fps; English 43.0 s, Hebrew 49.8 s). The avatar is a
+portrait centred in the frame, so the tour's 4:5 crop shows it without the side bars or the HeyGen watermark.
+
+The Hebrew recording differs from the script above (an extra line about the speaker's Hebrew, and freer wording), so
+the subtitles in `tour-script.ts` follow the recording, not the script. Timings were measured from the files:
+speech stretches by silence detection (`ffmpeg silencedetect`, -35 dB), each stretch transcribed to check the words,
+and every step cut placed inside a true silence (-50 dB) so the avatar stops between sentences. To re-time after a
+new recording, update `cut` and the line times for that language; nothing else changes.

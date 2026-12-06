@@ -12,14 +12,22 @@ import { cuesFor, segmentsFor, STEPS, TOUR_UI, TRACKS } from "./tour-script";
 export const useTour = create<{ open: boolean; step: number; start(): void; close(): void; setStep(i: number): void }>((set) => ({
   open: false,
   step: 0,
-  start: () => set({ open: true, step: 0 }),
+  start: () => {
+    try {
+      localStorage.setItem("stormiq.toured", "1");
+    } catch {}
+    document.documentElement.classList.remove("tour-fresh"); // the invitation has been accepted: stop pulsing
+    set({ open: true, step: 0 });
+  },
   close: () => set({ open: false }),
   setStep: (step) => set({ step }),
 }));
 
 type Rect = { x: number; y: number; w: number; h: number };
 
-const CARD_W = { hero: 360, step: 300 };
+// The recordings are a portrait avatar centred in a 16:9 frame; a 4:5 crop shows exactly the portrait
+// (no side bars, no watermark), at either card size.
+const CARD_W = { hero: 340, step: 264 };
 
 function targetRect(target: string | null, pad: number): Rect | null {
   if (!target) return null;
@@ -61,7 +69,7 @@ function TourRunner() {
   const ui = TOUR_UI[lang];
   const track = TRACKS[lang];
   const cues = useMemo(() => cuesFor(lang), [lang]);
-  const segments = useMemo(() => segmentsFor(cues), [cues]);
+  const segments = useMemo(() => segmentsFor(lang), [lang]);
 
   const [time, setTime] = useState(() => segments[step][0]);
   const [playing, setPlaying] = useState(true);
@@ -239,8 +247,7 @@ function TourRunner() {
         <button
           onClick={toggle}
           aria-label={playing ? ui.pause : ui.play}
-          className="group relative mx-3 overflow-hidden rounded-[18px] bg-[#14181a] transition-[aspect-ratio] duration-500"
-          style={{ aspectRatio: place.hero ? "4 / 5" : "16 / 13" }}
+          className="group relative mx-3 aspect-[4/5] overflow-hidden rounded-[18px] bg-[#14181a]"
         >
           {hasVideo ? (
             <video
@@ -280,7 +287,7 @@ function TourRunner() {
 
         <div className="flex items-center justify-between gap-2 px-3 pt-2 pb-3">
           {step < last ? (
-            <button onClick={() => go(last)} className="rounded-full px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+            <button onClick={() => go(last)} className="rounded-full px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
               {ui.skip}
             </button>
           ) : (
