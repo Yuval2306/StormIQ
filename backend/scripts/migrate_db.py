@@ -174,7 +174,8 @@ def copy(src_url: URL, src: psycopg.Connection, tgt: psycopg.Connection) -> psyc
                     try:
                         with tgt.transaction(), src.cursor() as a, tgt.cursor() as b:
                             with a.copy(f'COPY (SELECT {cols} FROM public."{t}" WHERE {where}) TO STDOUT (FORMAT BINARY)',
-                                        params) as out,                                     b.copy(f'COPY public."{t}" ({cols}) FROM STDIN (FORMAT BINARY)') as inp:
+                                        params) as out, \
+                                 b.copy(f'COPY public."{t}" ({cols}) FROM STDIN (FORMAT BINARY)') as inp:
                                 for data in out:
                                     inp.write(data)
                                     size += len(data)
@@ -228,9 +229,7 @@ def main() -> int:
     s, t = _connect(src, read_only=True), _connect(tgt)
     if args.verify:
         ok = verify(s, t)
-        print("
-All tables match." if ok else "
-MISMATCH: some tables differ.")
+        print("\nAll tables match." if ok else "\nMISMATCH: some tables differ.")
         return 0 if ok else 1
 
     head = _head()
