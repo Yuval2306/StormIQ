@@ -106,6 +106,8 @@ export function hubsOfCard(tool: string, data: Rec, input: Rec): string[] {
     case "what_if_weights":
       return ids(data.biggest_moves).slice(0, 5);
     case "get_storm_history":
+    case "get_weather_history":
+    case "get_alert_history":
       return [input.hub_id as string].filter(Boolean);
     case "shared_storms":
       return Array.isArray(input.hub_ids) ? (input.hub_ids as string[]) : [];
@@ -291,11 +293,15 @@ export const useStore = create<State & Actions>()((set, get) => ({
         case "revise":
           patch((t) => ({ ...t, answer: "" }));
           break;
+        case "sources":
+          patch((t) => ({ ...t, sources: e.sources, evidence: e.evidence }));
+          break;
         case "done":
           patch((t) => ({
             ...t,
             status: "done",
             grounded: e.grounded,
+            ungrounded: e.ungrounded,
             revised: e.revised,
             steps: t.steps.map((s) => ({ ...s, done: true })),
           }));

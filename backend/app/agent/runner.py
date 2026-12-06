@@ -19,6 +19,8 @@ from sqlalchemy import func, select, update
 
 from app.agent.grounding import allowed_numbers, ungrounded
 from app.agent.prompt import system_prompt, view_context
+from app.agent.sources import merge as merge_sources
+from app.agent.sources import sources_for
 from app.agent.tools import REGISTRY, run_tool, schemas
 from app.config import get_settings
 from app.db import session_scope
@@ -39,11 +41,13 @@ TOOL_STATUS = {
     "what_if_weights": ("Re-ranking with new weights…", "מדרג מחדש עם משקלים חדשים…"),
     "get_storm_history": ("Pulling the storm record…", "שולף היסטוריית סופות…"),
     "shared_storms": ("Checking storms that hit both hubs…", "בודק סופות משותפות…"),
+    "get_weather_history": ("Reading daily weather records…", "קורא נתוני מזג אוויר יומיים…"),
+    "get_alert_history": ("Searching the NWS warnings archive…", "מחפש בארכיון האזהרות…"),
 }
 # Tools whose results are rendered as data cards in the answer. Cards are built
 # from the deterministic tool output, never from the model's prose.
 CARD_TOOLS = {"rank_hubs", "get_hub_risk", "compare_hubs", "get_active_alerts", "what_if_weights",
-              "get_storm_history", "shared_storms"}
+              "get_storm_history", "shared_storms", "get_weather_history", "get_alert_history"}
 
 
 class AgentUnavailable(RuntimeError):
@@ -133,9 +137,13 @@ def _dump(blocks: list[Any]) -> list[dict]:
     return [b.model_dump(mode="json", exclude_none=True) for b in blocks]
 
 
-def _grounding_inputs(history: list[Message]) -> tuple[list[Any], list[str]]:
-    results, users = [], []
+def _grounding_inputs(history: list[Message]) -> tuple[list[Any], list[str], list[str]]:
+    """Tool results, the user's own words, and product facts (system prompt + per-turn view context)."""
+    results, users, facts = [], [], [system_prompt()]
     for m in history:
+        if m.role == "system" and isinstance(m.content, str):
+            facts.append(m.content)
+            continue
         if m.role != "user":
             continue
         if isinstance(m.content, str):
@@ -148,7 +156,7 @@ def _grounding_inputs(history: list[Message]) -> tuple[list[Any], list[str]]:
                 results.append(c if not isinstance(c, list) else [x.get("text", "") for x in c])
             elif b.get("type") == "text" and not b.get("text", "").startswith(REPAIR_PREFIX):
                 users.append(b.get("text", ""))
-    return results, users
+    return results, users, facts
 
 
 def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = "en", units: str = "imperial",
@@ -183,6 +191,8 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
     used_tools: set[str] = set()
     focus_hubs: list[str] = []
     cards: list[dict] = []
+    evidence: list[dict] = []   # every successful data-tool result this turn ("View data")
+    turn_sources: list[dict] = []
 
     for _ in range(MAX_MODEL_CALLS):
         messages = tr.api_messages()
@@ -224,19 +234,25 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
         if not tool_uses:
             # ---- final answer: deterministic grounding check, one repair attempt
             answer = "".join(turn_text)  # everything shown this turn, including text streamed beside tool calls
-            results, users = _grounding_inputs(tr.items)
-            bad = ungrounded(answer, allowed_numbers(results, users))
+            results, users, facts = _grounding_inputs(tr.items)
+            bad = ungrounded(answer, allowed_numbers(results, users, facts))
             if bad and not repaired:
                 repaired = True
-                tr.add(("user", (f"{REPAIR_PREFIX} These figures in your last answer do not appear in "
-                        f"any tool result in this conversation: {', '.join(bad)}. Restate the answer using only values "
-                        "returned by tools (call a tool if needed); if a figure is not available, say so."),
+                tr.add(("user", (f"{REPAIR_PREFIX} These figures in your last answer do not appear in any tool "
+                        f"result in this conversation: {', '.join(bad)}. Write the complete answer again for the user, "
+                        "using only values returned by tools (call a tool if needed); if a figure is not available, "
+                        "say so. Your new answer replaces the previous one on screen: the user never saw this check, "
+                        "so don't mention it, the correction, or the removed figures."),
                         {"hidden": True}))
                 turn_text = []
                 yield {"type": "revise"}
                 continue
+            srcs = merge_sources(turn_sources)
             tr.update_last_meta({"focus": focus_hubs, "cards": cards, "grounded": not bad, "ungrounded": bad,
-                                 "revised": repaired, "tools": sorted(used_tools)})
+                                 "revised": repaired, "tools": sorted(used_tools), "sources": srcs,
+                                 "evidence": evidence})
+            if srcs or evidence:
+                yield {"type": "sources", "sources": srcs, "evidence": evidence}
             yield {"type": "done", "conversation_id": conversation_id, "grounded": not bad, "ungrounded": bad,
                    "revised": repaired, "tools": sorted(used_tools)}
             return
@@ -255,6 +271,9 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
                     focus_hubs += [h["hub_id"] for h in out.get("hubs", [])[:5]]
             if ui:
                 yield {"type": "ui_action", **ui}
+            if not is_error and b.name != "show_on_dashboard":
+                evidence.append({"id": b.id, "tool": b.name, "input": b.input, "data": out})
+                turn_sources += sources_for(b.name, b.input, out)
             if not is_error and b.name in CARD_TOOLS:
                 card = {"id": b.id, "tool": b.name, "input": b.input, "data": out}
                 cards.append(card)

@@ -10,12 +10,14 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, ValidationError
 from sqlalchemy import select
 
+from app.agent.sources import sources_for
 from app.db import session_scope
+from app.ingest.snapshot import FEMA_START, HURDAT_SEASONS
 from app.models import HubAlert, NwsAlert, OperationalStatus
 from app.operational.scoring import hazard_of
 from app.scoring.engine import HazardScore, HubResult
 from app.scoring.methodology import BY_HAZARD, METHODOLOGY_VERSION, WEIGHT_PRESETS, Hazard
-from app.services.strategic import hubs, strategic_view
+from app.services.strategic import hubs, latest_as_of, strategic_view
 
 HAZARDS = [h.value for h in Hazard]
 PRESETS = list(WEIGHT_PRESETS)
@@ -32,6 +34,8 @@ SOURCES = {
     ],
     "operational": [{"name": "NOAA NWS active alerts (api.weather.gov)", "period": "live"}],
     "storms": [{"name": "NOAA NHC HURDAT2", "period": "1950–2025"}],
+    "weather_history": [{"name": "NOAA NCEI GHCN-Daily", "period": "daily observations since 1995"}],
+    "alert_history": [{"name": "NWS warnings archive (Iowa Environmental Mesonet)", "period": "since 2005"}],
 }
 
 
@@ -79,6 +83,33 @@ class WhatIfWeightsIn(_In):
 
 class GetStormHistoryIn(_In):
     hub_id: str
+    from_year: int
+    to_year: int
+
+
+class WeatherCondition(_In):
+    element: Literal["TMAX", "TMIN", "PRCP", "SNOW", "SNWD"]
+    op: Literal["ge", "le", "gt", "lt"]
+    threshold: float
+
+
+class GetWeatherHistoryIn(_In):
+    hub_id: str
+    start_date: str
+    end_date: str
+    conditions: list[WeatherCondition]
+    group_by: Literal["none", "year", "month", "winter_season"]
+    compare_to_normal: bool
+
+
+class GetAlertHistoryIn(_In):
+    hub_id: str
+    start_date: str
+    end_date: str
+    hazard_group: Literal["all", "winter", "cold", "heat", "flood", "tropical", "thunderstorm_tornado", "wind",
+                          "fog_smoke", "fire"]
+    level: Literal["warnings", "warnings_and_watches", "all"]
+    group_by: Literal["year", "month", "season", "none"]
 
 
 class SharedStormsIn(_In):
@@ -138,7 +169,49 @@ def schemas() -> list[dict[str, Any]]:
          ("The individual hurricanes and tropical storms behind a hub's hurricane score: every storm that passed "
           "within 100 km since 1950 at tropical-storm force or stronger, with name, year, closest distance and "
           "intensity near the hub. The counts are the exact inputs of the score."),
-         {"hub_id": hub}),
+         {"hub_id": hub,
+          "from_year": {"type": "integer", "description": "First season to include (1950 for the full record)"},
+          "to_year": {"type": "integer", "description": "Last season to include (2025 for the full record)"}}),
+        ("get_weather_history",
+         ("Observed daily weather at the hub's NOAA stations for ANY date range since 1995-01-01 (data lags a few "
+          "days): specific years, seasons, months or days, e.g. 'last year', 'winter 2021–22', 'July 2023'. Returns "
+          "per period: totals and extremes (precipitation, snowfall, highs, lows), and for each condition the number "
+          "and percentage of days that met it, with data coverage, optional comparison with the 1995–2024 normal for "
+          "the same window, station details and caveats. Use this, not the long-term averages, for questions about "
+          "specific dates or periods. Conditions are in °F and inches: a day with snow = SNOW ge 0.1; a rainy day = "
+          "PRCP ge 0.01; a hot day = TMAX ge <°F>; a freezing night = TMIN le 32. Values are also given in metric. "
+          "Percentages and differences are precomputed: quote them, never compute your own."),
+         {"hub_id": hub,
+          "start_date": {"type": "string", "description": "YYYY-MM-DD, ≥ 1995-01-01"},
+          "end_date": {"type": "string", "description": "YYYY-MM-DD (inclusive)"},
+          "conditions": {"type": "array", "description": "0–6 day conditions to count",
+                         "items": {"type": "object", "additionalProperties": False,
+                                   "required": ["element", "op", "threshold"],
+                                   "properties": {
+                                       "element": {"type": "string", "enum": ["TMAX", "TMIN", "PRCP", "SNOW", "SNWD"],
+                                                   "description": "TMAX daily high °F, TMIN daily low °F, PRCP "
+                                                                  "precipitation in, SNOW new snowfall in, SNWD snow "
+                                                                  "depth in"},
+                                       "op": {"type": "string", "enum": ["ge", "le", "gt", "lt"]},
+                                       "threshold": {"type": "number"}}}},
+          "group_by": {"type": "string", "enum": ["none", "year", "month", "winter_season"],
+                       "description": "winter_season = July–June seasons, labelled like 2021–22"},
+          "compare_to_normal": {"type": "boolean",
+                                "description": "Add the 1995–2024 average for the same window (periods ≤ 1 year)"}}),
+        ("get_alert_history",
+         ("History of NWS warnings, watches and advisories issued for the hub's location, for ANY date range since "
+          "2005-01-01: counts by type, local days with one in effect, counts per year / month / season, and the most "
+          "recent products with links to the official archive. Use for questions like 'how many winter storm warnings "
+          "did Chicago get last winter' or 'how often is Phoenix under an excessive heat warning'. Informational: it "
+          "does not feed any score."),
+         {"hub_id": hub,
+          "start_date": {"type": "string", "description": "YYYY-MM-DD, ≥ 2005-01-01"},
+          "end_date": {"type": "string", "description": "YYYY-MM-DD (inclusive)"},
+          "hazard_group": {"type": "string", "enum": ["all", "winter", "cold", "heat", "flood", "tropical",
+                                                      "thunderstorm_tornado", "wind", "fog_smoke", "fire"]},
+          "level": {"type": "string", "enum": ["warnings", "warnings_and_watches", "all"],
+                    "description": "'all' adds advisories and statements"},
+          "group_by": {"type": "string", "enum": ["year", "month", "season", "none"]}}),
         ("shared_storms",
          ("Shared-storm exposure between 2–6 hubs: how many hurricanes / tropical storms came within 100 km of BOTH "
           "hubs of each pair, which ones, and the share of the smaller hub's hurricanes that also hit the other. Use "
@@ -168,16 +241,65 @@ def _num(v: float | None, nd: int = 1) -> str | None:
     return f"{v:,.{nd}f}".rstrip("0").rstrip(".") if nd else f"{v:,.0f}"
 
 
+def _shown(key: str, raw: float, system: str) -> tuple[float, int, str]:
+    """The value exactly as displayed (rounded), its decimals and its unit, per unit system.
+    Every derived figure (difference, ratio) is computed from these, so numbers shown together add up."""
+    unit = _IND[key].unit
+    if unit == "in":
+        return (round(raw, 1), 1, "in") if system == "imperial" else (round(raw * 25.4), 0, "mm")
+    if unit == "in/yr":
+        return (round(raw, 1), 1, "in/yr") if system == "imperial" else (round(raw * 2.54), 0, "cm/yr")
+    nd = 1 if abs(raw) < 10 else 0
+    return round(raw, nd), nd, unit
+
+
 def display(key: str, raw: float | None) -> dict:
-    ind = _IND[key]
     if raw is None:
         return {"imperial": None, "metric": None}
-    if ind.unit == "in":
-        return {"imperial": f"{_num(raw, 1)} in", "metric": f"{_num(raw * 25.4, 0)} mm"}
-    if ind.unit == "in/yr":
-        return {"imperial": f"{_num(raw, 1)} in/yr", "metric": f"{_num(raw * 2.54, 0)} cm/yr"}
-    s = f"{_num(raw, 1 if raw < 10 else 0)} {ind.unit}"
-    return {"imperial": s, "metric": s}
+    out = {}
+    for system in ("imperial", "metric"):
+        v, nd, unit = _shown(key, raw, system)
+        out[system] = f"{_num(v, nd)} {unit}"
+    return out
+
+
+def display_difference(key: str, hi: float, lo: float) -> dict:
+    """hi − lo from the displayed values (1.4 and 1.2 → 0.2, never 0.3 from unrounded 1.447 − 1.184)."""
+    out = {}
+    for system in ("imperial", "metric"):
+        a, nda, unit = _shown(key, hi, system)
+        b, ndb, _ = _shown(key, lo, system)
+        nd = max(nda, ndb)
+        out[system] = f"{_num(round(a - b, nd), nd)} {unit}"
+    return out
+
+
+def shown_ratio(key: str, hi: float, lo: float) -> float | None:
+    a, _, _ = _shown(key, hi, "imperial")
+    b, _, _ = _shown(key, lo, "imperial")
+    return round(a / b, 1) if b > 0 else None
+
+
+# Rates "per decade" are counts over a fixed record; the count is exact and easier to read.
+_RATE_BASIS = {
+    "hu_passes_100km": ("hurricane-force storms within 100 km", "hurdat"),
+    "ts_passes_100km": ("tropical-storm-force storms within 100 km", "hurdat"),
+    "fema_hur_dr": ("hurricane major-disaster declarations", "fema"),
+    "fema_fld_dr": ("flood major-disaster declarations", "fema"),
+    "fema_win_dr": ("winter-storm major-disaster declarations", "fema"),
+}
+
+
+def rate_basis(key: str, raw: float | None) -> dict | None:
+    if raw is None or key not in _RATE_BASIS:
+        return None
+    what, src = _RATE_BASIS[key]
+    if src == "hurdat":
+        years, period = HURDAT_SEASONS, "1950–2025 (76 seasons)"
+    else:
+        as_of = latest_as_of()
+        years, period = (as_of - FEMA_START).days / 365.25, f"since 1990 (as of {as_of.isoformat()})"
+    return {"count": round(raw * years / 10), "of": what, "period": period}
 
 
 def _hazard_summary(s: HazardScore) -> dict:
@@ -190,6 +312,7 @@ def _hazard_detail(s: HazardScore) -> dict:
     d["coverage"] = s.coverage
     d["inputs"] = [{"indicator": _IND[c.key].label_en, "indicator_he": _IND[c.key].label_he, "kind": c.kind.value,
                     "value": None if c.raw is None else round(c.raw, 2), "display": display(c.key, c.raw),
+                    **({"basis": b} if (b := rate_basis(c.key, c.raw)) else {}),
                     "status": c.status.value, "sub_score": None if c.sub_score is None else round(c.sub_score, 1),
                     "weight": c.weight, "source": _IND[c.key].source} for c in s.contributions]
     return d
@@ -311,12 +434,15 @@ def compare_hubs(a: CompareHubsIn) -> dict:
             valid = {h: v for h, v in vals.items() if v is not None}
             hi = max(valid, key=valid.get) if valid else None
             lo = min(valid, key=valid.get) if valid else None
-            per[key] = {"scores": vals,
+            if hi and round(valid[hi], 1) == round(valid[lo], 1):
+                hi = lo = None  # equal as shown: no "highest" to name
+            per[key] = {"scores": vals, **({"all_equal": True} if valid and not hi else {}),
                         "bands": {h: (r.composite_band if key == "COMPOSITE" else r.hazards[Hazard(key)].band) for h, r in res.items()},
                         "highest": hi, "lowest": lo,
-                        "difference_highest_minus_lowest": round(valid[hi] - valid[lo], 1) if hi else None,
-                        "ratio_highest_to_lowest": round(valid[hi] / valid[lo], 1) if hi and valid[lo] >= 1 else None,
-                        "statistically_tied": bool(hi) and valid[hi] - valid[lo] < 2.5}
+                        "difference_highest_minus_lowest": round(round(valid[hi], 1) - round(valid[lo], 1), 1) if hi else None,
+                        "ratio_highest_to_lowest": (round(round(valid[hi], 1) / round(valid[lo], 1), 1)
+                                                    if hi and valid[lo] >= 1 else None),
+                        "statistically_tied": bool(valid) and (not hi or valid[hi] - valid[lo] < 2.5)}
         out["strategic"] = per
         # key raw indicators side by side with precomputed differences
         raw: dict = {}
@@ -325,10 +451,13 @@ def compare_hubs(a: CompareHubsIn) -> dict:
             valid = {h: v for h, v in vals.items() if v is not None}
             hi = max(valid, key=valid.get) if valid else None
             lo = min(valid, key=valid.get) if valid else None
-            raw[_IND[key].label_en] = {
+            if hi and _shown(key, valid[hi], "imperial")[0] == _shown(key, valid[lo], "imperial")[0]:
+                hi = lo = None  # equal as shown
+            raw[_IND[key].label_en] = {**({"all_equal": True} if valid and not hi else {}),
                 "values": {h: display(key, v) for h, v in vals.items()},
-                "higher": hi, "difference": display(key, valid[hi] - valid[lo]) if hi else None,
-                "ratio": round(valid[hi] / valid[lo], 1) if hi and valid[lo] > 0 else None}
+                **({"counts": {h: rate_basis(key, v) for h, v in vals.items()}} if key in _RATE_BASIS else {}),
+                "higher": hi, "difference": display_difference(key, valid[hi], valid[lo]) if hi else None,
+                "ratio": shown_ratio(key, valid[hi], valid[lo]) if hi else None}
         out["key_indicators"] = raw
     if a.lens in ("operational", "both"):
         op = _operational()
@@ -413,13 +542,77 @@ def get_storm_history(a: GetStormHistoryIn) -> dict:
 
     (hid,) = _check_hubs([a.hub_id])
     h = storm_history(hid)
+    first, last = h["since_year"], h["since_year"] + HURDAT_SEASONS - 1
+    lo, hi = max(a.from_year, first), min(a.to_year, last)
+    if lo > hi:
+        raise ToolInputError(f"The storm record covers {first}–{last}; from_year must be ≤ to_year inside that range.")
+    full = lo == first and hi == last
     storms = [{k: s[k] for k in ("storm_id", "name", "year", "min_distance_km", "max_wind_kt", "category",
-                                 "hurricane_force")} for s in h["storms"] if s["ts_force"]]
-    return {**_hub_ref(hid), "radius_km": h["radius_km"], "since_year": h["since_year"],
-            "hurricane_force_count": h["hurricane_force_count"], "ts_force_count": h["ts_force_count"],
-            "storms": storms,
-            "note": "ts_force_count includes the hurricane-force storms. max_wind_kt is the strongest wind within "
-                    "100 km of the hub, not the storm's peak."}
+                                 "hurricane_force")} for s in h["storms"] if s["ts_force"] and lo <= s["year"] <= hi]
+    out = {**_hub_ref(hid), "radius_km": h["radius_km"], "record": f"{first}–{last}",
+           "seasons": f"{lo}–{hi}" if full else f"{lo}–{hi} (filtered)",
+           "hurricane_force_count": sum(1 for s in storms if s["hurricane_force"]), "ts_force_count": len(storms),
+           "storms": storms,
+           "note": "ts_force_count includes the hurricane-force storms. max_wind_kt is the strongest wind within "
+                   "100 km of the hub, not the storm's peak."}
+    if not full:
+        out["full_record_counts"] = {"hurricane_force_count": h["hurricane_force_count"],
+                                     "ts_force_count": h["ts_force_count"], "seasons": f"{first}–{last}"}
+        out["note"] += " The score uses the full record; the filtered counts are for the requested seasons only."
+    return out
+
+
+def _f_to_c(v: float) -> float:
+    return round((v - 32) * 5 / 9, 1)
+
+
+def _metric(key: str, v: float, delta: bool = False) -> str:
+    """Metric display of a weather-history value (°F → °C, rain in → mm, snow in → cm)."""
+    if key.endswith("_f"):
+        return f"{_num(round(v * 5 / 9, 1) if delta else _f_to_c(v), 1)} °C"
+    if "snow" in key:
+        return f"{_num(round(v * 2.54, 1), 1)} cm"
+    return f"{_num(round(v * 25.4), 0)} mm"
+
+
+def get_weather_history(a: GetWeatherHistoryIn) -> dict:
+    from datetime import date as _date
+
+    from app.history.weather import Condition, WeatherHistoryError, weather_history
+
+    (hid,) = _check_hubs([a.hub_id])
+    try:
+        start, end = _date.fromisoformat(a.start_date), _date.fromisoformat(a.end_date)
+    except ValueError:
+        raise ToolInputError("start_date and end_date must be dates like 2025-01-31") from None
+    if len(a.conditions) > 6:
+        raise ToolInputError("At most 6 conditions per request.")
+    try:
+        r = weather_history(hid, start, end, [Condition(c.element, c.op, c.threshold) for c in a.conditions],
+                            a.group_by, a.compare_to_normal)
+    except WeatherHistoryError as e:
+        raise ToolInputError(str(e)) from None
+    for p in r["periods"]:
+        m = {}
+        for k, v in (p.get("aggregates") or {}).items():
+            if v is not None:
+                m[k] = _metric(k, v["value"] if isinstance(v, dict) else v)
+        for k, v in (p.get("normals") or {}).items():
+            m[f"{k}_normal"] = _metric(k, v["avg"])
+            m[f"{k}_vs_normal"] = _metric(k, v["vs_normal"], delta=True)
+        p["metric_display"] = m
+    r["web_sources"] = r.pop("sources", [])
+    return r
+
+
+def get_alert_history(a: GetAlertHistoryIn) -> dict:
+    from app.history.alerts import AlertHistoryError, ArchiveUnavailable, alert_history
+
+    (hid,) = _check_hubs([a.hub_id])
+    try:
+        return alert_history(hid, a.start_date, a.end_date, a.hazard_group, a.level, a.group_by)
+    except (AlertHistoryError, ArchiveUnavailable) as e:
+        raise ToolInputError(str(e)) from None
 
 
 def shared_storms(a: SharedStormsIn) -> dict:
@@ -455,6 +648,8 @@ REGISTRY = {
     "what_if_weights": (WhatIfWeightsIn, what_if_weights, "strategic"),
     "get_storm_history": (GetStormHistoryIn, get_storm_history, "storms"),
     "shared_storms": (SharedStormsIn, shared_storms, "storms"),
+    "get_weather_history": (GetWeatherHistoryIn, get_weather_history, "weather_history"),
+    "get_alert_history": (GetAlertHistoryIn, get_alert_history, "alert_history"),
     "show_on_dashboard": (ShowOnDashboardIn, show_on_dashboard, None),
 }
 
@@ -472,7 +667,9 @@ def run_tool(name: str, raw_input: Any) -> tuple[dict, bool, dict | None]:
     except ToolInputError as e:
         return {"error": str(e)}, True, None
     if src:
-        result["sources"] = SOURCES[src] if src != "strategic" or name != "get_hub_risk" else SOURCES["strategic"] + SOURCES["operational"]
+        # The model gets dataset names and periods; the full records with links go to the UI (runner → sources).
+        full = sources_for(name, raw_input, result)
+        result["sources"] = [{"name": d["name"], "period": d["period"]} for d in full] or SOURCES[src]
         result["methodology_version"] = METHODOLOGY_VERSION
     ui = args.model_dump() if name == "show_on_dashboard" else None
     return result, False, ui

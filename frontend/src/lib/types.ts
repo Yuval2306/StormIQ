@@ -106,6 +106,27 @@ export interface Card {
   data: Record<string, unknown>;
 }
 
+export interface SourceRecord {
+  label: string;
+  url: string;
+}
+
+/** A dataset behind an answer, with the exact records (stations, counties, archive entries) it drew on. */
+export interface Source {
+  name: string;
+  period: string;
+  url: string;
+  records?: SourceRecord[];
+}
+
+/** One successful data-tool call of a turn: what was asked and the exact values returned. */
+export interface Evidence {
+  id: string;
+  tool: string;
+  input: Record<string, unknown>;
+  data: Record<string, unknown>;
+}
+
 export interface ToolStep {
   tool: string;
   label: string;
@@ -120,6 +141,9 @@ export interface ChatTurn {
   cards: Card[];
   status: "streaming" | "done" | "error";
   grounded?: boolean;
+  ungrounded?: string[];
+  sources?: Source[];
+  evidence?: Evidence[];
   revised?: boolean;
   error?: { code: string; message: string };
 }

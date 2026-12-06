@@ -1,8 +1,10 @@
 """Deterministic number-grounding check (docs/agent-reliability.md §3.3).
 
 Every number in the agent's final answer must trace to a tool result in this
-conversation, the user's own words, a rank/list position ≤ 40, or the
-constants 40 and 100. Hebrew text uses the same digits, so one regex serves both.
+conversation, the user's own words, the product's own definitions (the system
+prompt, e.g. "next 72 hours", and the per-turn view context, e.g. today's date),
+a rank/list position ≤ 40, or the constants 40 and 100. Hebrew text uses the same
+digits, so one regex serves both.
 """
 from __future__ import annotations
 
@@ -46,8 +48,12 @@ def _walk(obj: Any, acc: set[float]) -> None:
             acc.add(v)
 
 
-def allowed_numbers(tool_results: list[Any], user_texts: list[str]) -> set[float]:
+def allowed_numbers(tool_results: list[Any], user_texts: list[str], facts: list[str] | None = None) -> set[float]:
+    """facts: product text the model is given as true (system prompt, view context). Numbers there are
+    definitions, not data, so stating them is not a grounding failure."""
     base: set[float] = set()
+    for t in facts or []:
+        _walk(t, base)
     for r in tool_results:
         _walk(r if not isinstance(r, str) else json.loads(r) if r.startswith(("{", "[")) else r, base)
     for t in user_texts:

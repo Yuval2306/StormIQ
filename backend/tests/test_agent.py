@@ -145,7 +145,7 @@ def test_what_if_tool():
 def test_storm_tools_match_score_inputs():
     from app.agent.tools import run_tool
     from app.services.strategic import strategic_view
-    r, err, _ = run_tool("get_storm_history", {"hub_id": "TPA"})
+    r, err, _ = run_tool("get_storm_history", {"hub_id": "TPA", "from_year": 1950, "to_year": 2025})
     assert not err
     hur = next(c for c in strategic_view("default").results["TPA"].hazards[__import__("app.scoring.methodology",
                fromlist=["Hazard"]).Hazard.HUR].contributions if c.key == "hu_passes_100km")

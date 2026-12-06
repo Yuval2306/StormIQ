@@ -143,3 +143,18 @@ class UsageDaily(Base):
     output_tokens: Mapped[int] = mapped_column(Integer, default=0)
     tts_chars: Mapped[int] = mapped_column(Integer, default=0)
     stt_seconds: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class DailyObs(Base):
+    """NOAA GHCN-Daily observations for the hubs' weather stations (decision D-46). Informational only:
+    feeds no score. Values in imperial units; None = missing or failed NOAA quality control."""
+    __tablename__ = "daily_obs"
+    station_id: Mapped[str] = mapped_column(String(16), primary_key=True)
+    obs_date: Mapped[date] = mapped_column("date", Date, primary_key=True)
+    tmax_f: Mapped[float | None] = mapped_column(Float)
+    tmin_f: Mapped[float | None] = mapped_column(Float)
+    prcp_in: Mapped[float | None] = mapped_column(Float)
+    snow_in: Mapped[float | None] = mapped_column(Float)
+    snwd_in: Mapped[float | None] = mapped_column(Float)
+    prcp_trace: Mapped[bool] = mapped_column(Boolean, default=False)
+    snow_trace: Mapped[bool] = mapped_column(Boolean, default=False)

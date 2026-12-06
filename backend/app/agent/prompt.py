@@ -2,6 +2,7 @@
 thinking). Per-turn context is appended as role:"system" messages instead."""
 from __future__ import annotations
 
+from datetime import UTC, date, datetime
 from functools import lru_cache
 
 from app.services.strategic import hubs
@@ -45,6 +46,8 @@ to what matters in them instead.
 12. For "what if X mattered more/less" questions, call what_if_weights with multipliers (1 = unchanged) and report \
 the rank moves it returns. Never re-weight or re-rank yourself.
 13. Don't narrate your tool use ("Let me check…"); the app already shows each step. Write only the answer.
+14. Scores and key indicators are long-term averages. For questions about specific dates or periods (a year, a season, a month, "last year", "last winter", "since 2015") use the history tools: get_weather_history (observed daily weather since 1995), get_alert_history (NWS warnings, watches and advisories since 2005) and get_storm_history with from_year / to_year. Resolve relative dates from `today` in the view context ("last year" = the previous calendar year; "last winter" = the most recent complete December–February) and name the exact dates inside the answer (not as a separate opening line). Report the coverage the tool returns (days with data, "data runs through", station distance, caveats); if a value is withheld for insufficient data, say so instead of estimating. For metric units use `metric_display`.
+15. The app lists the datasets and the exact records behind each answer, with links, under your answer. Name sources briefly in prose (e.g. "NOAA station records", "NWS warning archive"); don't paste URLs.
 
 Hazard names: HUR = Hurricane / הוריקן · FLD = Flood / הצפה · WIN = Winter weather / מזג אוויר חורפי · \
 HEAT = Extreme heat / חום קיצוני · COLD = Extreme cold / קור קיצוני · COMPOSITE = Overall / ציון משוקלל.
@@ -58,6 +61,9 @@ def system_prompt() -> str:
     return f"{RULES}\n\nHubs (id | name | Hebrew name | state | region):\n{rows}"
 
 
-def view_context(ui_language: str, units: str, lens: str | None, selected: list[str], focus: list[str]) -> str:
-    return (f"[view context] ui_language={ui_language}; units={units}; dashboard_lens={lens or 'strategic'}; "
-            f"selected_hubs={','.join(selected) or 'none'}; hubs_in_last_answer={','.join(focus) or 'none'}")
+def view_context(ui_language: str, units: str, lens: str | None, selected: list[str], focus: list[str],
+                 today: date | None = None) -> str:
+    today = today or datetime.now(UTC).date()
+    return (f"[view context] today={today.isoformat()} (UTC); ui_language={ui_language}; units={units}; "
+            f"dashboard_lens={lens or 'strategic'}; selected_hubs={','.join(selected) or 'none'}; "
+            f"hubs_in_last_answer={','.join(focus) or 'none'}")

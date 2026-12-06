@@ -1,4 +1,4 @@
-import type { Card, Lang, Lens, Notification, Operational, Strategic, UiAction, Units } from "./types";
+import type { Card, Evidence, Lang, Lens, Notification, Operational, Source, Strategic, UiAction, Units } from "./types";
 
 export class Unauthorized extends Error {}
 
@@ -51,6 +51,7 @@ export type ChatEvent =
   | ({ type: "card" } & Card)
   | { type: "text"; delta: string }
   | { type: "revise" }
+  | { type: "sources"; sources: Source[]; evidence: Evidence[] }
   | { type: "done"; conversation_id: string; grounded: boolean; ungrounded: string[]; revised: boolean; tools: string[] }
   | { type: "error"; code: string; message: string };
 

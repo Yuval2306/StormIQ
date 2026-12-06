@@ -55,8 +55,9 @@ def conversation(conversation_id: str) -> dict:
         def flush() -> None:
             if parts or final_meta.get("cards"):
                 out.append({"role": "assistant", "text": "\n\n".join(p.strip() for p in parts if p.strip()),
-                            "cards": final_meta.get("cards", []), "grounded": final_meta.get("grounded"),
-                            "revised": final_meta.get("revised", False)})
+                            "cards": final_meta.get("cards", []), "sources": final_meta.get("sources", []),
+                            "evidence": final_meta.get("evidence", []), "grounded": final_meta.get("grounded"),
+                            "ungrounded": final_meta.get("ungrounded", []), "revised": final_meta.get("revised", False)})
 
         for m in s.scalars(select(Message).where(Message.conversation_id == conversation_id).order_by(Message.seq)):
             if m.role == "user" and isinstance(m.content, str):

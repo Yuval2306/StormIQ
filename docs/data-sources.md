@@ -43,3 +43,26 @@ Test locations: Houston TX (Harris Co., FIPS 48201), Buffalo NY (Erie Co., 36029
 - **Static layer** (refreshed rarely): NRI county hazard metrics, HURDAT2-derived hurricane passes within X km, GHCN 30-year climatology (snow days, extreme heat/cold days), OpenFEMA declaration counts.
 - **Live layer** (cached a few minutes): NWS active alerts for the hub's county/zone, NWPS flood status, NHC active storms.
 - Scoring is deterministic Python over these inputs. The LLM agent only calls tools that return these numbers.
+
+## GHCN-Daily per-station daily observations (built 2026-12-06, D-46)
+
+Used by `app/history/weather.py` for date-specific weather questions; stored in the `daily_obs` table.
+
+- **Endpoint:** `https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=<ID>&startDate=…&endDate=…&dataTypes=TMAX,TMIN,PRCP,SNOW,SNWD&format=json&units=standard&includeAttributes=true`. No key needed. One request covers about 12 years (about 16 s and 2.8 MB for a full 32-year range).
+- **Stations:** each hub's `ghcn.temp_station` / `snow_station` / `prcp_station` from `data/snapshots/hubs_probe_2026-12-06.json`, 51 unique stations in total. TMAX/TMIN come from the temperature station, SNOW/SNWD from the snow station and PRCP from the precipitation station. **MIA, MSY, LAX and OAK have no snow station**, so snowfall is reported as unavailable there rather than as zero.
+- **Attributes** are `mflag,qflag,sflag[,time]`:
+  - mflag `T` = trace: the value is stored as 0 with `*_trace = true`, so it never meets a ≥ 0.1 in condition and is counted separately.
+  - mflag `P` = missing, presumed zero: stored as missing.
+  - Any non-empty qflag (failed quality check): stored as missing.
+- **Latency:** recent days arrive about 6 days late (on 2026-12-06 the last data was 2026-11-30) and can be revised, which is why the worker re-fetches the last 45 days daily. Queries clamp their end date to the latest stored date and say so.
+- **Loading:** run `python -m app.history.weather ingest --since 1995-01-01` once (idempotent upsert). After that, `refresh --days 45` runs daily in the worker.
+- **Sanity check (Denver, USW00023062, 2025):** 26.7 in of snow, 21 days with ≥ 0.1 in, a peak of 4.0 in on 2025-02-21, and 99.7% coverage.
+
+
+## NWS warning / watch / advisory history (built 2026-12-06, D-50)
+
+- **Source:** Iowa Environmental Mesonet (IEM) archive of NWS VTEC products, `https://mesonet.agron.iastate.edu/json/vtec_events_bypoint.py?lat=&lon=&sdate=&edate=` (no key). Each product links to its IEM page.
+- **Coverage:** 2005-01-01 to today. Queried by the hub's coordinates: the archive matches the point against the zone and county shapes valid when each product was issued, so renumbered zones are handled (13 of 40 hubs had their forecast zone renumbered since 2010; e.g. Charleston and Savannah in 2026, Seattle in 2025, Los Angeles in 2022–23).
+- **Counting:** one product per (office, phenomenon, significance, event id, year), however often it was updated; local calendar days in effect use the hub's time zone; marine products are excluded.
+- **Limitations:** counts apply to the whole zone or county that contains the hub (not the site itself); fire-weather zones are included under `fire`; very early years have fewer zone products for some offices. Informational only; no score uses it.
+- **Caching:** full history per hub for 6 hours in memory; an unreachable archive returns a clear error to the agent.

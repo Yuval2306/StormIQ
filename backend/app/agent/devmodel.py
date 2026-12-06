@@ -56,7 +56,7 @@ def _plan(question: str) -> list[ToolUseBlock]:
     if len(ids) >= 2 and any(w in q for w in ("backup", "both", "same storm", "shared", "גיבוי")):
         return [_tool("shared_storms", {"hub_ids": ids[:6]})]
     if "storm" in q and ids:
-        return [_tool("get_storm_history", {"hub_id": ids[0]})]
+        return [_tool("get_storm_history", {"hub_id": ids[0], "from_year": 1950, "to_year": 2025})]
     if len(ids) >= 2:
         ids = ids[:4]
         return [_tool("compare_hubs", {"hub_ids": ids, "lens": "both"}),

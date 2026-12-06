@@ -16,6 +16,7 @@ import { useStore } from "@/lib/store";
 import { dict } from "@/lib/i18n";
 import type { ChatTurn } from "@/lib/types";
 import { AgentOrb } from "./agent-orb";
+import { AnswerSources, ViewDataButton } from "./answer-sources";
 
 gsap.registerPlugin(useGSAP);
 
@@ -106,7 +107,7 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
             ) : turn.grounded === false ? (
               <span className="inline-flex items-center gap-1.5 text-[var(--warn)]">
                 <ShieldAlertIcon className="size-3.5" />
-                {t.unverified("—")}
+                {t.unverified(turn.ungrounded?.length ? turn.ungrounded.join(", ") : "—")}
               </span>
             ) : null}
             <button
@@ -121,8 +122,11 @@ export function AssistantTurn({ turn, isLast }: { turn: ChatTurn; isLast: boolea
               {copied ? t.copied : t.copy}
             </button>
             <ListenButton text={turn.answer} />
+            {turn.evidence && <ViewDataButton evidence={turn.evidence} />}
           </div>
         )}
+
+        {turn.status === "done" && turn.sources && turn.sources.length > 0 && <AnswerSources sources={turn.sources} />}
       </MessageContent>
     </Message>
   );

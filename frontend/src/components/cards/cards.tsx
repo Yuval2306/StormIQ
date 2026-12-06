@@ -8,6 +8,7 @@ import { bandOf, bandVar, fmt, hubVar, levelVar } from "@/lib/risk";
 import { HAZARDS, type Band, type Card, type Hazard, type HazardOrAll, type Level } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { CardFrame, useHoverTip, useHubName } from "./card-frame";
+import { AlertHistoryCard, WeatherHistoryCard } from "./history-cards";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = any;
@@ -28,6 +29,10 @@ export function DataCard({ card }: { card: Card }) {
       return <StormCard data={card.data} />;
     case "shared_storms":
       return <SharedStormsCard data={card.data} />;
+    case "get_weather_history":
+      return <WeatherHistoryCard data={card.data} />;
+    case "get_alert_history":
+      return <AlertHistoryCard data={card.data} />;
     default:
       return null;
   }
@@ -366,7 +371,7 @@ function StormCard({ data }: { data: Any }) {
   return (
     <CardFrame
       title={`${t.stormHistory}: ${name(data.hub_id, data.name)}`}
-      subtitle={`${data.hurricane_force_count} hurricane-force · ${data.ts_force_count} ≥ tropical-storm force · ≤ ${data.radius_km} km · ${data.since_year}–`}
+      subtitle={`${data.hurricane_force_count} hurricane-force · ${data.ts_force_count} ≥ tropical-storm force · ≤ ${data.radius_km} km · ${data.seasons ?? `${data.since_year}–`}`}
       actions={
         <Button variant="ghost" size="sm" onClick={() => showTracks(data.hub_id)}>
           <MapPinIcon data-icon="inline-start" />
