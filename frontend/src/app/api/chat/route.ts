@@ -3,6 +3,9 @@
 // browser still only talks to this origin, so the session cookie stays first-party (D-30).
 const backend = process.env.BACKEND_URL ?? "http://localhost:8000";
 
+// An agent turn with several tool calls can stream for over a minute. 300 s is the Vercel Hobby maximum.
+export const maxDuration = 300;
+
 export async function POST(req: Request): Promise<Response> {
   const upstream = await fetch(`${backend}/api/chat`, {
     method: "POST",

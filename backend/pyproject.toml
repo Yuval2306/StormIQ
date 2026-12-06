@@ -1,7 +1,7 @@
 [project]
 name = "stormiq-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "StormIQ API: weather-risk scoring and the AI agent for 40 US logistics hubs"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -20,6 +20,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+# Vercel (Python runtime): the FastAPI app this project serves. See docs/deployment.md.
+[tool.vercel]
+entrypoint = "app.main:app"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

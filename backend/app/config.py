@@ -17,6 +17,7 @@ class Settings(BaseSettings):
                                       env_ignore_empty=True)  # KEY= (blank) means "not set"
 
     environment: str = "production"               # fail closed: local dev must set ENVIRONMENT=development
+    #                                               "worker" = scheduled jobs only (needs DATABASE_URL, never serves the API)
     # Access gate
     app_password: SecretStr | None = None          # shared password; unset = gate disabled (local dev only)
     session_secret: SecretStr = SecretStr("dev-only-change-me")
@@ -40,6 +41,8 @@ class Settings(BaseSettings):
     azure_speech_region: str | None = None
     daily_tts_char_cap: int = 50_000
     daily_stt_seconds_cap: int = 1_800             # speech-to-text seconds per UTC day, all users
+    # Scheduled polling: the cron service calls POST /api/internal/poll with "Authorization: Bearer <CRON_SECRET>"
+    cron_secret: SecretStr | None = None           # unset = the endpoint is disabled
     # Email alerts
     resend_api_key: SecretStr | None = None
     alert_email_from: str | None = None
@@ -62,7 +65,10 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     s = Settings()
-    if s.environment != "development":
+    if s.environment == "worker":  # scheduled jobs (GitHub Actions): no login, no cookies, only the database
+        if not s.database_url:
+            raise RuntimeError("Worker config incomplete: ['DATABASE_URL']")
+    elif s.environment != "development":
         missing = [n for n, v in (("APP_PASSWORD", s.app_password), ("DATABASE_URL", s.database_url)) if not v]
         if missing or s.session_secret.get_secret_value() == "dev-only-change-me":
             raise RuntimeError(f"Production config incomplete: {missing or ['SESSION_SECRET']}")

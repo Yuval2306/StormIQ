@@ -2,11 +2,20 @@
 
 The newest decisions are at the top. Each entry states the decision, why it was made and its status. Assumptions are listed at the end.
 
+## Accepted 2026-12-06 (deployment)
+
+| # | Decision | Rationale / notes |
+|---|---|---|
+| D-57 | **Hosting, free tiers only (supersedes D-20):** two Vercel Hobby projects in `iad1` (Washington DC): the Next.js app (root `frontend`) and the FastAPI API as a Python function (root `backend`, entrypoint `app.main:app`). The 10-minute NWS poll is `POST /api/internal/poll`, called by **cron-job.org** with `Authorization: Bearer <CRON_SECRET>` (404 while unset). The daily work (45-day weather refresh, long-term band check, emails) runs on **GitHub Actions** twice a day with `python -m app.worker --daily`, gated by the repository variable `JOBS_ENABLED`. `app.worker` keeps the always-on loop for local use | No paid plans. Vercel Hobby has no always-on process and its cron runs at most daily; cron-job.org allows every minute with a 30 s timeout; the daily refresh can take minutes, which suits a CI job better than a request. See [deployment.md](deployment.md) |
+| D-58 | **The database moves to a Supabase project in us-east-1**, next to the API. The copy is `backend/scripts/migrate_db.py`: READ ONLY source transactions, schema via Alembic, binary COPY in 50k-row chunks with per-chunk retry, sequences moved on, row-level security on for every table, then a row-count + checksum comparison of every table. The old project is kept untouched for a week as the rollback | D-43: each round trip to Singapore cost ~300 ms. No `pg_dump` needed on the user's machine. Rehearsed into a local Postgres: 13 tables, 585,384 weather rows, all matching |
+| D-59 | **Serverless database settings:** with a port-6543 URL (Supabase transaction pooler) the engine disables psycopg prepared statements and keeps a small pool (2 + 3 overflow, recycled after 5 min). **`ENVIRONMENT=worker`** needs only `DATABASE_URL`, for the scheduled job; the API refuses to start in that mode | A transaction pooler lends a server connection per transaction, which breaks prepared statements. The job must not need the app password or cookie secret, and the relaxed check must not open the API (keeps D-31) |
+| D-60 | **Security hardening before going public:** RLS on in the new database (no policies; the app connects as table owner), API docs and schema off in production, baseline browser security headers on the frontend, a committed secret scan (`scripts/secret_scan.py`) to run before the repository goes public | Findings and accepted limitations in [security-review.md](security-review.md) |
+
 ## Accepted 2026-12-06 (third planning round)
 
 | # | Decision | Rationale / notes |
 |---|---|---|
-| D-20 | **Hosting:** Vercel (Next.js frontend), Railway (FastAPI API + always-on scheduler worker), Supabase (PostgreSQL) | The scheduler needs an always-on process, which Railway provides; Supabase gives managed Postgres with a free tier and no compute autosuspend surprises for the poller |
+| D-20 | ~~**Hosting:** Vercel (Next.js frontend), Railway (FastAPI API + always-on scheduler worker), Supabase (PostgreSQL)~~ **Superseded by D-57** (no paid plans) | The scheduler needs an always-on process, which Railway provides; Supabase gives managed Postgres with a free tier and no compute autosuspend surprises for the poller |
 | D-21 | **Access:** a single shared app password (signed, httpOnly session cookie), plus a **daily AI usage cap** enforced server-side (tokens and voice characters) | Keeps the public deploy private and bounds cost. When the cap is reached, chat and voice switch off and the dashboard stays read-only |
 | D-22 | **Alerts:** in-app (live via SSE) **and email** | Email sender to be confirmed (see "Accounts needed" in the README) |
 | D-23 | **Voice:** Azure AI Speech for STT and TTS in English (`en-US`) and Hebrew (`he-IL`, Hila/Avri neural voices) | The transcript is shown and editable before sending. Hebrew accuracy is untested until we have keys |
@@ -15,7 +24,7 @@ The newest decisions are at the top. Each entry states the decision, why it was 
 | D-26 | **Private GitHub repository** | — |
 | D-27 | **Hurricane search radius: 100 km** for both hurricane-force and tropical-storm-force passes | See risk-scoring §3, sensitivity table |
 | D-28 | **Planning is closed; build now.** Remaining issues are handled during development and logged here | — |
-| D-30 | The browser calls the API through **Next.js rewrites** (`/api/*` on the Vercel domain → Railway), so the session cookie is first-party | A cross-site cookie between the Vercel and Railway domains (`SameSite=None`) is blocked by Safari. **To verify during build:** that streaming chat (SSE) survives the proxy; the fallback is a direct call with a short-lived token |
+| D-30 | The browser calls the API through **Next.js rewrites** (`/api/*` on the frontend's domain → the API), so the session cookie is first-party | A cross-site cookie between the Vercel and Railway domains (`SameSite=None`) is blocked by Safari. **To verify during build:** that streaming chat (SSE) survives the proxy; the fallback is a direct call with a short-lived token |
 | D-31 | **The API fails closed:** with `ENVIRONMENT` unset it requires `APP_PASSWORD`, `DATABASE_URL` and a real `SESSION_SECRET`, or it refuses to start | Prevents an accidentally public deploy |
 | D-32 | **Dev and tests use SQLite**; production uses Supabase Postgres through the same SQLAlchemy models and Alembic migrations | Docker isn't running locally; JSON columns use JSONB on Postgres. SQLite drops time zones on datetimes (dev only) |
 | D-33 | **Agent loop is a manual streaming tool loop** (no SDK tool runner), strict tool schemas, `tool_choice` auto, append-only verbatim history in Postgres | Needed for SSE events (tool status, dashboard actions), the grounding check and the repair turn. Forced `tool_choice` is rejected while thinking is on |
@@ -57,10 +66,10 @@ The newest decisions are at the top. Each entry states the decision, why it was 
 | D-16 | **Absolute anchored normalization** (supersedes the proposal's percentile normalization) | A score must not change when hubs are added or removed |
 | D-17 | **Data:** official free government sources only — NOAA NWS / NCEI / NHC, FEMA (OpenFEMA, NRI), USGS | [data-sources.md](data-sources.md) |
 | D-18 | **Scheduled automatic alerts** when hub levels change (supersedes the proposal's in-app-only alerts) | risk-scoring §7 |
-| D-19 | **Online deployment** (supersedes the proposal's local-only demo) | D-20 |
+| D-19 | **Online deployment** (supersedes the proposal's local-only demo) | D-57 |
 
 ## Open items (handle during build)
-- Login rate limiting must use the client IP from the proxy header (`X-Forwarded-For` from Vercel/Railway), not the proxy's own IP.
+- Login rate limiting uses the first `X-Forwarded-For` hop, but behind Vercel that may be a Vercel address and the count is per function instance; see [security-review.md](security-review.md), limitation 1.
 - The email provider is **Resend** (proposed by Claude, not yet confirmed by the user).
 - Verify the judgment anchors at non-hub reference points (risk-scoring §2, L12).
 - `architecture-proposal.md` is historical; this log and risk-scoring.md override it.
@@ -69,6 +78,7 @@ The newest decisions are at the top. Each entry states the decision, why it was 
 - architecture-proposal §5: percentile normalization → **D-16**.
 - architecture-proposal: alerts in-app only → **D-18/D-22**.
 - architecture-proposal: local demo only → **D-19/D-20**.
+- D-20 (Railway API + always-on worker) → **D-57** (Vercel functions + cron-job.org + GitHub Actions).
 - Methodology draft: a single "extreme temperature" hazard → **D-24**.
 
 ## Assumptions (to revisit)

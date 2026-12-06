@@ -9,46 +9,79 @@ All scores and rankings are computed deterministically by our code. The LLM neve
 
 | Area | Where |
 |---|---|
+| Architecture as built | [docs/architecture.md](docs/architecture.md) |
+| Deployment, scheduled jobs, rollback | [docs/deployment.md](docs/deployment.md), first launch: [docs/launch-checklist.md](docs/launch-checklist.md) |
+| Security review | [docs/security-review.md](docs/security-review.md) |
+| Product tour (HeyGen avatar, subtitles, timings) | [docs/product-tour.md](docs/product-tour.md) |
 | Risk methodology v1 (normalization, weights, missing data, uncertainty, limitations) | [docs/risk-scoring.md](docs/risk-scoring.md) |
 | Decisions and assumptions | [docs/decisions.md](docs/decisions.md) |
 | Hubs | [docs/hubs.md](docs/hubs.md), [backend/data/hubs.csv](backend/data/hubs.csv) |
 | Agent contracts, grounding and evals | [docs/agent-reliability.md](docs/agent-reliability.md), [backend/evals/](backend/evals/) |
 | Data sources | [docs/data-sources.md](docs/data-sources.md) |
-| Planning conversation | [docs/conversation/conversation-log.md](docs/conversation/conversation-log.md) |
+| AI-assisted development session (planning to deployment) | [docs/conversation/conversation-log.md](docs/conversation/conversation-log.md) |
 | Research probes and the frozen data snapshot | [research/](research/) |
 
 ## Layout
 ```
-backend/   FastAPI · Python 3.12 · uv     (Railway)
+backend/   FastAPI · Python 3.12 · uv     (Vercel Python function)
 frontend/  Next.js · TypeScript · pnpm    (Vercel)
-docs/      design docs
-evals/     agent evaluation cases
+docs/      design, architecture, deployment and security docs
 research/  data probes used to design the methodology
+scripts/   conversation log and secret scan
+.github/   CI and the daily scheduled job
 ```
+Agent evaluation cases live in `backend/evals/`.
 
 ## Run locally
+Prerequisites: Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 22 with pnpm 10.
+
+```powershell
+cd backend; Copy-Item .env.example .env; uv run alembic upgrade head; uv run python -m app.seed
+```
+```powershell
+cd backend; uv run python -m app.history.weather ingest --since 1995-01-01
+```
 ```powershell
 cd backend; uv run uvicorn app.main:app --reload --port 8000
 ```
 ```powershell
+cd frontend; pnpm install; pnpm dev
+```
+Then open http://localhost:3000. The first command creates a local SQLite database (`backend/stormiq-dev.db`, used
+while `DATABASE_URL` is blank) and loads the 40 hubs and their hazard inputs. The second loads the daily weather
+history; it is optional (only the weather-history questions need it) and takes a while. Every key in `backend/.env`
+is optional locally: features whose key is missing stay off (for example, the chat needs `ANTHROPIC_API_KEY`).
+
+Optional, for live alerts: `cd backend; uv run python -m app.worker` polls NWS every 10 minutes and runs the daily
+refresh (`--poll` or `--daily` runs one of them once).
+
+## Tests and evaluations
+```powershell
 cd backend; uv run pytest -q
 ```
 ```powershell
-cd frontend; pnpm dev
+cd backend; uv run python -m evals.run
 ```
+`pytest` needs no keys (SQLite, scripted model). The eval suite runs 21 conversations (31 turns) through the real agent
+and is billed: keep `DATABASE_URL` on a non-production database. CI runs the tests, lint, type checks and a frontend
+build on every push.
 
-Copy `backend/.env.example` to `backend/.env`. Every key is optional locally: features whose key is missing stay off.
+## Deployment
+Free tiers only: two Vercel projects (the app, and the API as a Python function, both in Washington DC), Supabase
+Postgres in North Virginia, cron-job.org for the 10-minute alert poll and GitHub Actions for the daily job. See
+[docs/deployment.md](docs/deployment.md).
 
-## Accounts and keys (owner: project lead)
-Create these yourself and paste each value into `backend/.env` locally, or into the hosting dashboards. **Never paste keys into the chat.**
+## Services and keys
+Each key goes into `backend/.env` locally, or into the hosting settings in production ([docs/deployment.md](docs/deployment.md)).
+Keys are never committed; `scripts/secret_scan.py` checks the whole history.
 
 | Service | What to create | Env var(s) | Free tier notes |
 |---|---|---|---|
 | Anthropic Console | An API key, or `ant auth login` for local dev | `ANTHROPIC_API_KEY` | Pay-as-you-go; we cap daily tokens |
 | Azure AI Speech | A Speech resource (F0 free tier) | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | F0: 5 h STT + 0.5 M TTS characters per month |
-| Supabase | A project; copy the **Session pooler** connection string | `DATABASE_URL` | Free project pauses after a week of inactivity |
+| Supabase | A project; locally the **Session pooler** URL (5432), in production the **Transaction pooler** URL (6543) | `DATABASE_URL` | Free project pauses after a week of inactivity |
 | Resend (email alerts) | An API key, plus a sender: a verified domain, or the test sender (delivers only to your own address) | `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` | 3,000 emails per month |
-| Railway | An account linked to GitHub | — | Hosts the API and the alert scheduler |
-| Vercel | An account linked to GitHub | — | Hosts the frontend |
-| GitHub | A private repo | — | — |
+| Vercel | An account linked to GitHub | — | Hosts the app and the API (Hobby) |
+| cron-job.org | A free account | `CRON_SECRET` (in the request header) | Calls the alert poll every 10 minutes |
+| GitHub | The repository; Actions secrets for the daily job | `DATABASE_URL`, `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` | Actions minutes are free for public repositories |
 | (you choose) | The app password and a long random session secret | `APP_PASSWORD`, `SESSION_SECRET` | — |

@@ -2,7 +2,7 @@
 levels with hysteresis, and create notifications on level crossings.
 
 Run once:     uv run python -m app.operational.poller
-Run forever:  uv run python -m app.worker   (Railway worker service)
+Run forever:  uv run python -m app.worker   (scheduled in production: see app/worker.py)
 """
 from __future__ import annotations
 

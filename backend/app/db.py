@@ -8,7 +8,7 @@ from functools import lru_cache
 
 from sqlalchemy import JSON, create_engine
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import BACKEND_DIR, get_settings
@@ -28,13 +28,25 @@ def database_url() -> str:
     return f"sqlite:///{BACKEND_DIR / 'stormiq-dev.db'}"
 
 
-@lru_cache
-def get_engine() -> Engine:
-    url = database_url()
+TRANSACTION_POOLER_PORT = 6543  # Supabase's transaction-mode pooler (Supavisor), meant for serverless
+
+
+def engine_kwargs(url: str) -> dict:
+    """Connection settings per database. SQLite: one file shared across threads. Supabase transaction pooler
+    (serverless hosting): a server connection is lent per transaction, so psycopg must not prepare statements,
+    and each function instance keeps only a few short-lived client connections."""
     kwargs: dict = {"pool_pre_ping": True}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
-    return create_engine(url, **kwargs)
+    elif make_url(url).port == TRANSACTION_POOLER_PORT:
+        kwargs |= {"connect_args": {"prepare_threshold": None}, "pool_size": 2, "max_overflow": 3, "pool_recycle": 300}
+    return kwargs
+
+
+@lru_cache
+def get_engine() -> Engine:
+    url = database_url()
+    return create_engine(url, **engine_kwargs(url))
 
 
 @lru_cache

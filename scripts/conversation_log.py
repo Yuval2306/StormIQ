@@ -1,4 +1,4 @@
-"""Build a readable Markdown log of the planning conversation from a Claude Code
+"""Build a readable Markdown log of the development conversation from a Claude Code
 session export (the transcript.jsonl inside the zip from the session menu's Export).
 
 Keeps user messages and Claude's text replies; drops tool calls, tool output and
@@ -12,6 +12,8 @@ import re
 import sys
 import zipfile
 
+COMPACTED = "This session is being continued from a previous conversation that ran out of context."
+
 
 def clean(text: str) -> str:
     text = re.sub(r"<system-reminder>.*?</system-reminder>", "", text, flags=re.S)
@@ -19,6 +21,8 @@ def clean(text: str) -> str:
     text = re.sub(r"<command-[a-z-]+>.*?</command-[a-z-]+>", "", text, flags=re.S)
     text = re.sub(r"</?local-command-stdout>", "", text)
     text = re.sub(r"<pasted_content[^>]*>|</pasted_content[^>]*>", "", text)
+    text = re.sub(r"<artifact-view-context[^>]*>.*?</artifact-view-context>", "", text, flags=re.S)
+    text = re.sub(r"<artifact-content-authored-by-others/>", "", text)
     return text.strip()
 
 
@@ -36,7 +40,10 @@ def main(export_zip: str, out_path: str) -> None:
             if isinstance(c, list):
                 c = "\n".join(b.get("text", "") for b in c if b.get("type") == "text")
             txt = clean(c) if isinstance(c, str) else ""
-            if txt:
+            if COMPACTED in txt[:600]:  # Claude Code's own summary at a context compaction, not the user's words
+                rows.append(("Note", d["timestamp"], "_The context window filled up here. Claude Code summarized the "
+                                                     "conversation so far and the work continued from that summary._"))
+            elif txt:
                 rows.append(("User", d["timestamp"], txt))
         elif d.get("type") == "assistant":
             txt = "\n".join(b.get("text", "") for b in (msg.get("content") or []) if b.get("type") == "text").strip()
@@ -46,8 +53,9 @@ def main(export_zip: str, out_path: str) -> None:
                 else:
                     rows.append(("Claude", d["timestamp"], txt))
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("# StormIQ — Conversation Log\n\nReadable record of the planning conversation "
-                "(user messages and Claude's replies; tool calls and system context omitted).\n\n")
+        f.write("# StormIQ — Conversation Log\n\nReadable record of the AI-assisted development session, from planning "
+                "to deployment (user messages and Claude's replies; tool calls, tool output and system context "
+                "omitted).\n\n")
         for who, ts, txt in rows:
             f.write(f"---\n\n### {who} · {ts[:16].replace('T', ' ')} UTC\n\n{txt}\n\n")
     print(f"wrote {len(rows)} entries to {out_path}")

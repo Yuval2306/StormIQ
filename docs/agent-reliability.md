@@ -146,6 +146,9 @@ uv run python -m evals.run default_weights      # selected cases by id
 - **Output:** a PASS/FAIL line per turn, plus a JSONL report in `backend/evals/reports/` (git-ignored) with tools,
   inputs and answers. The exit code is 1 on any failure.
 - **Adding a case:** add an object to `cases.json`. No code change is needed.
+- **Latest run (2026-12-06, before deployment):** 21 conversations, 31 turns, all passing. It ran against a Postgres
+  copy of the production data made by the migration script, so it also checked the migrated database. To run it
+  against a copy rather than production, set `DATABASE_URL` in the environment; it overrides `backend/.env`.
 - **Not covered:**
   - Replayed alert fixtures (operational scenarios and prompt injection in alert text). These need recorded alert sets.
   - LLM-judged rubrics (for example "explains uncertainty well").
