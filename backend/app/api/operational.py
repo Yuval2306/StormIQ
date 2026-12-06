@@ -8,6 +8,7 @@ from sqlalchemy import select
 from app.auth import require_session
 from app.db import session_scope
 from app.models import HubAlert, Notification, NwsAlert, OperationalStatus
+from app.operational.freshness import operational_freshness
 from app.operational.scoring import hazard_of
 
 router = APIRouter(prefix="/api", tags=["operational"], dependencies=[Depends(require_session)])
@@ -28,7 +29,8 @@ def operational() -> dict:
                 "onset": a.onset.isoformat() if a.onset else None,
                 "ends": (a.ends or a.expires).isoformat() if (a.ends or a.expires) else None})
     updated = max((v["updated_at"] for v in status.values()), default=None)
-    return {"updated_at": updated, "hubs": {h: {**v, "alerts": alerts.get(h, [])} for h, v in status.items()}}
+    fresh = operational_freshness()
+    return {"updated_at": updated, "stale": fresh["stale"], "age_minutes": fresh["age_minutes"], "hubs": {h: {**v, "alerts": alerts.get(h, [])} for h, v in status.items()}}
 
 
 @router.get("/notifications")

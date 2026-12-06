@@ -155,3 +155,37 @@ def test_storm_tools_match_score_inputs():
     assert not err and r["pairs"][0]["shared_hurricane_force"] >= 1
     _, err, _ = run_tool("shared_storms", {"hub_ids": ["JAX"]})
     assert err
+
+
+def test_tools_follow_dashboard_weights():
+    from app.agent.tools import run_tool
+    from app.scoring.methodology import Hazard
+    base = {"lens": "strategic", "hazard": "COMPOSITE", "region": "any", "order": "highest", "top_n": 40}
+    default, _, _ = run_tool("rank_hubs", {**base, "weights_preset": "dashboard"})
+    assert default["weights_used"]["name"] == "default (selected on the dashboard)"
+    only_heat = ("default", {Hazard.HEAT: 1.0})
+    heat, _, _ = run_tool("rank_hubs", {**base, "weights_preset": "dashboard"}, only_heat)
+    assert heat["weights_used"]["pct"]["HEAT"] == 100.0 and heat["weights_used"]["name"].startswith("custom")
+    by_heat, _, _ = run_tool("rank_hubs", {**base, "hazard": "HEAT", "weights_preset": "default"})
+    assert [h["hub_id"] for h in heat["hubs"][:5]] == [h["hub_id"] for h in by_heat["hubs"][:5]]
+    named, _, _ = run_tool("rank_hubs", {**base, "weights_preset": "equal"}, only_heat)  # a named preset wins
+    assert named["weights_used"]["pct"]["HEAT"] == 20.0
+    # single-hub and comparison composites use the dashboard weights too
+    one, _, _ = run_tool("get_hub_risk", {"hub_id": "PHX", "lens": "strategic"}, only_heat)
+    assert one["strategic"]["composite"]["score"] == one["strategic"]["hazards"]["HEAT"]["score"]
+    cmp_, _, _ = run_tool("compare_hubs", {"hub_ids": ["PHX", "MIA"], "lens": "strategic"}, only_heat)
+    assert cmp_["composite_weights_used"]["pct"]["HEAT"] == 100.0
+    # the selection is bound per call only
+    after, _, _ = run_tool("rank_hubs", {**base, "weights_preset": "dashboard"})
+    assert after["weights_used"] == default["weights_used"]
+
+
+def test_tool_inputs_are_schema_validated():
+    from app.agent.tools import run_tool
+    r, err, _ = run_tool("rank_hubs", {"lens": "strategic", "hazard": "TORNADO", "weights_preset": "default",
+                                       "region": "any", "order": "highest", "top_n": 5})
+    assert err and r["error"] == "invalid input"
+    r, err, _ = run_tool("get_hub_risk", {"hub_id": "MIA", "lens": "strategic", "extra": 1})   # extra="forbid"
+    assert err and r["error"] == "invalid input"
+    r, err, _ = run_tool("get_hub_risk", {"hub_id": "XXX", "lens": "strategic"})               # semantic check
+    assert err and "unknown hub" in r["error"]

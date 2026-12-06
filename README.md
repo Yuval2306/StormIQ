@@ -12,7 +12,7 @@ All scores and rankings are computed deterministically by our code. The LLM neve
 | Risk methodology v1 (normalization, weights, missing data, uncertainty, limitations) | [docs/risk-scoring.md](docs/risk-scoring.md) |
 | Decisions and assumptions | [docs/decisions.md](docs/decisions.md) |
 | Hubs | [docs/hubs.md](docs/hubs.md), [backend/data/hubs.csv](backend/data/hubs.csv) |
-| Agent contracts, grounding and evals | [docs/agent-reliability.md](docs/agent-reliability.md), [evals/cases.yaml](evals/cases.yaml) |
+| Agent contracts, grounding and evals | [docs/agent-reliability.md](docs/agent-reliability.md), [backend/evals/](backend/evals/) |
 | Data sources | [docs/data-sources.md](docs/data-sources.md) |
 | Planning conversation | [docs/conversation/conversation-log.md](docs/conversation/conversation-log.md) |
 | Research probes and the frozen data snapshot | [research/](research/) |

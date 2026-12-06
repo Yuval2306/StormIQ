@@ -5,13 +5,15 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from sqlalchemy import select
 
 from app.agent.runner import REPAIR_PREFIX, run_turn
 from app.auth import require_session
 from app.db import session_scope
 from app.models import Conversation, Message
+from app.scoring.methodology import Hazard
+from app.services.strategic import normalize_weights
 
 router = APIRouter(prefix="/api", tags=["chat"], dependencies=[Depends(require_session)])
 
@@ -24,6 +26,20 @@ class ChatIn(BaseModel):
     units: Literal["imperial", "metric"] = "imperial"
     lens: Literal["strategic", "operational"] | None = None
     selected_hubs: list[str] = []
+    # the composite weights selected on the dashboard; the agent uses them unless the user names a preset
+    weights_preset: Literal["default", "equal", "asset_protection", "continuity"] = "default"
+    custom_weights: dict[Literal["HUR", "FLD", "WIN", "HEAT", "COLD"], float] | None = None
+
+    @field_validator("custom_weights")
+    @classmethod
+    def _valid_weights(cls, v: dict[str, float] | None) -> dict[str, float] | None:
+        if v is not None:
+            normalize_weights({Hazard(k): w for k, w in v.items()})  # raises ValueError → 422
+        return v
+
+    def weights(self) -> tuple[str, dict[Hazard, float] | None]:
+        custom = {Hazard(k): w for k, w in self.custom_weights.items()} if self.custom_weights else None
+        return self.weights_preset, custom
 
 
 @router.post("/chat")
@@ -33,7 +49,8 @@ def chat(body: ChatIn) -> StreamingResponse:
 
     def sse():
         for ev in run_turn(body.conversation_id, body.message.strip(), ui_language=body.ui_language,
-                           units=body.units, lens=body.lens, selected=body.selected_hubs):
+                           units=body.units, lens=body.lens, selected=body.selected_hubs,
+                           weights=body.weights()):
             yield f"event: {ev['type']}\ndata: {json.dumps(ev, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(sse(), media_type="text/event-stream",

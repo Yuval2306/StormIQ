@@ -27,3 +27,6 @@ data/cache/
 frontend/.env*.local
 *.log
 stormiq-dev.db
+
+# Eval run reports (regenerated)
+backend/evals/reports/

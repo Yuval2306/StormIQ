@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useStore } from "@/lib/store";
-import { dict, LEVEL_NAME } from "@/lib/i18n";
+import { BAND_NAME, dict, hazardName, LEVEL_NAME } from "@/lib/i18n";
 import { levelIndex, levelVar } from "@/lib/risk";
-import type { Level } from "@/lib/types";
+import type { Band, HazardOrAll, Level, Notification } from "@/lib/types";
 import { AgentOrb } from "@/components/chat/agent-orb";
 import { WeightsPanel } from "./weights-panel";
 
@@ -75,9 +75,7 @@ function AlertsPopover() {
               {notifications.slice(0, 12).map((n) => (
                 <li key={n.id} className={n.read ? "text-muted-foreground" : ""}>
                   <span className="font-medium">{name(n.hub_id)}</span>{" "}
-                  {n.from_level && n.to_level
-                    ? `${LEVEL_NAME[n.from_level as Level]?.[lang] ?? n.from_level} → ${LEVEL_NAME[n.to_level as Level]?.[lang] ?? n.to_level}`
-                    : n.kind}
+                  {describe(n, lang)}
                   <span className="text-muted-foreground">
                     {" · "}
                     {new Intl.DateTimeFormat(lang === "he" ? "he-IL" : "en-US", { dateStyle: "short", timeStyle: "short" }).format(new Date(n.created_at))}
@@ -91,6 +89,19 @@ function AlertsPopover() {
     </Popover>
   );
 }
+
+/** "Hurricane (long-term): Low → Moderate" for band changes; "Normal → High" for operational levels. */
+function describe(n: Notification, lang: "en" | "he"): string {
+  if (n.kind === "strategic_band") {
+    const d = (n.detail ?? {}) as { hazard?: string };
+    const hz = d.hazard && d.hazard in BAND_HAZARDS ? hazardName(d.hazard as HazardOrAll, lang) : (d.hazard ?? "");
+    const b = (x: string | null) => (x ? (BAND_NAME[x as Band]?.[lang] ?? x) : "–");
+    return `${hz} (${dict[lang].longTerm}): ${b(n.from_level)} → ${b(n.to_level)}`;
+  }
+  const l = (x: string | null) => (x ? (LEVEL_NAME[x as Level]?.[lang] ?? x) : "–");
+  return `${l(n.from_level)} → ${l(n.to_level)}`;
+}
+const BAND_HAZARDS = { COMPOSITE: 1, HUR: 1, FLD: 1, WIN: 1, HEAT: 1, COLD: 1 };
 
 export function Header() {
   const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns, busy } = useStore();

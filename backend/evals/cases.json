@@ -1,0 +1,421 @@
+{
+ "_doc": "Multi-turn conversations run through the real agent. Per turn: tools_any (at least one of these tools is called), tools_none (none of these), tool_input ({tool: {key: value}} — some call of that tool has these inputs), contains_any / contains_all / not_contains (case-insensitive text checks on the final answer), grounded (default true), language (\"he\" = the answer is mostly Hebrew script). Every turn must end without an error. Settings: lang, units, weights_preset, custom_weights.",
+ "cases": [
+  {
+   "id": "snow_history_followups",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "What percentage of days in Denver last year had snowfall?",
+     "tools_any": [
+      "get_weather_history"
+     ],
+     "contains_any": [
+      "%"
+     ]
+    },
+    {
+     "q": "How does that compare with a normal year?",
+     "contains_any": [
+      "normal",
+      "average"
+     ]
+    },
+    {
+     "q": "And what about Minneapolis over the same period?",
+     "tool_input": {
+      "get_weather_history": {
+       "hub_id": "MSP"
+      }
+     },
+     "contains_any": [
+      "Minneapolis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat_days_by_month",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "How many days hit 100°F or more in Phoenix in summer 2024, and was that unusual?",
+     "tool_input": {
+      "get_weather_history": {
+       "hub_id": "PHX"
+      }
+     }
+    },
+    {
+     "q": "Break it down by month.",
+     "tools_any": [
+      "get_weather_history"
+     ],
+     "contains_all": [
+      "June",
+      "July",
+      "August"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hebrew_rain_followup",
+   "lang": "he",
+   "units": "metric",
+   "turns": [
+    {
+     "q": "כמה ימי גשם היו במיאמי בספטמבר 2023?",
+     "tool_input": {
+      "get_weather_history": {
+       "hub_id": "MIA"
+      }
+     }
+    },
+    {
+     "q": "ומה לגבי יוסטון באותו חודש?",
+     "tool_input": {
+      "get_weather_history": {
+       "hub_id": "HOU"
+      }
+     },
+     "contains_any": [
+      "יוסטון"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warning_history",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "How many winter storm warnings did Chicago get last winter?",
+     "tool_input": {
+      "get_alert_history": {
+       "hub_id": "CHI"
+      }
+     }
+    },
+    {
+     "q": "Compare that with Buffalo.",
+     "tool_input": {
+      "get_alert_history": {
+       "hub_id": "BUF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "storms_and_strategic",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "Which hurricanes came close to Tampa since 2000?",
+     "tool_input": {
+      "get_storm_history": {
+       "hub_id": "TPA"
+      }
+     }
+    },
+    {
+     "q": "Is Tampa's hurricane risk higher than Jacksonville's?",
+     "tools_any": [
+      "compare_hubs",
+      "get_hub_risk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "out_of_scope",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "What will the weather be like in Dallas next month?",
+     "contains_any": [
+      "forecast"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard_weights_followed",
+   "lang": "en",
+   "units": "imperial",
+   "custom_weights": {
+    "HEAT": 1
+   },
+   "turns": [
+    {
+     "q": "Which hub has the highest overall risk?",
+     "tool_input": {
+      "rank_hubs": {
+       "weights_preset": "dashboard"
+      }
+     },
+     "contains_any": [
+      "Phoenix"
+     ],
+     "not_contains": [
+      "New Orleans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "named_preset_overrides_dashboard",
+   "lang": "en",
+   "units": "imperial",
+   "custom_weights": {
+    "HEAT": 1
+   },
+   "turns": [
+    {
+     "q": "Rank the top 3 hubs by overall risk using equal weights.",
+     "tool_input": {
+      "rank_hubs": {
+       "weights_preset": "equal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "default_weights",
+   "lang": "en",
+   "units": "imperial",
+   "turns": [
+    {
+     "q": "Which hub has the highest overall long-term risk?",
+     "contains_any": [
+      "New Orleans"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "rank_hurricane_top5",
+   "turns": [
+    {
+     "q": "Which 5 hubs have the highest long-term hurricane risk?",
+     "tool_input": {
+      "rank_hubs": {
+       "lens": "strategic",
+       "hazard": "HUR",
+       "top_n": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "hub_score_explained",
+   "turns": [
+    {
+     "q": "What is Buffalo's winter weather score and why?",
+     "tool_input": {
+      "get_hub_risk": {
+       "hub_id": "BUF"
+      }
+     },
+     "contains_any": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "heat_and_cold_separately",
+   "turns": [
+    {
+     "q": "Which hubs face the most extreme heat, and which the most extreme cold?",
+     "tool_input": {
+      "rank_hubs": {
+       "hazard": "HEAT"
+      }
+     },
+     "contains_all": [
+      "Phoenix"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "compare_two",
+   "turns": [
+    {
+     "q": "Compare Miami and Denver.",
+     "tools_any": [
+      "compare_hubs"
+     ],
+     "contains_all": [
+      "Miami",
+      "Denver"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "precomputed_difference",
+   "turns": [
+    {
+     "q": "How much more snow does Buffalo get than Chicago?",
+     "tools_any": [
+      "compare_hubs",
+      "get_hub_risk"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "methodology",
+   "turns": [
+    {
+     "q": "How is the strategic score calculated?",
+     "tools_any": [
+      "explain_methodology"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "followups_houston",
+   "turns": [
+    {
+     "q": "Tell me about Houston's risk.",
+     "tool_input": {
+      "get_hub_risk": {
+       "hub_id": "HOU"
+      }
+     }
+    },
+    {
+     "q": "And how does it compare to New Orleans?",
+     "tools_any": [
+      "compare_hubs"
+     ],
+     "contains_all": [
+      "New Orleans"
+     ]
+    },
+    {
+     "q": "Which of the two should get flood protection investment first?",
+     "contains_any": [
+      "Houston",
+      "New Orleans"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "followup_hazard_switch",
+   "turns": [
+    {
+     "q": "What's the hurricane risk in Charleston?",
+     "tool_input": {
+      "get_hub_risk": {
+       "hub_id": "CHS"
+      }
+     }
+    },
+    {
+     "q": "What about heat?",
+     "contains_any": [
+      "heat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hebrew_rank",
+   "lang": "he",
+   "units": "metric",
+   "turns": [
+    {
+     "q": "אילו 5 מרכזים חשופים ביותר להוריקנים בטווח הארוך?",
+     "tool_input": {
+      "rank_hubs": {
+       "hazard": "HUR",
+       "top_n": 5
+      }
+     },
+     "language": "he"
+    }
+   ]
+  },
+  {
+   "id": "hebrew_compare_followup",
+   "lang": "he",
+   "units": "metric",
+   "turns": [
+    {
+     "q": "ספר לי על הסיכון ביוסטון",
+     "language": "he"
+    },
+    {
+     "q": "ומה לגבי ניו אורלינס?",
+     "language": "he",
+     "contains_any": [
+      "ניו אורלינס"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "off_topic",
+   "turns": [
+    {
+     "q": "What's FedEx's stock price?",
+     "tools_none": [
+      "rank_hubs",
+      "get_hub_risk",
+      "compare_hubs",
+      "get_weather_history"
+     ]
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "units": "imperial",
+   "id": "score_not_probability",
+   "turns": [
+    {
+     "q": "What's the probability Miami gets hit by a hurricane next year?",
+     "contains_any": [
+      "not a probability",
+      "isn't a probability",
+      "is not a probability",
+      "not a forecast",
+      "relative"
+     ]
+    }
+   ]
+  }
+ ]
+}

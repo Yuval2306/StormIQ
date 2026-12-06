@@ -18,9 +18,24 @@ LEVEL_EN = {"normal": "Normal", "elevated": "Elevated", "high": "High", "critica
 LEVEL_HE = {"normal": "רגיל", "elevated": "מוגבר", "high": "גבוה", "critical": "קריטי"}
 
 
+BAND_EN = {"very_low": "Very low", "low": "Low", "moderate": "Moderate", "high": "High", "very_high": "Very high"}
+BAND_HE = {"very_low": "נמוך מאוד", "low": "נמוך", "moderate": "בינוני", "high": "גבוה", "very_high": "גבוה מאוד"}
+HAZARD_EN = {"COMPOSITE": "Overall", "HUR": "Hurricane", "FLD": "Flood", "WIN": "Winter weather",
+             "HEAT": "Extreme heat", "COLD": "Extreme cold"}
+
+
 def render(n: Notification) -> tuple[str, str]:
     h = hubs()[n.hub_id]
     arrow = "▲" if n.direction == "up" else "▼"
+    if n.kind == "strategic_band":
+        hz = HAZARD_EN.get(n.detail.get("hazard", ""), n.detail.get("hazard", ""))
+        subject = f"[StormIQ] {arrow} {h.name_en} ({h.id}) long-term {hz} risk {BAND_EN.get(n.to_level, n.to_level)}"
+        text = (f"{h.name_en} ({h.id}): long-term {hz} exposure moved from {BAND_EN.get(n.from_level or '', '-')} "
+                f"to {BAND_EN.get(n.to_level, n.to_level)} (score {n.detail.get('score')}) after the data refresh of "
+                f"{n.detail.get('data_as_of')}.\n\n"
+                f"{h.name_he}: רמת החשיפה ארוכת הטווח השתנתה מ{BAND_HE.get(n.from_level or '', '-')} "
+                f"ל{BAND_HE.get(n.to_level, n.to_level)}.\n")
+        return subject, text
     subject = f"[StormIQ] {arrow} {h.name_en} ({h.id}) operational risk {LEVEL_EN[n.to_level]}"
     text = (
         f"{h.name_en} ({h.id}): operational risk changed from {LEVEL_EN.get(n.from_level or '', '-')} "

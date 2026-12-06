@@ -312,10 +312,20 @@ export const useStore = create<State & Actions>()((set, get) => ({
       }
     };
 
-    const { conversationId, lang, units, lens, highlighted } = get();
+    const { conversationId, lang, units, lens, highlighted, preset, customWeights } = get();
     try {
       await streamChat(
-        { message: q, conversation_id: conversationId, ui_language: lang, units, lens, selected_hubs: highlighted },
+        {
+          message: q,
+          conversation_id: conversationId,
+          ui_language: lang,
+          units,
+          lens,
+          selected_hubs: highlighted,
+          // the agent ranks and scores with the weights the user is looking at
+          weights_preset: preset,
+          custom_weights: customWeights,
+        },
         onEvent,
         controller.signal,
       );

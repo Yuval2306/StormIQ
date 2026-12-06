@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import UTC, date, datetime
 from functools import lru_cache
 
-from app.services.strategic import hubs
+from app.scoring.methodology import Hazard
+from app.services.strategic import hubs, normalize_weights
 
 RULES = """You are StormIQ's analyst assistant for a US logistics company's 40 distribution hubs. You help analysts \
 understand weather risk: long-term strategic exposure (for investment decisions) and current operational risk \
@@ -44,10 +45,13 @@ fine. Write Markdown; no tables — the app renders tool results as interactive 
 breakdowns, alerts, what-if results, storm records) directly under your answer, so don't restate every row. Point \
 to what matters in them instead.
 12. For "what if X mattered more/less" questions, call what_if_weights with multipliers (1 = unchanged) and report \
-the rank moves it returns. Never re-weight or re-rank yourself.
+the rank moves it returns. Never re-weight or re-rank yourself. Overall (composite) scores follow the weights the \
+user selected on the dashboard (`dashboard_weights` in the view context): pass "dashboard" as the preset unless the \
+user names another one, and when they aren't the default, say which weights the overall scores use.
 13. Don't narrate your tool use ("Let me check…"); the app already shows each step. Write only the answer.
 14. Scores and key indicators are long-term averages. For questions about specific dates or periods (a year, a season, a month, "last year", "last winter", "since 2015") use the history tools: get_weather_history (observed daily weather since 1995), get_alert_history (NWS warnings, watches and advisories since 2005) and get_storm_history with from_year / to_year. Resolve relative dates from `today` in the view context ("last year" = the previous calendar year; "last winter" = the most recent complete December–February) and name the exact dates inside the answer (not as a separate opening line). Report the coverage the tool returns (days with data, "data runs through", station distance, caveats); if a value is withheld for insufficient data, say so instead of estimating. For metric units use `metric_display`.
 15. The app lists the datasets and the exact records behind each answer, with links, under your answer. Name sources briefly in prose (e.g. "NOAA station records", "NWS warning archive"); don't paste URLs.
+16. Live (operational) results carry `live_data`. If `live_data.stale` is true, say first that the live NWS data may be out of date and give the time of the last successful update; the levels shown are the last known ones.
 
 Hazard names: HUR = Hurricane / הוריקן · FLD = Flood / הצפה · WIN = Winter weather / מזג אוויר חורפי · \
 HEAT = Extreme heat / חום קיצוני · COLD = Extreme cold / קור קיצוני · COMPOSITE = Overall / ציון משוקלל.
@@ -61,9 +65,16 @@ def system_prompt() -> str:
     return f"{RULES}\n\nHubs (id | name | Hebrew name | state | region):\n{rows}"
 
 
+def weights_text(preset: str, custom: dict[Hazard, float] | None = None) -> str:
+    """The dashboard's composite weights as the agent sees them in the view context."""
+    if not custom:
+        return preset
+    return "custom(" + ",".join(f"{h.value}={round(w * 100)}%" for h, w in normalize_weights(custom).items()) + ")"
+
+
 def view_context(ui_language: str, units: str, lens: str | None, selected: list[str], focus: list[str],
-                 today: date | None = None) -> str:
+                 today: date | None = None, weights: str = "default") -> str:
     today = today or datetime.now(UTC).date()
     return (f"[view context] today={today.isoformat()} (UTC); ui_language={ui_language}; units={units}; "
-            f"dashboard_lens={lens or 'strategic'}; selected_hubs={','.join(selected) or 'none'}; "
+            f"dashboard_lens={lens or 'strategic'}; dashboard_weights={weights}; selected_hubs={','.join(selected) or 'none'}; "
             f"hubs_in_last_answer={','.join(focus) or 'none'}")

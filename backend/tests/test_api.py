@@ -86,3 +86,10 @@ def test_transcript_has_cards_and_hides_superseded(client, monkeypatch):
     assert [m["role"] for m in msgs] == ["user", "assistant"]
     assert msgs[1]["text"] == "Miami is 46.6 overall." and msgs[1]["cards"][0]["tool"] == "get_hub_risk"
     assert client.get("/api/conversations").json()["conversations"]
+
+
+def test_chat_validates_weights(client):
+    bad = client.post("/api/chat", json={"message": "hi", "custom_weights": {"HUR": -1}})
+    assert bad.status_code == 422
+    assert client.post("/api/chat", json={"message": "hi", "weights_preset": "nope"}).status_code == 422
+    assert client.post("/api/chat", json={"message": "hi", "custom_weights": {"TORNADO": 1}}).status_code == 422

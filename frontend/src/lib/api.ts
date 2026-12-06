@@ -1,4 +1,4 @@
-import type { Card, Evidence, Lang, Lens, Notification, Operational, Source, Strategic, UiAction, Units } from "./types";
+import type { Card, Evidence, Hazard, Lang, Lens, Notification, Operational, Preset, Source, Strategic, UiAction, Units } from "./types";
 
 export class Unauthorized extends Error {}
 
@@ -62,6 +62,8 @@ export interface ChatRequest {
   units: Units;
   lens: Lens;
   selected_hubs: string[];
+  weights_preset: Preset;
+  custom_weights: Record<Hazard, number> | null;
 }
 
 export async function streamChat(body: ChatRequest, onEvent: (e: ChatEvent) => void, signal?: AbortSignal) {

@@ -62,6 +62,7 @@ function Login() {
 export function App() {
   const auth = useStore((s) => s.auth);
   const loadError = useStore((s) => s.loadError);
+  const operational = useStore((s) => s.operational);
   const lang = useStore((s) => s.lang);
   const init = useStore((s) => s.init);
 
@@ -80,6 +81,18 @@ export function App() {
         <Header />
         {loadError && (
           <p className="mx-6 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2 text-sm">{dict[lang].loadError}</p>
+        )}
+        {operational?.stale && (
+          <p role="status" className="mx-6 rounded-xl border border-[var(--warn)]/40 bg-[var(--warn)]/10 px-4 py-2 text-sm">
+            {dict[lang].staleData(
+              operational.updated_at
+                ? new Date(operational.updated_at).toLocaleString(lang === "he" ? "he-IL" : "en-US", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })
+                : "–",
+            )}
+          </p>
         )}
         <ChatPanel />
       </aside>

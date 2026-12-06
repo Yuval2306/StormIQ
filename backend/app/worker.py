@@ -13,6 +13,7 @@ from datetime import UTC, date, datetime
 from app.history.weather import refresh as refresh_weather
 from app.notify import send_pending
 from app.operational.poller import poll_once
+from app.strategic_alerts import check_band_changes
 
 POLL_SECONDS = 600
 WEATHER_RETRY_SECONDS = 3600  # after a failed refresh (e.g. NCEI down), wait this long before trying again
@@ -22,6 +23,7 @@ log = logging.getLogger("stormiq.worker")
 def run_forever() -> None:
     weather_day: date | None = None
     weather_failed_at = -float("inf")
+    strategic_day: date | None = None
     while True:
         started = time.monotonic()
         try:
@@ -40,6 +42,13 @@ def run_forever() -> None:
             except Exception:  # retried hourly until it succeeds for the day; alert polling keeps running
                 weather_failed_at = time.monotonic()
                 log.exception("weather history refresh failed")
+        if strategic_day != today:
+            try:  # long-term band changes after a data refresh; a no-op when the inputs haven't changed
+                if check_band_changes():
+                    send_pending()
+                strategic_day = today
+            except Exception:
+                log.exception("strategic band check failed")
         time.sleep(max(5.0, POLL_SECONDS - (time.monotonic() - started)))
 
 

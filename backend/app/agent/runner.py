@@ -18,13 +18,14 @@ import anthropic
 from sqlalchemy import func, select, update
 
 from app.agent.grounding import allowed_numbers, ungrounded
-from app.agent.prompt import system_prompt, view_context
+from app.agent.prompt import system_prompt, view_context, weights_text
 from app.agent.sources import merge as merge_sources
 from app.agent.sources import sources_for
 from app.agent.tools import REGISTRY, run_tool, schemas
 from app.config import get_settings
 from app.db import session_scope
 from app.models import Conversation, Message, UsageDaily
+from app.scoring.methodology import Hazard
 
 log = logging.getLogger("stormiq.agent")
 MAX_MODEL_CALLS = 8
@@ -160,7 +161,8 @@ def _grounding_inputs(history: list[Message]) -> tuple[list[Any], list[str], lis
 
 
 def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = "en", units: str = "imperial",
-             lens: str | None = None, selected: list[str] | None = None) -> Iterator[dict]:
+             lens: str | None = None, selected: list[str] | None = None,
+             weights: tuple[str, dict[Hazard, float] | None] = ("default", None)) -> Iterator[dict]:
     try:
         client = _client()
     except AgentUnavailable as e:
@@ -181,7 +183,8 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
 
     tr = _Transcript(conversation_id)
     focus = next((m.meta.get("focus", []) for m in reversed(tr.items) if m.role == "assistant" and m.meta.get("focus")), [])
-    tr.add(("user", user_text, None), ("system", view_context(ui_language, units, lens, selected or [], focus), None))
+    tr.add(("user", user_text, None), ("system", view_context(ui_language, units, lens, selected or [], focus,
+                                                             weights=weights_text(*weights)), None))
 
     tools = schemas()
     sys_blocks = [{"type": "text", "text": system_prompt(), "cache_control": {"type": "ephemeral"}}]
@@ -261,7 +264,7 @@ def run_turn(conversation_id: str | None, user_text: str, *, ui_language: str = 
         for b in tool_uses:
             label = TOOL_STATUS.get(b.name, ("Working…", "עובד…"))
             yield {"type": "tool_status", "tool": b.name, "label": label[1] if ui_language == "he" else label[0]}
-            out, is_error, ui = run_tool(b.name, b.input)
+            out, is_error, ui = run_tool(b.name, b.input, weights)
             used_tools.add(b.name)
             if not is_error and isinstance(b.input, dict):
                 for key in ("hub_id", "hub_ids"):

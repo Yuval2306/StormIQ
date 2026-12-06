@@ -44,9 +44,16 @@ The SDK strips unsupported constraints and validates them client-side. So the de
 - A violation returns `tool_result` with `is_error: true` and a precise message such as "compare_hubs accepts 2–4 hubs; got 6". The model corrects itself on the next step.
 - Weights are passed either as a **preset enum** (`default | equal | asset_protection | continuity`) or as an explicit 5-number object that we validate and normalize.
 
-### Contract tests
-- Snapshot test of every tool's JSON Schema. A change without a `schema_version` bump fails CI.
-- Round-trip test: sample tool outputs validate against their Pydantic models, and the generated Zod schemas accept them.
+### As built (2026-12-06)
+- **Tool inputs:** every tool is declared with `strict: true` and has a Pydantic `_In` model with `extra="forbid"`.
+  `run_tool` validates each call. Invalid input returns `{"error": "invalid input", "details": [...]}` as an error
+  `tool_result`, and the model corrects itself. Semantic rules (unknown hub, 2–4 hubs, `top_n` 1–40, weight ranges)
+  return a precise `ToolInputError`. Tests: `test_tool_inputs_are_schema_validated` and the per-tool error tests in
+  `backend/tests/`.
+- **API inputs:** FastAPI Pydantic models. `/api/chat` forbids unknown fields and validates the weights
+  (`test_chat_validates_weights`).
+- **Not built (dropped for v1):** generated Zod or TypeScript types, Pydantic response models with `schema_version`,
+  and schema snapshot tests. Tool outputs are plain dicts built by our code, and the frontend types are written by hand.
 
 ---
 
@@ -117,31 +124,34 @@ All tools are read-only. Nothing the agent can call changes data, sends messages
 
 ---
 
-## 6. Evaluation set (runnable once the agent exists)
+## 6. Evaluation suite
 
-**Status: defined, not yet run.** The cases are in [`evals/cases.yaml`](../evals/cases.yaml).
+Runnable suite: [`backend/evals/`](../backend/evals/). Cases are in `cases.json`; the runner is `run.py`.
 
-Requirements before we can run it:
-- an Anthropic API credential (none is configured on this machine yet)
-- the agent implementation
-- the frozen fixtures
+```
+cd backend
+uv run python -m evals.run                      # all cases
+uv run python -m evals.run default_weights      # selected cases by id
+```
 
-### Fixtures
-- **Frozen strategic data:** the 40-hub probe snapshot from 2026-12-06, so the expected answers are reproducible.
-- **Recorded alert sets:** a "quiet day" set, a "Gulf hurricane week" set (from a real past event) and a "Midwest blizzard" set, replayed into the operational tables.
-- **Golden scores:** 3 hubs hand-verified end to end (Buffalo winter, Miami hurricane, Phoenix temperature).
-
-### Checks
-| Layer | Checks | Judge |
-|---|---|---|
-| Deterministic (pytest, always on) | Expected tool called with key args; dashboard action emitted; **number grounding**; language match (Hebrew-script ratio); expected hubs named and in order; no tools for out-of-scope; caveat mentioned when present | Code only |
-| DeepEval | Tool correctness; answer relevancy; G-Eval rubric "explains uncertainty correctly" | **Claude judge configured explicitly.** DeepEval's default judge is an OpenAI model. |
-
-- **Pass gate:** 100% on deterministic checks for the critical cases (grounding, scope, injection) and ≥ 90% overall.
-- **Cost:** about 26 cases × 2–4 model calls each at `low` effort, plus judge calls. This is an estimate to confirm on the first run.
-- Command (once built): `uv run pytest evals -m eval`.
-
----
+- **What it runs:** each case is a multi-turn conversation sent through the real agent (in-process, real model
+  calls, billed). Each case sets its own language, units and dashboard weights.
+- **Checks per turn, all deterministic:**
+  - expected tools called (`tools_any`) or not called (`tools_none`);
+  - key tool inputs (`tool_input`);
+  - required or forbidden text (`contains_any`, `contains_all`, `not_contains`);
+  - answer language (`language: he`);
+  - every number grounded;
+  - no error.
+- **Output:** a PASS/FAIL line per turn, plus a JSONL report in `backend/evals/reports/` (git-ignored) with tools,
+  inputs and answers. The exit code is 1 on any failure.
+- **Adding a case:** add an object to `cases.json`. No code change is needed.
+- **Not covered:**
+  - Replayed alert fixtures (operational scenarios and prompt injection in alert text). These need recorded alert sets.
+  - LLM-judged rubrics (for example "explains uncertainty well").
+  - The planning-phase design (`evals/cases.yaml`, never run, now removed) is superseded. Its fixture-free cases were ported.
+- **Unit tests:** `uv run pytest` runs the tests that don't call the model (scripted fake model). They run on every
+  change.
 
 ## 7. Safety & cost controls (needed because we deploy publicly)
 

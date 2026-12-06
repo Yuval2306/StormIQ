@@ -83,6 +83,9 @@ export interface OpAlert {
 
 export interface Operational {
   updated_at: string | null;
+  /** No successful NWS poll for over 30 minutes: levels shown are the last known ones. */
+  stale?: boolean;
+  age_minutes?: number | null;
   hubs: Record<string, { level: Level; score: number; updated_at: string; alert_ids: string[]; alerts: OpAlert[] }>;
 }
 
@@ -94,7 +97,7 @@ export interface Notification {
   from_level: string | null;
   to_level: string | null;
   direction: string | null;
-  detail: string | null;
+  detail: Record<string, unknown> | null;
   read: boolean;
 }
 
