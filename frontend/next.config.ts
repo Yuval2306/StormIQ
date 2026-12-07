@@ -25,7 +25,10 @@ const nextConfig: NextConfig = {
   // The browser only ever talks to this origin, so the session cookie stays first-party (D-30).
   // /api/chat streams through a route handler instead (see src/app/api/chat/route.ts).
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
   },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];

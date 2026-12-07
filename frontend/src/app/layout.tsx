@@ -9,9 +9,32 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 const sans = Barlow({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hebrew = IBM_Plex_Sans_Hebrew({ variable: "--font-hebrew", subsets: ["hebrew"], weight: ["400", "500", "600", "700"] });
 
+// Absolute base for the share card and canonical links (Vercel sets the production domain at build time).
+const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "stormiq-ai.vercel.app"}`;
+const TAGLINE = "AI-Powered Weather Risk Intelligence for Smarter Logistics Decisions";
+const DESCRIPTION =
+  "StormIQ ranks the long-term weather exposure of 40 US distribution hubs, tracks live NWS alerts for the next 72 hours, and explains every score through a bilingual AI agent.";
+
+// The share image and icons come from the file conventions in this folder
+// (opengraph-image.png, twitter-image.png, icon.png, apple-icon.png, favicon.ico).
 export const metadata: Metadata = {
-  title: "StormIQ",
-  description: "Weather risk intelligence for 40 distribution hubs",
+  metadataBase: new URL(SITE),
+  title: { default: `StormIQ | ${TAGLINE}`, template: "%s | StormIQ" },
+  description: DESCRIPTION,
+  applicationName: "StormIQ",
+  keywords: ["weather risk", "logistics", "supply chain", "distribution hubs", "NOAA", "NWS alerts", "AI agent"],
+  authors: [{ name: "Yuval Boker" }],
+  openGraph: {
+    type: "website",
+    siteName: "StormIQ",
+    title: `StormIQ | ${TAGLINE}`,
+    description: DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+    alternateLocale: ["he_IL"],
+  },
+  twitter: { card: "summary_large_image", title: `StormIQ | ${TAGLINE}`, description: DESCRIPTION },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

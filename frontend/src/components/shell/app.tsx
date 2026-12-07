@@ -1,64 +1,16 @@
 "use client";
 
 import { ProductTour } from "@/components/tour/product-tour";
-import { useEffect, useState } from "react";
-import { ClockAlertIcon, LockIcon } from "lucide-react";
+import { useEffect } from "react";
+import { ClockAlertIcon } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { api } from "@/lib/api";
 import { dict } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 import { ChatPanel } from "@/components/chat/chat-panel";
-import { AgentOrb } from "@/components/chat/agent-orb";
 import { StormMap } from "@/components/map/storm-map";
 import { MapBottomControls, MapTopControls } from "@/components/map/map-controls";
 import { Header } from "./header";
 import { HubSheet } from "./hub-sheet";
-
-function Login() {
-  const lang = useStore((s) => s.lang);
-  const init = useStore((s) => s.init);
-  const t = dict[lang];
-  const [pw, setPw] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-  return (
-    <div className="grid h-full place-items-center bg-background [background-image:var(--aura)] px-6">
-      <form
-        className="flex w-full max-w-sm flex-col items-center gap-6"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          try {
-            if (await api.login(pw)) void init();
-            else setErr(t.wrongPassword);
-          } catch {
-            setErr(t.tooMany);
-          }
-        }}
-      >
-        <AgentOrb size={72} />
-        <div className="text-center">
-          <h1 className="text-3xl font-semibold tracking-[-0.03em]">StormIQ</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{t.appTagline}</p>
-        </div>
-        <label className="w-full">
-          <span className="sr-only">{t.password}</span>
-          <input
-            type="password"
-            autoFocus
-            value={pw}
-            onChange={(e) => setPw(e.target.value)}
-            placeholder={t.password}
-            className="h-12 w-full rounded-2xl border bg-card px-4 text-[16px] outline-none focus:border-[var(--iris)]"
-          />
-        </label>
-        {err && <p className="-mt-3 text-sm text-destructive">{err}</p>}
-        <Button type="submit" size="lg" className="h-12 w-full rounded-2xl text-[15px]">
-          <LockIcon data-icon="inline-start" />
-          {t.signIn}
-        </Button>
-      </form>
-    </div>
-  );
-}
+import { Login } from "./login";
 
 export function App() {
   const auth = useStore((s) => s.auth);
@@ -73,7 +25,10 @@ export function App() {
     return () => clearInterval(id);
   }, [init]);
 
-  if (auth === "needed") return <Login />;
+  // The server already sends signed-out visitors to /login (src/proxy.ts). Until this page's own session
+  // check answers, nothing of the dashboard renders; a session that expires mid-visit shows the login here.
+  if (auth === "unknown") return <div className="h-full bg-background [background-image:var(--aura)]" aria-busy="true" />;
+  if (auth === "needed") return <Login onSignedIn={() => void init()} />;
 
   return (
     <div className="flex h-full flex-col bg-background [background-image:var(--aura)] lg:grid lg:grid-cols-2">

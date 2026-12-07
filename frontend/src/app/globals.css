@@ -136,7 +136,8 @@
   --cta-fg: #ffffff;
   --cta-border: transparent;
   --iris-fg: #ffffff;
-  --aura: none;
+  --aura: radial-gradient(110% 55% at 0% 0%, rgb(11 127 110 / 0.07), transparent 60%),
+    radial-gradient(80% 50% at 100% 100%, rgb(11 127 110 / 0.04), transparent 60%);
 }
 
 .dark {
@@ -185,7 +186,8 @@
   --cta-fg: #eceeee;
   --cta-border: rgb(255 255 255 / 0.1);
   --iris-fg: #0b0d0e;
-  --aura: radial-gradient(110% 55% at 0% 0%, rgb(79 216 190 / 0.06), transparent 60%);
+  --aura: radial-gradient(110% 55% at 0% 0%, rgb(79 216 190 / 0.07), transparent 60%),
+    radial-gradient(80% 50% at 100% 100%, rgb(79 216 190 / 0.035), transparent 60%);
 }
 
 @layer base {

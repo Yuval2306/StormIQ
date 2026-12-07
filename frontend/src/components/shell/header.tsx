@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 import { BAND_NAME, dict, hazardName, LEVEL_NAME } from "@/lib/i18n";
 import { levelIndex, levelVar } from "@/lib/risk";
 import type { Band, HazardOrAll, Level, Notification } from "@/lib/types";
-import { AgentOrb } from "@/components/chat/agent-orb";
+import { Logo } from "./logo";
 import { WeightsPanel } from "./weights-panel";
 
 function IconTip({ label, children }: { label: string; children: React.ReactElement }) {
@@ -108,17 +108,12 @@ const BAND_HAZARDS = { COMPOSITE: 1, HUR: 1, FLD: 1, WIN: 1, HEAT: 1, COLD: 1 };
 const PILL = "rounded-full font-medium text-muted-foreground hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground";
 
 export function Header() {
-  const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns, busy } = useStore();
+  const { lang, theme, units, setLang, setTheme, setUnits, newChat, turns } = useStore();
   const t = dict[lang];
   const startTour = useTour((s) => s.start);
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-5 sm:px-8">
-      <div className="flex items-center gap-2.5">
-        <AgentOrb size={26} active={busy} />
-        <span className="text-[17px] font-semibold tracking-[-0.025em]" dir="ltr">
-          StormIQ
-        </span>
-      </div>
+      <Logo className="h-7 sm:h-8" priority />
       <div className="flex items-center gap-2">
         <span className="relative inline-flex">
           <button onClick={startTour} className="tour-cta group">
