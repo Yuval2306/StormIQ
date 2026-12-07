@@ -2117,3 +2117,750 @@ Mid-task messages are stored as `queued_command` attachments. I'm updating the l
 
 Ten real mid-task messages from you were missing from the log, including the credentials, performance and HTTP 422 ones. I'm including mode-`prompt` messages only, and stripping subagent hand-backs:
 
+The log now has 34 user entries: 24 regular messages plus 10 sent mid-task. It contains no system text or personal data. Committing, pushing and watching the first CI run:
+
+Pushed. Watching the first CI run in the background while I clean up the local database copy:
+
+That notification is the old `pg_ctl` start command exiting now that I've stopped the local Postgres, as expected. Waiting for CI.
+
+Backend CI passed; the frontend job is still running. I'll get notified when it finishes.
+
+The frontend CI job failed. Reading its log:
+
+CI is green on both jobs. Saving a short note about launch-day status for future sessions:
+
+Everything I could do without you is done and pushed to `main`, and CI passes on both jobs.
+
+**Is the README ready?** Almost. It now covers prerequisites, a working setup from a fresh clone (I ran it from scratch: 40 hubs seed and the API answers), tests, evals, deployment and links to every doc. The one thing missing is the live app address. You'll add that tomorrow once Vercel gives you the URL (step 9 below).
+
+**Your two tour fixes**
+- **Next button:** the English row was 4 px wider than the card. The card is now 288 px and Next fits; Hebrew is unchanged.
+- **Pointing hand:** a white-gloved hand under Take a Tour rises in and double-taps the play button every few seconds. It's mirrored in Hebrew and stays still for users who turn animations off. It disappears for good once the tour has been opened. I reset the preview so you can see it.
+
+**Done tonight**
+- **Deployment code:**
+  - The API now runs as a Vercel function in Washington DC.
+  - A password-protected poll endpoint for cron-job.org runs the 10-minute alert check.
+  - A daily GitHub Actions job refreshes weather data and checks long-term risk changes. It stays off until you turn it on.
+  - A CI workflow checks every push.
+- **Database move:** a script that copies the database while only reading the current one. I rehearsed it from production into a local Postgres: all 13 tables matched, including 585,384 weather rows, in about 4 minutes. A second script builds your Vercel and GitHub settings from `backend/.env`.
+- **Tests:** 260 backend tests pass. The eval suite passed 31 of 31 turns, run against the copied data, not production.
+- **Security:**
+  - No secrets anywhere in the git history.
+  - No known vulnerabilities in the Python or JavaScript dependencies.
+  - The new database will block Supabase's public data access.
+  - The public API docs are off in production, and the app sends standard browser security headers.
+- **Docs:** [architecture.md](docs/architecture.md), [deployment.md](docs/deployment.md), [security-review.md](docs/security-review.md), [launch-checklist.md](docs/launch-checklist.md), the decision log (Railway is replaced) and the conversation log.
+
+**Things to know**
+- **Never tested for real:** the Vercel build itself, copying into a real Supabase project (only into a local Postgres), cron-job.org, and the login rate limit behind Vercel. [deployment.md](docs/deployment.md) has a troubleshooting table for the likely failures.
+- **Login lockout risk:** behind Vercel, all visitors may share one lockout counter, so 5 wrong passwords from anyone would lock everyone out for 5 minutes. Don't test it during the demo.
+- **Your current database was only ever read**, in read-only transactions. Its tables have Supabase's public access protection off, which is why step 10 pauses it after the move.
+- **Docker:** I started Docker Desktop, but it never finished starting, so I used a pip-installed Postgres in a scratch folder. That copy is stopped and deleted.
+
+**Tomorrow's checklist (about 75 minutes)**
+
+0. Stop the local preview servers.
+1. **Supabase:** create a new project in East US (North Virginia). Copy its Transaction pooler URL (port 6543) and put your database password into it.
+2. **Copy the database:** run `cd backend; uv run python scripts/migrate_db.py` and paste the URL when asked. It must end with **All tables match.** If it fails, run it again. If it still fails, carry on with the current database (the chat is just slower).
+3. **Settings files:** run `cd backend; uv run python scripts/deploy_env.py` and paste the same URL. It writes `backend/.env.vercel` and `backend/.env.github`.
+4. **Vercel, the API:** import the repo, project name `stormiq-api`, Root Directory `backend`. Paste the contents of `.env.vercel` into Environment Variables, then deploy. Check that `/health` answers ok.
+5. **Vercel, the app:** import the repo again, name `stormiq`, Root Directory `frontend`. Set `BACKEND_URL` to the API's address from step 4, then deploy.
+6. **Smoke test:** log in, use the map, chat in English and Hebrew, try voice, change weights, play the tour.
+7. **cron-job.org:** create a job that POSTs to `https://<api>/api/internal/poll` every 10 minutes with the header `Authorization: Bearer <CRON_SECRET>`. The secret is in `.env.vercel`. Run a test; expect a 200.
+8. **GitHub:** run `gh secret set -f backend/.env.github`, then `gh variable set JOBS_ENABLED --body true`, then `gh workflow run daily-jobs.yml`.
+9. **Go public:** add the live URL to the top of the README, then run `python scripts/secret_scan.py`. If it says **No secrets found.**, run `gh repo edit Yuval2306/StormIQ --visibility public --accept-visibility-change-consequences`.
+10. **Old database:** pause the Singapore project once step 6 has passed.
+
+The full checklist with every click is in [docs/launch-checklist.md](docs/launch-checklist.md).
+
+---
+
+### User · 2026-12-06 19:34 UTC
+
+Just to confirm, all I need to do now is log into Vercel, Supabase and cron-job.org, and you can handle the rest of the deployment? Is anything else required from me?
+
+---
+
+### Claude · 2026-12-06 19:34 UTC
+
+Not quite. Logging in covers most of it, but a few steps need your hands, because I don't type passwords, API keys or secret tokens into websites. Your hands-on part is about 15 minutes spread across the session. I can drive the rest in your Chrome, so log in to the three sites there.
+
+**What only you can do**
+
+1. **Supabase:**
+   - Create the new project. You choose the database password, so I never see it.
+   - Paste its connection URL at two hidden prompts in your terminal: the migration script and the settings script. I start both scripts and read their results.
+2. **Vercel:**
+   - Approve the Vercel GitHub app's access to the private repo.
+   - Paste the contents of `backend/.env.vercel` (your API keys) into the API project's environment variables.
+3. **cron-job.org:**
+   - Create the free account.
+   - Paste the `Authorization: Bearer …` header value (the secret is in `.env.vercel`).
+4. **Smoke test login:** type the app password once in the browser, then I continue the checks from there.
+5. **Go-aheads I need from you in the chat:**
+   - uploading the GitHub secrets with `gh secret set -f backend/.env.github` (the CLI reads the file, so I never see the values);
+   - making the repo public;
+   - pausing the old Singapore database.
+
+**What I handle**
+
+- Creating both Vercel projects with the right root folders and region, setting `BACKEND_URL`, deploying, and fixing build errors from the logs.
+- Running the migration and checking that every table matches.
+- Setting up the cron job's address and schedule, and the test run.
+- Turning on the daily GitHub job and watching its first run.
+- Checking the map, chat, voice, weights and tour after you've logged in.
+- Adding the live URL to the README and running the final secret scan.
+
+None of this involves a purchase. All four services stay on their free plans.
+
+---
+
+### User · 2026-12-06 20:55 UTC
+
+I'm back. Let's deploy StormIQ now. Guide me through connecting to Supabase, Vercel and cron-job.org, and handle everything else through Chrome and the terminal.
+
+Keep it quick and simple. Free plans only, no additional features or unnecessary optimizations. Let's get the platform live.
+
+---
+
+### Claude · 2026-12-06 20:55 UTC
+
+You're already signed in to Supabase. Your org has 4 projects, and the free plan allows only 2 active at once, so I'm checking their status first.
+
+Only StormIQ is active, so there's room for a second free project. Opening the New project form:
+
+The form in Chrome is filled in: project `stormiq-us`, region East US (North Virginia), free plan. Two things for you in that tab:
+
+1. **Database password:** click **Generate a password**, then copy it into your password manager. You'll need it in the next step. Generated passwords use only letters and digits, so they work in the connection URL as they are.
+2. Click **Create new project**.
+
+The Data API settings can stay at their defaults: the migration turns on row-level security for every table.
+
+Tell me when you've clicked Create. I'll wait for the project to finish setting up (about 2 minutes) and then start the copy in your Terminal panel.
+
+---
+
+### User · 2026-12-06 20:57 UTC
+
+Done
+
+---
+
+### Claude · 2026-12-06 20:57 UTC
+
+The project is up and healthy in us-east-1. Getting its transaction-pooler connection string, which contains no password:
+
+Supabase signed you out in Chrome ("Session expired"). Please click **Sign in again** in that tab and log in. Tell me when you're back and I'll read the connection string from the Connect panel.
+
+---
+
+### User · 2026-12-06 20:59 UTC
+
+GO
+
+---
+
+### Note · 2026-12-06 21:00 UTC
+
+_The context window filled up here. Claude Code summarized the conversation so far and the work continued from that summary._
+
+---
+
+### Claude · 2026-12-06 21:01 UTC
+
+The migration script has a syntax error; looking at it now.
+
+Fixed one broken line in the migration script; checking the rest of the file before running it.
+
+The migration script is now waiting for the database address in the [DB migration](#terminal/c2) terminal tab.
+
+I had to fix one broken line in `backend/scripts/migrate_db.py` first. It's a one-line change that I'll commit with the deploy updates. I also stopped the local preview servers so nothing writes to the old database during the copy.
+
+**Your step:**
+1. In Chrome, the Supabase "Connect to your project" panel shows a **Connection string** (host `aws-2-us-east-1.pooler.supabase.com`, port 6543). Click the copy icon next to it.
+   - If it shows `[YOUR-PASSWORD]` instead of your real password, paste it into Notepad first and put your database password in its place.
+2. Click into the [DB migration](#terminal/c2) tab, paste with right-click or Ctrl+V, and press Enter. The text stays hidden while you paste.
+
+The copy takes about 5 minutes and should finish with **All tables match.** Send "done" when you've pasted it and I'll keep watching the output.
+
+---
+
+### User · 2026-12-06 21:09 UTC
+
+The migration seems stuck at "copied conversations". Please check whether it's still progressing or if there's a connection issue. Don't restart it unless necessary.
+
+---
+
+### Claude · 2026-12-06 21:11 UTC
+
+The migration isn't stuck, so I left it running. It's copying `daily_obs`, the large weather table with about 585,000 rows. The script prints a line only after a whole table is done, which is why the screen hasn't changed since "copied conversations".
+
+- **Still running:** the migration process is alive and connected to both databases.
+- **Moving forward:** I checked the old Singapore database read-only three times over about 40 seconds. A new 50,000-row batch of `daily_obs` started each minute or so, and the stations it's working on keep moving through the list.
+- **No connection problem:** there are no retry or "connection dropped" messages.
+
+At roughly one batch per minute, `daily_obs` needs about 10–12 minutes, then the smaller tables and the check. It's slower than the rehearsal because the data travels from Singapore to the US. I'll get a notification when it finishes and will read the result in the [DB migration](#terminal/c2) tab.
+
+**Your database password has been exposed.** The connection URL was pasted at the normal PowerShell prompt as well as the hidden one, so the password is now:
+- visible in the terminal tab's scrollback;
+- saved in your PowerShell history file;
+- in this conversation.
+
+Once the migration prints **All tables match.**, please reset the password: Supabase → stormiq-us → Database settings → Reset database password. The reset won't affect the copied data. We'll use the new password in the next step, generating the production settings, so the exposed one is never used in production.
+
+Don't touch the [DB migration](#terminal/c2) tab until it finishes.
+
+---
+
+### User · 2026-12-06 21:12 UTC
+
+While the database migration is running, let's connect to Vercel and cron-job.org and prepare everything in parallel to save time. Don't interrupt the migration.
+
+---
+
+### Claude · 2026-12-06 21:13 UTC
+
+Vercel is signed in and can see the StormIQ repo. I'm opening the import form for the API project now; nothing deploys until I click Deploy.
+
+I've opened both sites in Chrome. Two things need you, and the migration is still running.
+
+**1. Vercel (tab "New Project – Vercel")**
+- You're signed in and Vercel can see the StormIQ repo.
+- When I opened the import form, Vercel showed a "Secure Your Account with 2FA" prompt. That's your account security choice, so I didn't click it.
+  - **Set Up Authenticator App:** do it now (about 2 minutes).
+  - **Remind Me in 1 Day:** skip it for now.
+- Either way, the import form for StormIQ opens next. Leave it there; I'll fill in the settings.
+
+**2. cron-job.org (tab "cron-job.org Console")**
+- Sign in, or use "Sign up" to create a free account. You'll need to confirm your email, so it's best done now while we wait.
+- Stop once you see the dashboard; I'll create the job.
+
+While you do that, I'll keep watching the migration. Once it finishes:
+1. You reset the database password in Supabase.
+2. I run the settings script and you paste the new URL.
+3. I fill in the Vercel form and deploy.
+
+Send "done" when both are ready.
+
+The migration finished. All 13 tables match the old database, including all 585,384 weather rows, so the US database is ready.
+
+**Your next steps:**
+1. Close the [DB migration](#terminal/c2) tab with its ✕. Your database password is still visible in it, and I can't close a tab you've typed in.
+2. Reset the database password: in the Supabase tab, go to **Project Settings → Database → Reset database password** and click **Generate a password**.
+   - Save the new password in your password manager.
+   - Build the new URL as `postgresql://postgres.imkafftiimupcrakdnki:<new password>@aws-2-us-east-1.pooler.supabase.com:6543/postgres`. Keep it in your clipboard or Notepad and don't paste it anywhere else.
+3. Finish the Vercel 2FA prompt and the cron-job.org sign-in, if you haven't yet.
+
+Send "done" when the password is reset. I'll then open a new terminal tab with the settings script waiting at a hidden prompt for that URL.
+
+---
+
+### User · 2026-12-06 21:18 UTC
+
+I'm signed in to both Vercel and cron-job.org. Let's continue with the deployment.
+
+Please use a clean, professional free domain, preferably stormiq.vercel.app if available. Avoid random numbers or unnecessary suffixes.
+stormiq.vercel.app
+Guide me through the remaining steps, one at a time.
+
+---
+
+### Claude · 2026-12-06 21:19 UTC
+
+**stormiq.vercel.app isn't available.** It belongs to another Vercel account, which has disabled it. Vercel won't give that name to a new project, so we can't use it.
+
+The closest clean options I checked are all free. Vercel only confirms a name when we create the project.
+- **stormiq-app.vercel.app** (my recommendation)
+- stormiqapp.vercel.app
+- getstormiq.vercel.app
+
+The API would be **stormiq-api.vercel.app**. Visitors never see that address; it's only used internally.
+
+**Step 1 of 6: production settings**
+
+The settings script is waiting in the [Production settings](#terminal/c3) tab.
+
+1. If you haven't reset the database password yet, do it first in the Supabase tab: **Project Settings → Database → Reset database password** → **Generate a password**. Save the new password.
+2. Build the URL with the new password:
+   `postgresql://postgres.imkafftiimupcrakdnki:<new password>@aws-2-us-east-1.pooler.supabase.com:6543/postgres`
+3. Click into the [Production settings](#terminal/c3) tab, paste the URL, and press Enter.
+   - Paste only there. If you paste it at a normal prompt, the password shows on screen and ends up in your PowerShell history; that's how the last one was exposed.
+   - Don't press Enter on an empty line. That would keep the old Singapore database.
+4. The script writes two settings files, which are kept out of git. Send "done" when it finishes.
+
+Which address should the app use?
+
+---
+
+### User · 2026-12-06 21:20 UTC
+
+Let's go with stormiq-ai.vercel.app if available. Please continue with the deployment.
+
+---
+
+### Claude · 2026-12-06 21:20 UTC
+
+The settings script is still waiting for your database URL. Meanwhile, I'm filling in the Vercel import form for the API.
+
+Still loading; taking another look.
+
+Vercel found both the backend (FastAPI) and the frontend (Next.js). Following our plan of two separate projects, I'm importing the backend on its own first.
+
+Setting the project name to stormiq-api (root `backend`, FastAPI preset are already right).
+
+The API project form in Vercel is filled in: name **stormiq-api**, root folder `backend`, FastAPI preset, with the Environment Variables section open. It's waiting for its settings, and those come from the script in step 1. For the app, I'll name the second Vercel project **stormiq-ai**, which gives it stormiq-ai.vercel.app; that name looked free when I checked.
+
+**Step 1 of 6 (waiting for you): production settings**
+
+The script in the [Production settings](#terminal/c3) tab is still waiting for the database URL.
+
+1. If you haven't reset the database password yet, do it now in the Supabase tab: **Project Settings → Database → Reset database password**.
+2. Click into the [Production settings](#terminal/c3) tab, paste `postgresql://postgres.imkafftiimupcrakdnki:<new password>@aws-2-us-east-1.pooler.supabase.com:6543/postgres`, and press Enter.
+   - Paste it only there.
+   - Don't press Enter on an empty line; that would keep the old Singapore database.
+
+**Step 2 of 6 (right after): load the settings into Vercel**
+
+1. In the Vercel tab, click **Import .env**, just below the Environment Variables fields.
+2. Pick the file `C:\Users\HP\Desktop\StormIQ\backend\.env.vercel`. If the file dialog hides files starting with a dot, type the full path into the file name box.
+3. All the settings fill in at once. Don't click Deploy.
+
+Send "done" when both are finished, and I'll deploy the API.
+
+---
+
+### User · 2026-12-06 21:22 UTC
+
+Done
+
+---
+
+### Claude · 2026-12-06 21:23 UTC
+
+The settings files were written and the database connection works: the new US database answers with 40 hubs and 585,384 weather rows.
+
+**The password wasn't changed.** The database URL in the settings still uses the password that was exposed in the terminal. It also sits in your PowerShell history and in this conversation. If we deploy with it, the exposed password goes live in Vercel and in the GitHub job. Changing it later means updating both places and deploying the API again.
+
+Changing it now takes about 2 minutes:
+1. In the Supabase tab, go to **Project Settings → Database → Reset database password** → **Generate a password**, and save it.
+2. I rerun the settings script and you paste the new URL.
+3. I reload the Vercel form and you click **Import .env** again. The form isn't saved yet, so nothing is lost.
+
+Should we reset the password before deploying (my recommendation) or deploy now and change it later?
+
+---
+
+### User · 2026-12-06 21:24 UTC
+
+Deploy now
+
+---
+
+### Claude · 2026-12-06 21:25 UTC
+
+I clicked **Deploy**, and Vercel asked to verify your identity before it starts. That has to be you, since the code goes to your email.
+
+**Step 3 of 6: verify and deploy the API**
+1. In the Vercel tab, click **Send Code** and enter the 6-digit code from your email.
+2. If the deployment doesn't start by itself after that, click **Deploy** once more.
+
+Send "done" when the build is running, and I'll watch it and test the API.
+
+---
+
+### User · 2026-12-06 21:25 UTC
+
+done
+
+---
+
+### Claude · 2026-12-06 21:25 UTC
+
+Build is running (installing dependencies). Waiting for it.
+
+Deployed. Testing the API's production address.
+
+Adding the one non-secret setting, `BACKEND_URL`, then deploying.
+
+The app is building (Next.js takes 1–2 minutes). Meanwhile, I'm opening the cron-job.org job form.
+
+The cron job form is filled in except the secret header value, which you'll enter. The app build is almost done ("Deploying outputs"); waiting for it.
+
+Both parts of StormIQ are deployed:
+- **App:** https://stormiq-ai.vercel.app shows the login page. It also passes calls through to the API, which answers with its "Login required" message, so the connection between the two works.
+- **API:** https://stormiq-api.vercel.app answers its health check.
+
+**Step 5 of 6: the 10-minute alert poll**
+
+In the cron-job.org tab I've filled in:
+- the title;
+- the URL `https://stormiq-api.vercel.app/api/internal/poll`;
+- every 10 minutes;
+- method POST;
+- a 30-second timeout;
+- the header name `Authorization`.
+
+Only the header value is left. It's already on your clipboard: I copied `Bearer <CRON_SECRET>` straight from the settings file without displaying it.
+
+1. In the cron-job.org tab (**מתקדם** / Advanced section), click the **ערך** (Value) field next to `Authorization` and press **Ctrl+V**.
+2. Click **ריצת מבחן** (Test run) at the bottom. You should see HTTP **200**.
+3. Click **ליצור** (Create) to save the job.
+
+The poll hasn't run yet, so the "stale data" banner in the app is expected until this job runs.
+
+Send "done" with the test-run status code.
+
+---
+
+### User · 2026-12-06 21:30 UTC
+
+Please copy the Authorization header value to my clipboard again. I accidentally copied something else.
+
+---
+
+### Claude · 2026-12-06 21:30 UTC
+
+The Authorization header value is back on your clipboard. It starts with `Bearer ` and is followed by the secret.
+
+1. In the cron-job.org tab, click the **ערך** (Value) field next to `Authorization` and press **Ctrl+V**.
+2. Click **ריצת מבחן** (Test run). You should see HTTP **200**.
+3. Click **ליצור** (Create) to save the job.
+
+Send "done" with the test-run status code.
+
+---
+
+### User · 2026-12-06 21:32 UTC
+
+The page is back, but the entire cron job form is empty. Please check whether the previous job was saved before configuring it again. Also check why I received multiple emails.
+
+---
+
+### Claude · 2026-12-06 21:32 UTC
+
+No job was saved. Now checking whether a test run reached the API and sent alert emails.
+
+The earlier test run worked; the job just wasn't saved. Re-filling the form now.
+
+Now in English. Filling in title, URL and 10-minute schedule.
+
+The previous job wasn't saved: cron-job.org has no jobs. I've filled the form in again, now in English:
+- title "StormIQ alert poll";
+- the poll URL;
+- every 10 minutes;
+- method POST;
+- 30-second timeout;
+- header name `Authorization`;
+- an email to you if a run fails.
+
+**The emails came from StormIQ's own alerts.** Your earlier test run reached the API and ran a real poll at 23:30. The last poll had been at 16:22, so the new poll found that five hubs' alert levels had gone up. It created five notifications and emailed each one:
+- **BNA:** elevated → high
+- **BOS:** normal → elevated
+- **EWR:** normal → elevated
+- **OKC:** normal → elevated
+- **PHL:** normal → elevated
+
+So the test worked, including the header and the alert emails. Later polls only email when a hub's level changes again.
+
+**Your step:** the header value is on your clipboard again.
+1. In the cron-job.org tab (Advanced), click the **Value** field next to `Authorization` and press **Ctrl+V**.
+2. Click **CREATE**. You can skip Test run, since the earlier run already proved it works.
+
+Send "done" once it's saved. I'll check the job list and watch for its first run.
+
+---
+
+### User · 2026-12-06 21:34 UTC
+
+done
+
+---
+
+### Claude · 2026-12-06 21:35 UTC
+
+The cron job is saved. "StormIQ alert poll" is listed and its first scheduled run is at 23:40. I'll check that run's result after 23:41.
+
+**Step 6 of 6: smoke test**
+
+Open **https://stormiq-ai.vercel.app** in a private (incognito) window and log in with the app password. Type it carefully: 5 wrong tries lock the login for 5 minutes. Then check:
+1. The map shows 40 hubs. Switch between Long-term exposure and Next 72 hours, then click a hub.
+2. Ask in English: "Which hubs are most exposed to hurricanes?" The answer should stream in with a card and sources.
+3. Switch to Hebrew and ask a follow-up. Try voice input and read-aloud.
+4. Change a weights preset; the ranking should change.
+5. Start Take a Tour. The pointing hand should disappear after the first tour.
+
+Send "done" with anything that looked wrong. Meanwhile I'll confirm the first cron run.
+
+The 10-minute alert poll is running on schedule. Its latest run at 08:40 succeeded in 7.8 seconds, the next is at 08:50, and the database confirms it fetched fresh NWS alerts.
+
+Overnight the polls created 12 more alert notifications as hub levels changed, 17 in total so far. Each was emailed, so expect those in your inbox.
+
+Still left before the 14:00 deadline:
+1. **Smoke test:** I'm waiting for you to log in at https://stormiq-ai.vercel.app and run the checks from my last message.
+2. **Daily job on GitHub:** this uploads 4 secrets from `backend/.env.github` with `gh secret set`, turns on the schedule, and starts one run that I watch.
+3. **README:** add the live URL to the README, run the secret scan, and make the repo public once you approve.
+4. **Clean-up:** pause the old Singapore database, and change the exposed database password. Changing it means updating it in Vercel and GitHub.
+
+Should I go ahead with the GitHub daily job (upload the 4 secrets and start a run) while you do the smoke test?
+
+---
+
+### User · 2026-12-07 06:56 UTC
+
+Prepare the final submission documents according to the original Weather Risk Intelligence Agent assignment and the HR email.
+PDF — strict maximum of ONE page, in English.
+Create a polished, professional and readable one-page PDF titled "StormIQ — Weather Risk Intelligence Agent", with my name, Yuval Boker.
+Include the following concisely:
+
+* Project overview and the business problem.
+* A compact system architecture diagram showing how the frontend, FastAPI backend, AI agent, deterministic risk engine, database and external APIs communicate.
+* AI agent implementation: Anthropic API, implemented tools, tool calling, JSON Schema enforcement and conversational context.
+* Technology stack and external services, including Next.js, TypeScript, Python, FastAPI, Supabase/PostgreSQL, NOAA, NWS, Azure, Resend, Vercel, cron-job.org and GitHub Actions.
+* Repository structure and justification for the database choice.
+* Risk scoring methodology, assumptions, uncertainty and scope.
+* Key features: interactive map, 40 US hubs, historical weather data, configurable risk weights, bilingual chat, voice, automated alerts and interactive guided tour.
+* Testing and evaluation results, accurately distinguishing test cases from conversation turns.
+* One compact screenshot of the Baltimore production email notification as evidence of the working alert system.
+* Live application and GitHub links.
+
+Prioritize the mandatory architecture requirements over optional details. Keep the PDF readable and do not exceed one page.
+README
+Include both attached real production email screenshots:
+
+* Baltimore: Normal → Elevated, score 40.0.
+* Louisville: Elevated → Normal, score 8.0.
+
+Explain the automated alerts and the current Resend recipient limitation. Remove any personal information from the screenshots.
+Final verification
+Review the original assignment requirements individually and verify that every mandatory requirement and deliverable is covered. Report any missing items or unverified production functionality.
+Investigate yesterday's AI usage limit using logs and configuration first. I have approximately $5 of Anthropic credits remaining, so avoid unnecessary API calls and do not rerun the full live evaluation suite.
+Ensure the full AI session is available for submission without exposing credentials.
+Save the PDF locally and show it to me for review. Do not commit, push, publish or upload it anywhere before my explicit approval.
+No new features, unnecessary refactoring or additional optimizations.
+
+
+Use the attached StormIQ logo at the top of the one-page architecture PDF. Show me the finished PDF for approval before committing or publishing it.
+If you’d like, feel free to create a more suitable logo yourself.
+
+---
+
+### Claude · 2026-12-07 06:57 UTC
+
+Found a likely copy of the assignment in Downloads; reading it to confirm it's the right one.
+
+That's a different (invoice OCR) assignment. Searching the session transcript for where the StormIQ assignment or HR email was shared.
+
+Found the cause: the app's own daily token cap. Checking how the cap counts tokens against what they actually cost.
+
+The screenshots show only the email subject and body, with no address, name or header, so there's nothing personal to remove. Copying them into the repo and adding the alerts section to the README.
+
+README section is in. Now gathering exact facts for the PDF (tools, schema enforcement, tests) from the docs and code.
+
+Facts confirmed: 11 tools, 260 unit tests, and the last live eval run passed 31 of 31 turns across 21 conversations. Now building the one-page PDF.
+
+Writing the PDF layout now (HTML rendered to PDF with Chrome headless).
+
+Two pages; rendering to an image to see how much overflows.
+
+About an inch too long. Tightening text, widening the stack column, and fixing the repo tree and two overlapping diagram labels.
+
+Fits on one page with room to spare. Using the slack to bump the text size slightly and removing a cramped diagram label.
+
+The PDF is one page and its links work. Next, refreshing the AI session log so it covers today's deployment, then scanning it for secrets.
+
+Scan is clean. Adding the live-app line to the top of the README (launch checklist step 9), still uncommitted.
+
+---
+
+### User · 2026-12-07 07:04 UTC
+
+Also highlight our answer verification mechanism in the PDF: how numerical claims are validated against source data and how the verification status is displayed to the user. Explain how this reduces hallucinations and improves trust in the AI agent.
+Also briefly highlight our performance optimization decisions, including migrating Supabase from Singapore to US East to reduce latency between the backend and database, while maintaining data integrity and using free-tier infrastructure.
+
+---
+
+### Claude · 2026-12-07 07:04 UTC
+
+Adding the answer-verification and performance points to the PDF. First checking exactly how the verification status appears in the UI.
+
+The answer-verification and performance facts are confirmed in the code and the decision log. Restructuring the PDF's lower half to make room for both sections.
+
+Fits on one page, but too close to the bottom edge. Shrinking the text slightly for a proper margin.
+
+Final PDF fits on one page with a proper margin. Updating my launch notes, then sending you the PDF.
+
+The one-page PDF is ready for your review: [docs/StormIQ-overview.pdf](docs/StormIQ-overview.pdf). I haven't committed, pushed or uploaded anything.
+
+**The PDF**
+- Your logo and name are at the top, with working links to the live app and GitHub.
+- It covers everything on your list. Test cases and eval turns are kept separate: 260 automated test cases, and 31 of 31 live eval turns passed across 21 conversations.
+- The architecture diagram shows all the parts and services. I merged the technology stack into it so the page stays at one.
+- From your second message:
+  - **Answer verification:** how every number is checked against the source data, the automatic repair, and the three status labels exactly as the app shows them.
+  - **Performance:** the move from Singapore to US East (about 300 ms per database round trip saved), the verified migration, and $0 hosting.
+- The Baltimore email is a cropped excerpt (subject and score) so it fits; the README has the full screenshots.
+
+**README:** the two real alert emails (Baltimore and Louisville) are in a new "Automated alerts" section. It explains how alerts work and the Resend limit: the test sender delivers only to your own address, and fixing that needs a verified domain, not a code change. The screenshots had no address or header, so nothing needed removing. I also added the live-app line at the top.
+
+**Yesterday's AI usage limit:** it was the app's own daily cap, not Anthropic.
+- On 6 Dec the app recorded 2,141,869 tokens against a 2,000,000 cap, so the chat showed "Today's AI usage limit has been reached".
+- That day included four eval runs (68 turns) and 48 test conversations.
+- The counter counts cached prompt tokens at full weight, so it fills faster than real spend.
+- It reset at midnight UTC; today's count is 0. No API calls were made for this investigation.
+- **Risk:** the cap allows more than $5 a day, so your remaining credit could run out during a review. Lowering `DAILY_TOKEN_CAP` in the Vercel API project, then redeploying, would prevent that.
+
+**AI session:** I regenerated [conversation-log.md](docs/conversation/conversation-log.md) to cover the whole session through today, 113 entries. It holds only messages, with no tool output. The secret scan is clean, and none of the new files contain keys, passwords or email addresses. Don't submit the raw export zip in Downloads: it includes tool output with the exposed database password.
+
+**Final verification:** I couldn't check against the original assignment. It isn't in the repo, the session, or Downloads; the only assignment PDF there is an unrelated invoice-OCR task, and I found no HR email. Please paste both or give me the file paths, and I'll go through them requirement by requirement.
+
+Gaps I already know of:
+- **GitHub link:** the repo is still private, so the link in the PDF and README shows 404 to reviewers.
+- **Daily job:** the PDF says the data refreshes twice a day, but the GitHub job isn't switched on yet. It needs your go-ahead to upload its 4 secrets.
+- **Not tested in production:** login, chat, voice, weights and the tour. Only the API checks, the 10-minute poll and the alert emails are confirmed live.
+- **Database:** the password exposed during setup is still in use, and the old Singapore database isn't paused yet.
+
+Is the PDF approved as it is, and should I then commit it together with the README, screenshots and log?
+
+---
+
+### User · 2026-12-07 07:09 UTC
+
+The PDF is too dense and visually overwhelming. Please simplify it significantly.
+
+Keep the logo, links, project overview, architecture diagram, repository structure, database choice, AI agent and answer verification, key features, performance decisions, email screenshot and test results.
+
+Reduce the text by approximately 40–50%, simplify the architecture diagram, use larger fonts and more whitespace. Keep technical details in the README rather than squeezing everything into the PDF.
+
+Make it look like a clean, premium one-page technical overview, not an academic poster.
+
+Keep it strictly one page. Only revise the PDF and show it to me for approval. Do not commit or publish anything.
+
+---
+
+### Claude · 2026-12-07 07:10 UTC
+
+Much cleaner (about 380 words, down from about 1,000), but the caption touches the bottom edge. Tightening spacing and shrinking the screenshot a little.
+
+The simplified PDF is ready for review: [docs/StormIQ-overview.pdf](docs/StormIQ-overview.pdf). It's still one page, with clear space at the bottom. I haven't committed or published anything.
+
+- **Text cut by about 60%:** from about 1,000 words to 376. Each section is now 3–6 short bullets or one short paragraph. That's a bit more than the 40–50% you asked for, in favour of whitespace.
+- **Larger and calmer:** body text went from about 7pt to 9pt, the intro line is 10pt, and margins and spacing are wider. The heavy borders and tinted panels are gone.
+- **Simpler diagram:**
+  - The frontend connects to the FastAPI backend, which contains the AI agent and the risk engine, and the backend connects to Supabase PostgreSQL.
+  - The external services sit above it (Anthropic, NOAA/NWS/FEMA data, Azure Speech and Resend), and the two schedulers sit below (cron-job.org and GitHub Actions).
+- **Everything you listed is kept:**
+  - logo, title, your name and both links;
+  - overview, architecture, key features;
+  - AI agent with answer verification, using the real green and amber labels from the app;
+  - repository structure and database choice;
+  - performance (the move to US East and the verified data);
+  - test results, kept separate as 260 test cases and 31 of 31 eval turns;
+  - the Baltimore email.
+- **Left out, now only in the README and docs:** the risk-scoring methodology section, the full tool list, the library-by-library stack, and the long Singapore-to-US migration details.
+
+Two lines in the PDF won't be true for reviewers until they're done:
+- **GitHub link:** the repo is still private, so the link shows 404.
+- **"GitHub Actions · CI, daily data":** CI works, but the daily data job is still switched off until its secrets are uploaded.
+
+Is this version approved?
+
+---
+
+### User · 2026-12-07 07:16 UTC
+
+The new design is much better. Keep it exactly as it is visually.
+
+Just add a concise explanation of the risk scoring methodology, uncertainty and limitations. Mention that risk scores are exposure indices, not probabilities or financial losses.
+
+Include the third answer verification status: "Answer corrected to match the data".
+
+Keep everything within one page and show me the final version before publishing.
+
+
+Also fix the header alignment. Align the title, my name and the links neatly with the logo for a balanced, professional appearance.
+Also mention HeyGen as the AI avatar and video generation platform used for the bilingual interactive guided tour.
+
+---
+
+### Claude · 2026-12-07 07:16 UTC
+
+The script stopped on one text mismatch before writing anything; fixing that pattern and re-applying everything.
+
+About 1.5 inches over. Keeping the design as it is, I'm tightening wording so most bullets fit on one line, and making the methodology a compact two-column list.
+
+Still about an inch over. Tightening the diagram's vertical spacing, putting the three status labels on one line, and balancing the methodology columns.
+
+The shell safety check is briefly unavailable, so I'm making the same edits with the file editor.
+
+---
+
+### Note · 2026-12-07 07:20 UTC
+
+_The context window filled up here. Claude Code summarized the conversation so far and the work continued from that summary._
+
+---
+
+### Claude · 2026-12-07 07:21 UTC
+
+Fitting the revised one-pager onto a single page now. The render command was blocked by a transient check, so I'm retrying it.
+
+Now I'll retry the render to see the remaining overflow.
+
+---
+
+### User · 2026-12-07 07:22 UTC
+
+Make sure the repository structure in the PDF matches the actual GitHub repository. Also show me the updated README for approval before pushing.
+
+Expand the repository structure to include all relevant folders, including `.github/workflows/`, `research/`, `scripts/` and `docs/StormIQ-overview.pdf`, since the approved PDF will also be uploaded to GitHub.
+
+Shorten the PostgreSQL justification to one concise sentence. Keep the layout clean and within one page.
+
+---
+
+### Claude · 2026-12-07 07:22 UTC
+
+Updating the PDF's repository tree to match the real repo (all six top-level folders plus the overview PDF), then fitting it on one page.
+
+Close: the two columns are now uneven and the proof row spills over. I'm rebalancing: Performance and Test results go in the left column, and Methodology and the email go in the right.
+
+The PDF now fits on one page, with 0.3 in of clear space at the bottom. Next I'll get the README changes to show you.
+
+The revised PDF and the updated README are ready for your review. Nothing has been committed, pushed or uploaded.
+
+**PDF** ([docs/StormIQ-overview.pdf](docs/StormIQ-overview.pdf)): it fits on one page, with about 0.3 in of space at the bottom.
+- **Repository structure:** checked against the real top-level folders. It now lists `.github/workflows/`, `backend/`, `frontend/`, `docs/` (with `StormIQ-overview.pdf`), `research/` and `scripts/`.
+- **PostgreSQL:** cut to one sentence: "Supabase PostgreSQL: free, and suited to relational data."
+- **Your earlier requests:**
+  - a short risk-scoring section that says scores are "exposure indices, not probabilities or financial losses", plus uncertainty and limitations;
+  - all three verification statuses, including "Answer corrected to match the data";
+  - the title, your name and the links lined up with the logo;
+  - HeyGen named for the guided-tour avatar videos.
+- **Layout:** to fit everything without smaller fonts, each column now runs on its own:
+  - Left: features, repository, performance, test results.
+  - Right: AI agent, methodology, live alert email.
+
+  The colours, fonts and diagram style are unchanged. The diagram is slightly shorter, and the pills now wrap so they stay inside the margin.
+
+**README** ([README.md](README.md)) changes against the last commit:
+- a "Live app" link, with a note that the password is in the submission email;
+- a new first row in the docs table pointing to the one-page overview;
+- an "Automated alerts" section with both production email screenshots and the explanation that emails go only to the Resend account owner's address.
+
+**Before submitting:**
+- The GitHub link in the PDF gives a 404 until the repo is made public.
+- The PDF diagram's "GitHub Actions · CI, daily data" label and the README's twice-daily job only become true once the daily job is turned on. Its secrets aren't uploaded yet.
+
+Once you approve, the commit would include the README, `docs/images/`, the PDF and the regenerated conversation log. I'd run the secret scan first.
+
+Do you approve the PDF and README so I can commit and push them?
+
+---
+
+### User · 2026-12-07 07:29 UTC
+
+PDF approved. Commit and push the final documents and updated README. Enable the daily GitHub Actions job, verify that it works, run the final secret scan and then make the repository public.
+
+Verify that the submission links are accessible to reviewers. No further design changes or additional features.
+
